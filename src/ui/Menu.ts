@@ -45,7 +45,11 @@ export class LoadingScreen {
     this.el = el('div', 'pt-overlay pt-loading');
 
     const inner = el('div', 'pt-loading__inner');
-    inner.appendChild(el('div', 'pt-mark'));
+    
+    const logo = el('img', 'pt-logo') as HTMLImageElement;
+    logo.src = '/logo.png';
+    logo.alt = 'Phum Angkor Logo';
+    inner.appendChild(logo);
 
     const h1 = el('h1', 'pt-title', 'PHUM ANGKOR');
     inner.appendChild(h1);
