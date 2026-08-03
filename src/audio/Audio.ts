@@ -117,6 +117,7 @@ export class AudioDirector {
   // ---- beds --------------------------------------------------------------
   private wind: BedHandle | null = null;
   private windHiss: BedHandle | null = null;
+  private rain: BedHandle | null = null;
   private surf: BedHandle | null = null;
   private surfDistance!: GainNode;
   private noiseSoft!: AudioBuffer;
@@ -243,6 +244,13 @@ export class AudioDirector {
       type: 'bandpass', freq: 3100, q: 0.8, gain: 0.045,
       sweepHz: 0.107, sweepDepth: 900,
       swellHz: 0.13, swellDepth: 0.55,
+    });
+    
+    // Rain: a wide bandpass that ramps up during storms.
+    this.rain = noiseBed(ac, this.ambBus, this.noiseSoft, {
+      type: 'lowpass', freq: 7000, q: 0.3, gain: 0.0001,
+      sweepHz: 0, sweepDepth: 0,
+      swellHz: 0.15, swellDepth: 0.1,
     });
 
     // Surf: heavily lowpassed with a long swell, gated by distance to the sea.
@@ -481,6 +489,20 @@ export class AudioDirector {
       this.surfLevel = surfTarget;
       this.surfDistance.gain.setTargetAtTime(Math.max(0.0001, surfTarget), now, 0.5);
     }
+    
+    // Weather effects
+    const rainTarget = (this.ctx.env.rainIntensity || 0) * 1.5 * (1 - this.indoorMix * 0.7);
+    if (this.rain) {
+      this.rain.level.gain.setTargetAtTime(Math.max(0.0001, rainTarget), now, 0.5);
+    }
+    
+    // Thunder event check based on the environment's current lightning flash
+    // We can infer a flash if sunColor is white and it's a storm.
+    // A simpler way is to let the environment emit a thunder event, 
+    // but checking weather state is sufficient. We can emit thunder randomly during storm.
+    if (this.ctx.env.weather === 'storm' && this.rng.chance(0.005)) {
+      this.thunderMotif(ac, now + 0.1);
+    }
 
     // Wind tracks the atmosphere system, and drops indoors to a dull room tone.
     const gust = 0.55 + 0.75 * clamp(this.ctx.env.windStrength, 0, 1);
@@ -550,6 +572,28 @@ export class AudioDirector {
       attack: 0.8, decay: dur - 0.8,
       type: 'sine', cutoff: 8000, pan,
       send: this.verb, sendGain: 0.2
+    });
+  }
+
+  /** A deep rumbling thunder strike */
+  private thunderMotif(ac: AudioContext, t0: number): void {
+    const rng = this.rng;
+    const pan = rng.range(-0.6, 0.6);
+    const far = rng.range(0.5, 1);
+    
+    noiseBurst(ac, this.ambBus, this.noiseSoft, {
+      t0, dur: rng.range(3.0, 5.0),
+      gain: 0.6 * far * (this.indoorMix < 0.5 ? 1 : 0.4),
+      freq: rng.range(150, 300),
+      type: 'lowpass', q: 0.8, attack: 0.05, rate: 0.5, pan
+    });
+    
+    tone(ac, this.ambBus, {
+      t0, freq: rng.range(40, 80),
+      gain: 0.4 * far * (this.indoorMix < 0.5 ? 1 : 0.6),
+      attack: 0.1, decay: rng.range(3.0, 5.0),
+      type: 'triangle', cutoff: 400, pan,
+      send: this.verb, sendGain: 0.5
     });
   }
 

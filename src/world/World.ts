@@ -13,6 +13,7 @@ import { buildProps } from './Props';
 import { buildLabInterior } from './LabInterior';
 import { buildWildGrass } from './WildGrass';
 import { buildBattleArena } from '../gameplay/battle/BattleScene';
+import { buildRain } from '../fx/Rain';
 
 /**
  * World — orchestrates the build order for Phum Angkor.
@@ -50,6 +51,8 @@ export class World {
       windStrength: 0.42,
       windDirection: new THREE.Vector2(0.86, 0.51).normalize(),
       windTime: { value: 0 },
+      weather: 'clear',
+      rainIntensity: 0,
     };
 
     this.ctx = {
@@ -77,6 +80,7 @@ export class World {
       ["Furnishing Sok's lab", buildLabInterior],
       ['Wild grass', buildWildGrass],
       ['Battle arena', buildBattleArena],
+      ['Weather system', buildRain],
     ];
 
     // Per-step timings. Load time is on the player's critical path and every

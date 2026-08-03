@@ -44,6 +44,10 @@ export interface EnvironmentState {
   windDirection: THREE.Vector2;
   /** Global time uniform shared by every wind-animated material. */
   windTime: { value: number };
+  /** Current weather state */
+  weather: 'clear' | 'windy' | 'rain' | 'storm';
+  /** 0..1 rain intensity */
+  rainIntensity: number;
 }
 
 type Handler = (payload?: unknown) => void;

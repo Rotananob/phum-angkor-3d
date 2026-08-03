@@ -232,6 +232,28 @@ export function buildAtmosphere(ctx: GameContext): void {
       skyUniforms.uIntensity.value = SKY_INTENSITY;
     }
 
+    // Weather overrides
+    if (env.weather === 'rain' || env.weather === 'storm') {
+      const stormAmount = env.rainIntensity; // 0..1
+      const overcast = new THREE.Color(0x556677);
+      
+      key.intensity = THREE.MathUtils.lerp(key.intensity, 0.2, stormAmount);
+      key.color.lerp(overcast, stormAmount);
+      skyUniforms.uSunColor.value.lerp(overcast, stormAmount);
+      
+      fill.color.lerp(overcast, stormAmount);
+      fill.groundColor.lerp(new THREE.Color(0x223333), stormAmount);
+      bounce.intensity = THREE.MathUtils.lerp(bounce.intensity, 0.05, stormAmount);
+      skyUniforms.uIntensity.value = THREE.MathUtils.lerp(skyUniforms.uIntensity.value, SKY_INTENSITY * 0.4, stormAmount);
+      
+      // Thunder
+      if (env.weather === 'storm' && Math.random() < 0.015 * stormAmount) {
+        key.intensity = 15.0; // Flash
+        fill.color.setHex(0xddeeff);
+        skyUniforms.uSunColor.value.setHex(0xffffff);
+      }
+    }
+
     // The dome rides with the camera
     ctx.camera.getWorldPosition(camPos);
     skyDome.position.copy(camPos);
