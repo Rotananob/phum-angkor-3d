@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/logo.png" alt="Phum Angkor 3D Logo" width="200"/>
   
-  <h1 align="center">🛕 Phum Angkor 3D 🛕</h1>
+  <h1 align="center">Phum Angkor 3D</h1>
   
   <p align="center">
     <strong>An Immersive 3D Cultural Adventure Game built with Modern Web Tech</strong>
@@ -16,7 +16,7 @@
 
 <hr />
 
-## 📜 The Lore: The Broken Seima
+## The Lore: The Broken Seima
 
 > *"The legacy of our ancestors lives not in the stone, but in the spirit."*
 
@@ -28,46 +28,46 @@ You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. A
 
 <hr />
 
-## ✨ Key Features
+## Key Features
 
 | Feature | Description |
 | :--- | :--- |
-| 🏛️ **Authentic 3D World** | Explore a vibrant Khmer village adorned with Stone Lions, Naga Balustrades, Lotus Ponds, and the distant silhouette of **Angkor Wat**. |
-| 🌤️ **Dynamic Environment** | Experience shifting atmospheres with rain, wind, magical fireflies, and a **Day/Night cycle** that completely alters gameplay. |
-| 🎶 **Immersive Audio** | A fully dynamic HTML5 Audio engine featuring smooth crossfading between daytime flutes and eerie nighttime sounds. |
-| 🎒 **Relic & Inventory** | Hunt for ancient Khmer relics hidden around the village. Press `I` or `Tab` to view your collection and read their rich historical lore. |
-| ✍️ **Yant Minigame** | Break ancient magical seals on hidden chests by carefully tracing **Yantra runes** within a time limit. |
-| 🛡️ **Epic Boss Event** | Survive the night by planting the 4 **Boundary Stones (Seima)** while evading shadow spirits to cast a glowing protective barrier! |
-| 🕊️ **Liberation System** | **We do not kill Cambodian ghosts.** Use **Metta (Loving-kindness)** and sacred Yants to liberate your tormented ancestors. |
+| **Authentic 3D World** | Explore a vibrant Khmer village adorned with Stone Lions, Naga Balustrades, Lotus Ponds, and the distant silhouette of **Angkor Wat**. |
+| **Dynamic Environment** | Experience shifting atmospheres with rain, wind, magical fireflies, and a **Day/Night cycle** that completely alters gameplay. |
+| **Immersive Audio** | A fully dynamic HTML5 Audio engine featuring smooth crossfading between daytime flutes and eerie nighttime sounds. |
+| **Relic & Inventory** | Hunt for ancient Khmer relics hidden around the village. Press `I` or `Tab` to view your collection and read their rich historical lore. |
+| **Yant Minigame** | Break ancient magical seals on hidden chests by carefully tracing **Yantra runes** within a time limit. |
+| **Epic Boss Event** | Survive the night by planting the 4 **Boundary Stones (Seima)** while evading shadow spirits to cast a glowing protective barrier! |
+| **Liberation System** | **We do not kill Cambodian ghosts.** Use **Metta (Loving-kindness)** and sacred Yants to liberate your tormented ancestors. |
 
 <hr />
 
-## 🎮 How to Play
+## How to Play
 
 <div align="center">
   <table style="width:100%; text-align:center;">
     <tr>
-      <td><strong>🖱️ Mouse</strong></td>
+      <td><strong>Mouse</strong></td>
       <td>Click to interact / Look around</td>
     </tr>
     <tr>
-      <td><strong>⌨️ W, A, S, D</strong></td>
+      <td><strong>W, A, S, D</strong></td>
       <td>Move Character</td>
     </tr>
     <tr>
-      <td><strong>⌨️ Shift</strong></td>
+      <td><strong>Shift</strong></td>
       <td>Sprint / Run</td>
     </tr>
     <tr>
-      <td><strong>✨ E / Enter</strong></td>
+      <td><strong>E / Enter</strong></td>
       <td>Interact (Talk, Pick up, Trace Yant)</td>
     </tr>
     <tr>
-      <td><strong>🎒 I / Tab</strong></td>
+      <td><strong>I / Tab</strong></td>
       <td>Open Inventory / Relics Menu</td>
     </tr>
     <tr>
-      <td><strong>⚙️ Esc</strong></td>
+      <td><strong>Esc</strong></td>
       <td>Pause Game & Open Settings Menu</td>
     </tr>
   </table>
@@ -75,7 +75,7 @@ You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. A
 
 <br/>
 <details>
-<summary>💡 <b>Pro Tips for Beginners (Click to expand)</b></summary>
+<summary><b>Pro Tips for Beginners (Click to expand)</b></summary>
 
 - **Watch the Clock:** The environment gets highly dangerous after sunset. Plan your travels during the day.
 - **Listen to the Music:** The background music will shift dynamically when spirits are nearby.
@@ -86,7 +86,7 @@ You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. A
 
 <hr />
 
-## 🏗️ Architecture & Structure
+## Architecture & Structure
 
 The codebase is engineered with strict **TypeScript** adhering to an Event-Driven Architecture via a central `GameContext`.
 
@@ -104,7 +104,7 @@ graph TD;
     HUD-->InventoryUI;
 ```
 
-### 📂 Directory Structure
+### Directory Structure
 
 ```text
 src/
@@ -117,7 +117,7 @@ src/
 
 <hr />
 
-## 🚀 Getting Started
+## Getting Started
 
 To run the game locally, follow these simple steps:
 
@@ -141,8 +141,16 @@ To run the game locally, follow these simple steps:
 
 <hr />
 
+## Credits & License
+
+**Developer / Grand Architect:** Rotana NOB  
+**Email:** nobrothana180703@gmail.com  
+**Telegram:** [https://t.me/nobrotana](https://t.me/nobrotana)  
+**Facebook Page:** Rotana Elearning  
+
+This project was built out of passion for preserving and showcasing Khmer Culture through modern web technologies. 
+
 <div align="center">
-  <i>Developed with ❤️ for the love of Khmer Culture.</i>
   <br/>
-  <b>Copyright (c) 2026. All Rights Reserved.</b>
+  <b>Copyright (c) 2026 Rotana NOB. All Rights Reserved.</b>
 </div>
