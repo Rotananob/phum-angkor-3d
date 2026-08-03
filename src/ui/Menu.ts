@@ -100,15 +100,36 @@ export class LoadingScreen {
         this.loreIndex = (this.loreIndex + 1) % this.loreTexts.length;
         this.loreEl.textContent = this.loreTexts[this.loreIndex];
         
-        // Random position (avoiding the exact center where the logo is)
-        // Screen bounds: 10% to 80% height, 5% to 70% width
-        const randomY = Math.floor(Math.random() * 70) + 10; 
-        const randomX = Math.floor(Math.random() * 60) + 5;
+        // Random position (avoiding the center where the logo is)
+        // Logo is approximately X: 30-70%, Y: 30-70%
+        // We can choose from 4 safe regions: Top, Bottom, Left, Right
+        const region = Math.floor(Math.random() * 4);
+        let randomY = 50, randomX = 50;
+        
+        switch(region) {
+          case 0: // Top
+            randomY = Math.floor(Math.random() * 15) + 5; // 5% to 20%
+            randomX = Math.floor(Math.random() * 60) + 20; // 20% to 80%
+            break;
+          case 1: // Bottom
+            randomY = Math.floor(Math.random() * 15) + 75; // 75% to 90%
+            randomX = Math.floor(Math.random() * 60) + 20; // 20% to 80%
+            break;
+          case 2: // Left
+            randomY = Math.floor(Math.random() * 60) + 20; // 20% to 80%
+            randomX = Math.floor(Math.random() * 15) + 5; // 5% to 20%
+            break;
+          case 3: // Right
+            randomY = Math.floor(Math.random() * 60) + 20; // 20% to 80%
+            randomX = Math.floor(Math.random() * 15) + 75; // 75% to 90%
+            break;
+        }
+
         this.loreEl.style.top = `${randomY}%`;
         this.loreEl.style.left = `${randomX}%`;
         this.loreEl.style.bottom = 'auto';
         this.loreEl.style.right = 'auto';
-        this.loreEl.style.transform = `scale(${0.9 + Math.random() * 0.3})`; // slight size variation
+        this.loreEl.style.transform = `translate(-50%, -50%) scale(${0.9 + Math.random() * 0.3})`; // slight size variation
         
         this.loreEl.style.opacity = '1';
       }, 800); // Wait for fade out (slower, more creepy)

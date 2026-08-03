@@ -327,9 +327,10 @@
 
 .pt-subtitle {
   margin: 10px 0 0;
-  font-size: clamp(12px, 1.05vw, 15px);
-  font-weight: 700;
-  letter-spacing: 0.34em;
+  font-family: 'Dangrek', system-ui, sans-serif;
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: normal;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(250, 243, 228, 0.74);
 }
@@ -337,10 +338,10 @@
 .pt-loading-disclaimer {
   margin: 20px auto 0;
   max-width: 85%;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Dangrek', system-ui, sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
   line-height: 1.5;
-  font-style: italic;
   padding: 12px 20px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
@@ -350,12 +351,13 @@
 .pt-loading-lore {
   position: absolute;
   z-index: 3;
-  max-width: 350px;
-  font-size: clamp(14px, 1.4vw, 18px);
+  max-width: 400px;
+  font-family: 'Dangrek', system-ui, sans-serif;
+  font-size: clamp(16px, 1.8vw, 22px);
   color: var(--pt-gold);
   line-height: 1.6;
   transition: all 0.8s ease; /* smooth fade and slight movement */
-  font-weight: 600;
+  font-weight: normal; /* Dangrek is naturally bold */
   letter-spacing: 0.04em;
   text-shadow: 0 0 10px rgba(0, 0, 0, 1), 0 0 20px rgba(255, 215, 0, 0.4);
   text-align: center;
