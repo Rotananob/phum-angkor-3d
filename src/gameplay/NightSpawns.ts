@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { EVENTS, type GameContext } from '../core/Context';
 import { makeRng } from '../core/Noise';
 import type { SpeciesId } from './battle/data';
@@ -18,34 +19,60 @@ export function buildNightSpawns(ctx: GameContext): void {
 
   // We'll create a pool of shadow enemies
   const NUM_SHADOWS = 12;
-  const shadows: { mesh: THREE.Mesh; active: boolean; rx: number; rz: number }[] = [];
-
-  const geo = new THREE.SphereGeometry(0.5, 16, 16);
-  geo.translate(0, 0.5, 0);
-  const mat = new THREE.MeshBasicMaterial({
-    color: 0x111111,
-    transparent: true,
-    opacity: 0.8,
-  });
+  const shadows: { group: THREE.Group; active: boolean; rx: number; rz: number }[] = [];
 
   const rng = makeRng(ctx.seed ^ 0x666);
+  const loader = new GLTFLoader();
 
+  // Create pool of 12 shadows
   for (let i = 0; i < NUM_SHADOWS; i++) {
+    const shadowGroup = new THREE.Group();
+    
+    // Future-proof GLTF Loading (Uncomment / provide URL when ready)
+    /*
+    let mixer: THREE.AnimationMixer | null = null;
+    loader.load(
+      '/models/ghost.glb',
+      (gltf) => {
+        const model = gltf.scene;
+        if (gltf.animations && gltf.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(model);
+          mixer.clipAction(gltf.animations[0]).play();
+        }
+        shadowGroup.add(model);
+      },
+      undefined,
+      (err) => console.error(err)
+    );
+    ctx.tick((dt) => {
+      if (mixer) mixer.update(dt);
+    });
+    */
+
+    // Fallback Dummy Mesh
+    const geo = new THREE.SphereGeometry(0.5, 16, 16);
+    geo.translate(0, 0.5, 0);
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0x111111,
+      transparent: true,
+      opacity: 0.8,
+    });
     const mesh = new THREE.Mesh(geo, mat);
-    // Add a glowing red eye
+    
     const eyeGeo = new THREE.SphereGeometry(0.1, 8, 8);
     const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
     const eye = new THREE.Mesh(eyeGeo, eyeMat);
     eye.position.set(0, 0.7, 0.4);
     mesh.add(eye);
 
-    mesh.visible = false;
-    group.add(mesh);
+    shadowGroup.add(mesh);
+    shadowGroup.visible = false;
+    group.add(shadowGroup);
 
     shadows.push({
-      mesh,
+      group: shadowGroup,
       active: false,
-      rx: rng() * 60 - 30, // -30 to 30
+      rx: rng() * 60 - 30,
       rz: rng() * 60 - 30,
     });
   }
@@ -84,15 +111,15 @@ export function buildNightSpawns(ctx: GameContext): void {
           s.rx += 10;
           s.rz += 10;
         }
-        s.mesh.position.set(s.rx, ctx.collision.groundHeight(s.rx, s.rz), s.rz);
+        s.group.position.set(s.rx, ctx.collision.groundHeight(s.rx, s.rz), s.rz);
         s.active = true;
-        s.mesh.visible = true;
+        s.group.visible = true;
       });
     } else if (!night && wasNight) {
       // Transition to day: hide shadows
       shadows.forEach(s => {
         s.active = false;
-        s.mesh.visible = false;
+        s.group.visible = false;
       });
     }
     wasNight = night;
@@ -118,22 +145,22 @@ export function buildNightSpawns(ctx: GameContext): void {
         if (!s.active) continue;
 
         // Bob up and down
-        s.mesh.position.y = ctx.collision.groundHeight(s.mesh.position.x, s.mesh.position.z) + Math.sin(elapsed * 2 + s.rx) * 0.2;
+        s.group.position.y = ctx.collision.groundHeight(s.group.position.x, s.group.position.z) + Math.sin(elapsed * 2 + s.rx) * 0.2;
         
         // Slowly move towards player if close
-        const dist = Math.hypot(px - s.mesh.position.x, pz - s.mesh.position.z);
+        const dist = Math.hypot(px - s.group.position.x, pz - s.group.position.z);
         if (dist < 8) {
           // Look at player
-          s.mesh.lookAt(px, s.mesh.position.y, pz);
+          s.group.lookAt(px, s.group.position.y, pz);
           // Move slowly
-          s.mesh.position.x += (px - s.mesh.position.x) * dt * 0.5;
-          s.mesh.position.z += (pz - s.mesh.position.z) * dt * 0.5;
+          s.group.position.x += (px - s.group.position.x) * dt * 0.5;
+          s.group.position.z += (pz - s.group.position.z) * dt * 0.5;
         }
 
         // Encounter check
         if (dist < 1.0) {
           s.active = false; // Despawn this shadow
-          s.mesh.visible = false;
+          s.group.visible = false;
           
           const species: SpeciesId = Math.random() > 0.5 ? 'shadow' : 'ap';
           const level = 4 + Math.floor(Math.random() * 3);

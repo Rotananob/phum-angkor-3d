@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { EVENTS, type GameContext } from '../core/Context';
 
 export function buildNPCs(ctx: GameContext): void {
@@ -16,28 +17,69 @@ export function buildNPCs(ctx: GameContext): void {
     z: number,
     color: number,
     height: number,
-    dialogues: string[]
+    dialogues: string[],
+    modelUrl?: string
   ) {
     const y = gh(x, z);
 
-    // Simple primitive to represent the NPC (stylized)
-    const geo = new THREE.CylinderGeometry(0.3, 0.4, height, 8);
-    // Move origin to bottom
-    geo.translate(0, height / 2, 0);
+    // Group to hold the NPC (either primitive or GLTF)
+    const group = new THREE.Group();
+    group.position.set(x, y, z);
     
-    // Use Lambert for basic shading integration with the atmosphere
-    const mat = new THREE.MeshLambertMaterial({ color });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(x, y, z);
-    
-    // Add a small "head" to make it look a bit more humanoid
-    const headGeo = new THREE.SphereGeometry(0.25, 8, 8);
-    const headMat = new THREE.MeshLambertMaterial({ color: 0xe5c5a8 }); // Skin tone abstraction
-    const head = new THREE.Mesh(headGeo, headMat);
-    head.position.set(0, height + 0.1, 0);
-    mesh.add(head);
+    let highlightMesh: THREE.Object3D;
 
-    ctx.scene.add(mesh);
+    if (modelUrl) {
+      let mixer: THREE.AnimationMixer | null = null;
+      const loader = new GLTFLoader();
+      loader.load(
+        modelUrl,
+        (gltf) => {
+          const model = gltf.scene;
+          
+          if (gltf.animations && gltf.animations.length > 0) {
+            mixer = new THREE.AnimationMixer(model);
+            // Play the first animation (assumed to be idle)
+            const idleAction = mixer.clipAction(gltf.animations[0]);
+            idleAction.play();
+          }
+          
+          group.add(model);
+        },
+        undefined,
+        (error) => {
+          console.error(`Failed to load model for ${name}:`, error);
+        }
+      );
+      
+      // Update mixer in the render loop
+      ctx.tick((dt) => {
+        if (mixer) mixer.update(dt);
+      });
+
+      // Dummy mesh for highlight/interaction raycasting until model loads
+      const dummyGeo = new THREE.CylinderGeometry(0.3, 0.4, height, 8);
+      dummyGeo.translate(0, height / 2, 0);
+      const dummyMat = new THREE.MeshBasicMaterial({ visible: false });
+      highlightMesh = new THREE.Mesh(dummyGeo, dummyMat);
+      group.add(highlightMesh);
+    } else {
+      // Fallback Primitive Placeholder
+      const geo = new THREE.CylinderGeometry(0.3, 0.4, height, 8);
+      geo.translate(0, height / 2, 0);
+      const mat = new THREE.MeshLambertMaterial({ color });
+      const mesh = new THREE.Mesh(geo, mat);
+      
+      const headGeo = new THREE.SphereGeometry(0.25, 8, 8);
+      const headMat = new THREE.MeshLambertMaterial({ color: 0xe5c5a8 }); 
+      const head = new THREE.Mesh(headGeo, headMat);
+      head.position.set(0, height + 0.1, 0);
+      mesh.add(head);
+
+      group.add(mesh);
+      highlightMesh = mesh;
+    }
+
+    ctx.scene.add(group);
 
     // Block player from walking through them
     ctx.collision.addCircle(x, z, 0.4, y, y + height + 0.5, id);
@@ -48,11 +90,11 @@ export function buildNPCs(ctx: GameContext): void {
       position: new THREE.Vector3(x, y + height, z),
       radius: 2.5,
       label: `Talk to ${name}`,
-      highlight: mesh,
+      highlight: highlightMesh,
       onInteract: () => {
         // Face the player roughly
         const camPos = ctx.camera.position;
-        mesh.lookAt(camPos.x, mesh.position.y, camPos.z);
+        group.lookAt(camPos.x, group.position.y, camPos.z);
         say(name, dialogues, () => {
           if (id === 'yiey-mao') {
             ctx.events.emit(EVENTS.QUEST_UPDATE, { text: "Find Ta Meas to get a protective amulet." });
