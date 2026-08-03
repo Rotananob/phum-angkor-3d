@@ -1,34 +1,121 @@
-# Phum Angkor 3D
+<div align="center">
+  <img src="public/logo.png" alt="Phum Angkor 3D Logo" width="200"/>
+  
+  <h1 align="center">🛕 Phum Angkor 3D 🛕</h1>
+  
+  <p align="center">
+    <strong>An Immersive 3D Cultural Adventure Game built with Modern Web Tech</strong>
+    <br />
+    <br />
+    <a href="https://threejs.org/"><img src="https://img.shields.io/badge/Three.js-black?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" /></a>
+    <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /></a>
+    <a href="https://vitejs.dev/"><img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" /></a>
+    <img src="https://img.shields.io/badge/Status-Active_Development-success?style=for-the-badge" alt="Status" />
+  </p>
+</div>
 
-Welcome to **Phum Angkor 3D**, an immersive first-person 3D adventure game built with modern web technologies. This project explores the beauty of a traditional Khmer village, combining authentic cultural elements with robust 3D rendering.
+<hr />
 
-## 🌟 Overview & Lore (សាច់រឿង និង ប្រវត្តិសាស្ត្រ)
-**"The Broken Seima & The Spirit of the Last Warrior"**
+## 📜 The Lore: The Broken Seima
 
-Set during the darkest period of Cambodian history (the Fall of Longvek/Post-Angkorian era), the once-great empire is under siege by the Siamese army. Unable to break the city's defenses through force alone, enemy sorcerers employed **Black Magic (Thmob)** to shatter the village's four sacred boundary stones (**Seima**). 
+> *"The legacy of our ancestors lives not in the stone, but in the spirit."*
 
-The destruction of the Seima unleashed a devastating curse upon the land. The brave Khmer soldiers who sacrificed their lives to protect the village were cursed, their souls bound to the mortal realm as wandering, tormented spirits (Ap, Pray, and Wraiths) roaming the night.
+Set during the **Post-Angkorian era** (the Fall of Longvek), the great Khmer empire is under siege. Unable to break the city's physical defenses, enemy sorcerers employed **Black Magic (Thmob)** to shatter the village's four sacred boundary stones (**Seima**). 
 
-You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. As a descendant of greatness, you carry the hope and resilience of the Khmer people. Armed with a sacred **Golden Yant**, your mission is not to destroy, but to **liberate** the cursed souls of your ancestors. You must recover the four missing Seima stones, restore the magical barrier, and ensure that the legacy and culture of the Khmer civilization survive for eternity.
+The destruction unleashed a devastating curse upon the land. The brave Khmer soldiers who sacrificed their lives were bound to the mortal realm as wandering, tormented spirits (Ap, Pray, and Wraiths) roaming the night.
 
-*This game is a tribute to the unyielding spirit of the Cambodian ancestors, the beauty of its culture, and the deeply rooted history of the Khmer Empire.*
+You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. Armed with a sacred **Golden Yant**, your mission is not to destroy, but to <span style="color:#FFD700; font-weight:bold;">liberate</span> the cursed souls of your ancestors. You must recover the ancient relics, trace the Yantras to unlock the hidden chests, and plant the four missing Seima stones to cast the ultimate protective barrier over the village.
+
+<hr />
 
 ## ✨ Key Features
 
-- 🏛️ **Authentic Cultural Environment**: Explore a vibrant Khmer village adorned with Stone Lions, Naga Balustrades, Lotus Ponds, and the distant silhouette of **Angkor Wat**.
-- 🌤️ **Dynamic Weather & Day/Night Cycle**: Experience shifting atmospheres with rain, wind, magical fireflies, and a day/night cycle that completely alters gameplay.
-- 🎶 **Immersive Audio System**: A fully dynamic HTML5 Audio engine featuring smooth crossfading between daytime flutes and eerie nighttime sounds, accompanied by immersive SFX.
-- 🗣️ **Rich NPC Interactions & Quests**: Engage with fully realized 3D animated characters (Yiey Mao, Ta Meas, Nita, Preah Sang) and track your progress through an animated on-screen Quest Log.
-- 🎒 **Relic & Inventory System**: Hunt for ancient Khmer relics hidden around the village. Press `I` or `Tab` to view your collection and read their rich historical lore.
-- ✍️ **Yant Tracing Minigame**: Break ancient magical seals on hidden chests by carefully tracing Yantra runes within a time limit.
-- 🌙 **Night Survival & Boss Event**: Restless shadow spirits emerge from the darkness at night. Survive the ultimate challenge by planting the 4 **Seima Stones (Boundary Stones)** to cast a protective glowing barrier over the village!
-- 🕊️ **Liberation System**: A twist on classic games. **We do not kill Cambodian ghosts.** Instead, you use **Metta (Loving-kindness)** and sacred Yants to liberate the tormented souls of your ancestors. Beware the jumpscares if the darkness consumes you!
+| Feature | Description |
+| :--- | :--- |
+| 🏛️ **Authentic 3D World** | Explore a vibrant Khmer village adorned with Stone Lions, Naga Balustrades, Lotus Ponds, and the distant silhouette of **Angkor Wat**. |
+| 🌤️ **Dynamic Environment** | Experience shifting atmospheres with rain, wind, magical fireflies, and a **Day/Night cycle** that completely alters gameplay. |
+| 🎶 **Immersive Audio** | A fully dynamic HTML5 Audio engine featuring smooth crossfading between daytime flutes and eerie nighttime sounds. |
+| 🎒 **Relic & Inventory** | Hunt for ancient Khmer relics hidden around the village. Press `I` or `Tab` to view your collection and read their rich historical lore. |
+| ✍️ **Yant Minigame** | Break ancient magical seals on hidden chests by carefully tracing **Yantra runes** within a time limit. |
+| 🛡️ **Epic Boss Event** | Survive the night by planting the 4 **Boundary Stones (Seima)** while evading shadow spirits to cast a glowing protective barrier! |
+| 🕊️ **Liberation System** | **We do not kill Cambodian ghosts.** Use **Metta (Loving-kindness)** and sacred Yants to liberate your tormented ancestors. |
 
-## 🛠️ Technology Stack
+<hr />
 
-- **Three.js**: For rendering the 3D graphics, lighting, and materials.
-- **TypeScript**: Ensuring strict typing and a clean, maintainable codebase.
-- **Vite**: For blazingly fast development server and optimized production builds.
+## 🎮 How to Play
+
+<div align="center">
+  <table style="width:100%; text-align:center;">
+    <tr>
+      <td><strong>🖱️ Mouse</strong></td>
+      <td>Click to interact / Look around</td>
+    </tr>
+    <tr>
+      <td><strong>⌨️ W, A, S, D</strong></td>
+      <td>Move Character</td>
+    </tr>
+    <tr>
+      <td><strong>⌨️ Shift</strong></td>
+      <td>Sprint / Run</td>
+    </tr>
+    <tr>
+      <td><strong>✨ E / Enter</strong></td>
+      <td>Interact (Talk, Pick up, Trace Yant)</td>
+    </tr>
+    <tr>
+      <td><strong>🎒 I / Tab</strong></td>
+      <td>Open Inventory / Relics Menu</td>
+    </tr>
+    <tr>
+      <td><strong>⚙️ Esc</strong></td>
+      <td>Pause Game & Open Settings Menu</td>
+    </tr>
+  </table>
+</div>
+
+<br/>
+<details>
+<summary>💡 <b>Pro Tips for Beginners (Click to expand)</b></summary>
+
+- **Watch the Clock:** The environment gets highly dangerous after sunset. Plan your travels during the day.
+- **Listen to the Music:** The background music will shift dynamically when spirits are nearby.
+- **Minimap is your friend:** Look at the top right corner. The glowing dot shows where you are facing!
+- **Check Settings:** You can adjust the Master Volume, Mouse Sensitivity, and Graphics Quality from the pause menu.
+
+</details>
+
+<hr />
+
+## 🏗️ Architecture & Structure
+
+The codebase is engineered with strict **TypeScript** adhering to an Event-Driven Architecture via a central `GameContext`.
+
+```mermaid
+graph TD;
+    GameContext-->WorldBuilder;
+    GameContext-->AudioDirector;
+    GameContext-->HUD;
+    WorldBuilder-->NPCs;
+    WorldBuilder-->Relics;
+    WorldBuilder-->SeimaEvent;
+    HUD-->Minimap;
+    HUD-->SettingsMenu;
+    HUD-->YantMinigame;
+    HUD-->InventoryUI;
+```
+
+### 📂 Directory Structure
+
+```text
+src/
+├── audio/         # Dynamic Audio Engine (Crossfades, Spatial SFX)
+├── core/          # GameContext, EventBus, Input System
+├── gameplay/      # Logic for Relics, NightSpawns, NPCs, and Boss Events
+├── ui/            # HTML/CSS Overlays (Minimap, Settings, Yant Tracing, Inventory)
+└── world/         # Three.js 3D Object builders (Skyline, Lotus, Weather)
+```
+
+<hr />
 
 ## 🚀 Getting Started
 
@@ -50,18 +137,12 @@ To run the game locally, follow these simple steps:
    ```bash
    npm run dev
    ```
-   Open your browser and navigate to the local server address (usually `http://127.0.0.1:5173`) to play the game!
+   Open your browser and navigate to `http://127.0.0.1:5173`. *Please note: Initial load may take 1-5 minutes to bake high-quality 3D assets.*
 
-## 🎮 Controls
-- **Mouse**: Click to interact or capture the camera. Move to look around.
-- **Keyboard**: Use `W`, `A`, `S`, `D` to move. Press `Esc` to release the mouse cursor.
-- **Inventory (I / Tab)**: Open your bag to view collected relics and lore.
-- **Action (E / Enter)**: Interact with NPCs, read signs, pick up relics, or confirm battle selections.
-- **Back (Q)**: Go back in menus.
+<hr />
 
-## 🤝 Development
-
-This project is actively being developed. Future updates will introduce new areas, mechanics, and interactive features.
-
-## 📝 License
-Copyright (c) 2026 Claude opus5 . All Rights Reserved.
+<div align="center">
+  <i>Developed with ❤️ for the love of Khmer Culture.</i>
+  <br/>
+  <b>Copyright (c) 2026. All Rights Reserved.</b>
+</div>
