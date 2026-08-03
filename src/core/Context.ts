@@ -105,4 +105,8 @@ export const EVENTS = {
   TOGGLE_INVENTORY: 'inventory:toggle',
   /** Start the Yant Tracing minigame. Payload: { onComplete: (success: boolean) => void } */
   START_YANT_GAME: 'minigame:yant:start',
+  /** Player planted a boundary stone */
+  SEIMA_PLANTED: 'seima:planted',
+  /** The final barrier is cast */
+  BARRIER_ACTIVATED: 'seima:barrier',
 } as const;

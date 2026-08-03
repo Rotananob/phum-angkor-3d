@@ -23,6 +23,7 @@ import { buildFireflies } from './Fireflies';
 import { buildLotusPonds } from './LotusPonds';
 import { buildRelics } from '../gameplay/Relics';
 import { buildSealedChests } from '../gameplay/SealedChests';
+import { buildSeimaEvent } from '../gameplay/SeimaEvent';
 
 /**
  * World — orchestrates the build order for Phum Angkor.
@@ -97,6 +98,7 @@ export class World {
       ['Lotus Ponds', buildLotusPonds],
       ['Ancient Relics', buildRelics],
       ['Sealed Chests', buildSealedChests],
+      ['Boss Event: Seima', buildSeimaEvent],
     ];
 
     // Per-step timings. Load time is on the player's critical path and every
