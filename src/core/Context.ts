@@ -99,4 +99,8 @@ export const EVENTS = {
   WORLD_READY: 'world:ready',
   /** Updates the active quest in the UI. Payload: { text: string } */
   QUEST_UPDATE: 'quest:update',
+  /** Player collected a relic. Payload: { id: string, name: string, lore: string } */
+  RELIC_COLLECTED: 'relic:collected',
+  /** Toggle inventory screen. */
+  TOGGLE_INVENTORY: 'inventory:toggle',
 } as const;

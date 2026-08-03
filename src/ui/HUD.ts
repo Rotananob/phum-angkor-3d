@@ -60,6 +60,10 @@ export class HUD {
 
   private clock: HTMLElement;
   private questLog: HTMLElement;
+  private inventoryScreen: HTMLElement;
+  private inventoryList: HTMLElement;
+  private inventoryOpen = false;
+  private inventoryItems: { id: string, name: string, lore: string }[] = [];
 
   private booted = false;
   private auto = false;
@@ -99,6 +103,17 @@ export class HUD {
     this.questLog = el('div', 'pt-quest-log');
     this.questLog.style.display = 'none'; // Hidden until first quest
     this.root.appendChild(this.questLog);
+
+    // --- inventory screen ------------------------------------------------
+    this.inventoryScreen = el('div', 'pt-inventory');
+    this.inventoryScreen.style.display = 'none';
+    
+    const invTitle = el('h2', 'pt-inventory__title', 'Collected Relics');
+    this.inventoryList = el('div', 'pt-inventory__list');
+    
+    this.inventoryScreen.appendChild(invTitle);
+    this.inventoryScreen.appendChild(this.inventoryList);
+    this.root.appendChild(this.inventoryScreen);
 
     // --- dialogue --------------------------------------------------------
     this.dialogue = new DialogueBox(ctx);
@@ -150,12 +165,64 @@ export class HUD {
       }
     });
 
+    ctx.events.on(EVENTS.RELIC_COLLECTED, (payload) => {
+      const p = payload as { id: string, name: string, lore: string };
+      this.inventoryItems.push(p);
+      this.renderInventory();
+    });
+
+    ctx.events.on(EVENTS.TOGGLE_INVENTORY, () => {
+      this.toggleInventory();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!this.booted || this.start.visible) return;
+      if (e.key === 'i' || e.key === 'I' || e.key === 'Tab') {
+        e.preventDefault();
+        this.toggleInventory();
+      }
+    });
+
     // A refused lock is not a pause — the browser said no. Without this the
     // card would already be gone and `suspended` already false, dropping the
     // player into the world with a free cursor and a camera that cannot turn.
     ctx.engine.input.onLockError = () => this.onLockDenied();
 
     document.addEventListener('pointerlockchange', this.onLockChange);
+  }
+
+  private toggleInventory(): void {
+    if (this.dialogue.isOpen) return; // Don't open if talking
+    
+    this.inventoryOpen = !this.inventoryOpen;
+    this.inventoryScreen.style.display = this.inventoryOpen ? 'flex' : 'none';
+    
+    if (this.inventoryOpen) {
+      this.setPrompt(false);
+      this.crosshair.classList.remove('is-on');
+      document.exitPointerLock();
+      this.ctx.engine.input.suspended = true;
+    } else {
+      this.ctx.engine.renderer.domElement.requestPointerLock();
+      this.ctx.engine.input.suspended = false;
+      this.crosshair.classList.add('is-on');
+      this.setFocus(this.ctx.interaction.focused);
+    }
+  }
+
+  private renderInventory(): void {
+    this.inventoryList.innerHTML = '';
+    if (this.inventoryItems.length === 0) {
+      this.inventoryList.appendChild(el('div', 'pt-inventory__empty', 'No relics found yet. Explore the village!'));
+      return;
+    }
+
+    for (const item of this.inventoryItems) {
+      const row = el('div', 'pt-inventory__item');
+      row.appendChild(el('div', 'pt-inventory__name', item.name));
+      row.appendChild(el('div', 'pt-inventory__lore', item.lore));
+      this.inventoryList.appendChild(row);
+    }
   }
 
   /* ------------------------------------------------------------ loading */

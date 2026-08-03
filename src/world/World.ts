@@ -21,6 +21,7 @@ import { buildNightSpawns } from '../gameplay/NightSpawns';
 import { buildAngkorSkyline } from './AngkorSkyline';
 import { buildFireflies } from './Fireflies';
 import { buildLotusPonds } from './LotusPonds';
+import { buildRelics } from '../gameplay/Relics';
 
 /**
  * World — orchestrates the build order for Phum Angkor.
@@ -93,6 +94,7 @@ export class World {
       ['Angkor Skyline', buildAngkorSkyline],
       ['Fireflies', buildFireflies],
       ['Lotus Ponds', buildLotusPonds],
+      ['Ancient Relics', buildRelics],
     ];
 
     // Per-step timings. Load time is on the player's critical path and every
