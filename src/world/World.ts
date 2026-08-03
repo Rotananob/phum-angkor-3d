@@ -17,6 +17,11 @@ import { buildRain } from '../fx/Rain';
 import { buildNPCs } from '../gameplay/NPCs';
 import { buildNightSpawns } from '../gameplay/NightSpawns';
 
+// Phase 1.3 Additions
+import { buildAngkorSkyline } from './AngkorSkyline';
+import { buildFireflies } from './Fireflies';
+import { buildLotusPonds } from './LotusPonds';
+
 /**
  * World — orchestrates the build order for Phum Angkor.
  *
@@ -85,6 +90,9 @@ export class World {
       ['Weather system', buildRain],
       ['NPCs and Dialogues', buildNPCs],
       ['Night Spawns', buildNightSpawns],
+      ['Angkor Skyline', buildAngkorSkyline],
+      ['Fireflies', buildFireflies],
+      ['Lotus Ponds', buildLotusPonds],
     ];
 
     // Per-step timings. Load time is on the player's critical path and every
