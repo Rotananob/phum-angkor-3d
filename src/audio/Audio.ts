@@ -141,10 +141,26 @@ export class AudioDirector {
   private indoorMix = 0;
   private duck = 0;
   private dialogueOpen = false;
+  
+  // ---- MP3 Audio Overrides (Phase 1.2) -----------------------------------
+  private trackDay = new Audio('/audio/pinpeat_day.mp3');
+  private trackNight = new Audio('/audio/night_ambient.mp3');
+  private sfxJumpscare = new Audio('/audio/sfx_jumpscare.mp3');
+  private sfxLiberate = new Audio('/audio/sfx_liberate.mp3');
+  private sfxClick = new Audio('/audio/sfx_click.mp3');
+  private isNight = false;
+  private audioInitialized = false;
 
   constructor(ctx: GameContext) {
     this.ctx = ctx;
     this.rng = new Rng((ctx.seed | 0) ^ 0x5eed_a17);
+    
+    // Set up MP3 loops
+    this.trackDay.loop = true;
+    this.trackNight.loop = true;
+    this.trackDay.volume = 0;
+    this.trackNight.volume = 0;
+
     this.wireEvents();
   }
 
@@ -189,6 +205,13 @@ export class AudioDirector {
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setValueAtTime(0.0001, now);
     this.master.gain.linearRampToValueAtTime(0.85, now + 2.6);
+
+    // Phase 1.2: Initialize HTML5 Audio playback (browsers require user interaction first)
+    if (!this.audioInitialized) {
+      this.audioInitialized = true;
+      this.trackDay.play().catch(() => {});
+      this.trackNight.play().catch(() => {});
+    }
   }
 
   /** resume() rejects on some platforms; a soundless game must never throw. */
@@ -293,7 +316,15 @@ export class AudioDirector {
     ev.on('battle:end', () => this.setMode('field'));
     ev.on('battle:hit', (p) => this.battleHit((p as { eff?: number })?.eff ?? 1));
     ev.on('battle:faint', () => this.faintTone());
-    ev.on('battle:victory', () => this.victoryJingle());
+    ev.on('battle:victory', () => {
+      this.victoryJingle();
+      const sfx = this.sfxLiberate.cloneNode() as HTMLAudioElement;
+      sfx.play().catch(() => {});
+    });
+    ev.on('jumpscare', () => {
+      const sfx = this.sfxJumpscare.cloneNode() as HTMLAudioElement;
+      sfx.play().catch(() => {});
+    });
   }
 
   /** Switches the music engine between the field and battle scores. */
@@ -323,6 +354,9 @@ export class AudioDirector {
 
   /** Soft confirm blip: a small upward two-note gesture. */
   confirm(): void {
+    const sfx = this.sfxClick.cloneNode() as HTMLAudioElement;
+    sfx.play().catch(() => {});
+
     const ac = this.ac;
     if (!ac) return;
     const t = this.gate(0.06);
@@ -452,6 +486,26 @@ export class AudioDirector {
     if (this.mixAccum >= 0.08) {
       this.mixAccum = 0;
       this.updateMix(ac, now);
+      
+      // Phase 1.2: Update MP3 Volume Fading
+      const time = this.ctx.env.timeOfDay;
+      this.isNight = time >= 18.5 || time <= 5.5;
+      
+      const fadeSpeed = 0.5 * 0.08; // 0.08 seconds per tick
+      const targetDay = this.isNight ? 0 : 0.6;
+      const targetNight = this.isNight ? 0.6 : 0;
+      
+      // Smooth fade for HTMLAudioElements
+      if (Math.abs(this.trackDay.volume - targetDay) > 0.01) {
+        this.trackDay.volume += Math.sign(targetDay - this.trackDay.volume) * Math.min(fadeSpeed, Math.abs(targetDay - this.trackDay.volume));
+      }
+      if (Math.abs(this.trackNight.volume - targetNight) > 0.01) {
+        this.trackNight.volume += Math.sign(targetNight - this.trackNight.volume) * Math.min(fadeSpeed, Math.abs(targetNight - this.trackNight.volume));
+      }
+      
+      // Fade out synth music if MP3s are taking over (if files exist)
+      // For now we will keep synth playing softly underneath or as a fallback.
+      // If we want to mute synth completely, we'd set musicBus.gain to 0 here.
     }
 
     // --- birdsong and cicadas: sparse, randomised motifs, daylight and outdoors only.
