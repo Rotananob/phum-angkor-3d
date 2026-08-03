@@ -33,12 +33,12 @@ export class LoadingScreen {
   private loreEl: HTMLElement;
 
   private loreTexts = [
-    "Did you know? The Seima stones were planted centuries ago to ward off evil spirits.",
-    "Beware the shadows at night. The lost souls of ancient warriors still roam the dark.",
-    "Press 'I' or 'Tab' to open your inventory and read the history of the relics you find.",
-    "You can use the Golden Yant to liberate the tormented souls instead of destroying them.",
-    "Listen closely to the ambient sounds. The music will warn you of approaching danger.",
-    "Help the villagers. Yiey Mao and Ta Meas have lived here their whole lives."
+    "តើអ្នកដឹងទេ? ថ្មសីមាត្រូវបានដាំដើម្បីការពារវិញ្ញាណអាក្រក់មិនឲ្យចូលក្នុងភូមិ។",
+    "ប្រយ័ត្នស្រមោលនៅពេលយប់... ព្រលឹងដូនតាដែលត្រូវបណ្តាសានៅតែវិលវល់ក្នុងភាពងងឹត។",
+    "ចុចអក្សរ 'I' ឬ 'Tab' ដើម្បីបើកកាបូប និងអានប្រវត្តិសាស្ត្រនៃវត្ថុបុរាណ (Lore of Relics)។",
+    "ប្រើប្រាស់ 'យ័ន្តមាស' និងធម៌មេត្តា ដើម្បីរំដោះព្រលឹង ជំនួសឲ្យការបំផ្លាញពួកគេ។",
+    "ស្តាប់សំឡេងខ្យល់ និងតន្ត្រី... វានឹងប្រាប់អ្នកនៅពេលមានគ្រោះថ្នាក់ចូលមកជិត។ (Listen closely)",
+    "ជួយអ្នកភូមិផង។ យាយម៉ៅ និងតាមាស កំពុងរង់ចាំអ្នក។"
   ];
   private loreIndex = 0;
   private loreInterval = 0;
@@ -67,12 +67,12 @@ export class LoadingScreen {
     inner.appendChild(h1);
     inner.appendChild(el('p', 'pt-subtitle', 'The Legacy of the Khmer Empire'));
 
-    const disclaimer = el('p', 'pt-loading-disclaimer', 'Preparing high-quality 3D assets and environment. This may take 1 to 5 minutes depending on your internet connection and device performance. Please be patient!');
+    const disclaimer = el('p', 'pt-loading-disclaimer', 'កំពុងរៀបចំក្រាហ្វិក 3D គុណភាពខ្ពស់... ដំណើរការនេះអាចចំណាយពេល ១ ទៅ ៥ នាទីអាស្រ័យលើអ៊ីនធឺណិត និងឧបករណ៍របស់អ្នក។ (Preparing 3D assets... Please wait 1-5 mins)');
     inner.appendChild(disclaimer);
     
     this.loreEl = el('div', 'pt-loading-lore');
     this.loreEl.textContent = this.loreTexts[0];
-    inner.appendChild(this.loreEl);
+    this.el.appendChild(this.loreEl); // Append to overlay instead of inner so it can move freely
 
     const bar = el('div', 'pt-bar');
     this.fill = el('div', 'pt-bar__fill');
@@ -90,14 +90,29 @@ export class LoadingScreen {
     this.tick = this.tick.bind(this);
     this.raf = requestAnimationFrame(this.tick);
     
+    // Add creepy animated background layer
+    const creepyBg = el('div', 'pt-loading-bg');
+    this.el.insertBefore(creepyBg, this.el.firstChild);
+    
     this.loreInterval = window.setInterval(() => {
       this.loreEl.style.opacity = '0';
       setTimeout(() => {
         this.loreIndex = (this.loreIndex + 1) % this.loreTexts.length;
         this.loreEl.textContent = this.loreTexts[this.loreIndex];
+        
+        // Random position (avoiding the exact center where the logo is)
+        // Screen bounds: 10% to 80% height, 5% to 70% width
+        const randomY = Math.floor(Math.random() * 70) + 10; 
+        const randomX = Math.floor(Math.random() * 60) + 5;
+        this.loreEl.style.top = `${randomY}%`;
+        this.loreEl.style.left = `${randomX}%`;
+        this.loreEl.style.bottom = 'auto';
+        this.loreEl.style.right = 'auto';
+        this.loreEl.style.transform = `scale(${0.9 + Math.random() * 0.3})`; // slight size variation
+        
         this.loreEl.style.opacity = '1';
-      }, 500); // Wait for fade out
-    }, 5000); // Change every 5 seconds
+      }, 800); // Wait for fade out (slower, more creepy)
+    }, 4500); // Change every 4.5 seconds
   }
 
   set(label: string, pct: number): void {

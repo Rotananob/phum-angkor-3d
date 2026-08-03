@@ -262,25 +262,39 @@
 /* --------------------------------------------------------- loading screen */
 
 .pt-loading {
-  background: radial-gradient(120% 90% at 50% 12%, #7fb6e4 0%, #4a86c4 42%, #24446e 100%);
+  background: radial-gradient(120% 90% at 50% 12%, #0a0a0c 0%, #050508 42%, #000000 100%);
   z-index: 3;
+  overflow: hidden;
+}
+
+.pt-loading-bg {
+  position: absolute;
+  inset: -10%; /* slightly larger to allow rotation/scaling without clipping */
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(20, 5, 5, 0.4) 0%, rgba(0, 0, 0, 0.95) 80%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  z-index: 0;
+  animation: pt-creepy-pulse 10s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes pt-creepy-pulse {
+  0% { transform: scale(1) rotate(0deg); filter: hue-rotate(0deg) blur(0px); opacity: 0.8; }
+  50% { transform: scale(1.05) rotate(1deg); filter: hue-rotate(15deg) blur(2px); opacity: 1; }
+  100% { transform: scale(1.02) rotate(-1deg); filter: hue-rotate(-10deg) blur(1px); opacity: 0.9; }
 }
 
 .pt-loading::after {
-  /* Warm sun bloom high in the frame, plus a soft corner vignette. The screen
-     should already feel like the 9:30am sky it is about to become. */
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(46vw 40vh at 50% 6%, rgba(255, 243, 214, 0.42), rgba(255, 243, 214, 0) 70%),
-    radial-gradient(120% 100% at 50% 50%, rgba(16, 34, 60, 0) 46%, rgba(14, 28, 50, 0.42) 100%);
+  background: radial-gradient(46vw 40vh at 50% 6%, rgba(255, 215, 0, 0.1), rgba(0, 0, 0, 0) 70%);
   pointer-events: none;
 }
 
 .pt-loading__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(560px, 82vw);
   text-align: center;
 }
@@ -334,16 +348,25 @@
 }
 
 .pt-loading-lore {
-  margin: 25px auto 0;
-  max-width: 90%;
-  font-size: clamp(14px, 1.2vw, 18px);
+  position: absolute;
+  z-index: 3;
+  max-width: 350px;
+  font-size: clamp(14px, 1.4vw, 18px);
   color: var(--pt-gold);
-  line-height: 1.5;
-  min-height: 55px;
-  transition: opacity 0.5s ease;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  line-height: 1.6;
+  transition: all 0.8s ease; /* smooth fade and slight movement */
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 1), 0 0 20px rgba(255, 215, 0, 0.4);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Fallback for initial load */
+.pt-loading-lore:first-child {
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .pt-bar {
