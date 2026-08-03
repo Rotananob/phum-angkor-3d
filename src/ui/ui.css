@@ -320,6 +320,32 @@
   color: rgba(250, 243, 228, 0.74);
 }
 
+.pt-loading-disclaimer {
+  margin: 20px auto 0;
+  max-width: 85%;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+  font-style: italic;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pt-loading-lore {
+  margin: 25px auto 0;
+  max-width: 90%;
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: var(--pt-gold);
+  line-height: 1.5;
+  min-height: 55px;
+  transition: opacity 0.5s ease;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
 .pt-bar {
   position: relative;
   margin: clamp(26px, 4vh, 44px) auto 0;

@@ -30,6 +30,18 @@ export class LoadingScreen {
   private fill: HTMLElement;
   private stepEl: HTMLElement;
   private pctEl: HTMLElement;
+  private loreEl: HTMLElement;
+
+  private loreTexts = [
+    "Did you know? The Seima stones were planted centuries ago to ward off evil spirits.",
+    "Beware the shadows at night. The lost souls of ancient warriors still roam the dark.",
+    "Press 'I' or 'Tab' to open your inventory and read the history of the relics you find.",
+    "You can use the Golden Yant to liberate the tormented souls instead of destroying them.",
+    "Listen closely to the ambient sounds. The music will warn you of approaching danger.",
+    "Help the villagers. Yiey Mao and Ta Meas have lived here their whole lives."
+  ];
+  private loreIndex = 0;
+  private loreInterval = 0;
 
   /** 0..1 target set by the world builder. */
   private target = 0;
@@ -53,7 +65,14 @@ export class LoadingScreen {
 
     const h1 = el('h1', 'pt-title', 'PHUM ANGKOR');
     inner.appendChild(h1);
-    inner.appendChild(el('p', 'pt-subtitle', 'Shades of your journey'));
+    inner.appendChild(el('p', 'pt-subtitle', 'The Legacy of the Khmer Empire'));
+
+    const disclaimer = el('p', 'pt-loading-disclaimer', 'Preparing high-quality 3D assets and environment. This may take 1 to 5 minutes depending on your internet connection and device performance. Please be patient!');
+    inner.appendChild(disclaimer);
+    
+    this.loreEl = el('div', 'pt-loading-lore');
+    this.loreEl.textContent = this.loreTexts[0];
+    inner.appendChild(this.loreEl);
 
     const bar = el('div', 'pt-bar');
     this.fill = el('div', 'pt-bar__fill');
@@ -70,6 +89,15 @@ export class LoadingScreen {
     this.el.appendChild(inner);
     this.tick = this.tick.bind(this);
     this.raf = requestAnimationFrame(this.tick);
+    
+    this.loreInterval = window.setInterval(() => {
+      this.loreEl.style.opacity = '0';
+      setTimeout(() => {
+        this.loreIndex = (this.loreIndex + 1) % this.loreTexts.length;
+        this.loreEl.textContent = this.loreTexts[this.loreIndex];
+        this.loreEl.style.opacity = '1';
+      }, 500); // Wait for fade out
+    }, 5000); // Change every 5 seconds
   }
 
   set(label: string, pct: number): void {
@@ -126,6 +154,7 @@ export class LoadingScreen {
   private dissolve(): void {
     this.done = true;
     cancelAnimationFrame(this.raf);
+    clearInterval(this.loreInterval);
     this.el.classList.add('is-hidden');
     window.setTimeout(() => {
       this.el.classList.add('is-gone');
