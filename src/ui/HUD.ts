@@ -17,6 +17,8 @@ import type { Interactable } from '../world/Interaction';
 import { LoadingScreen, StartCard, el } from './Menu';
 import { DialogueBox } from './Dialogue';
 import { YantMinigame } from './YantMinigame';
+import { Minimap } from './Minimap';
+import { SettingsMenu } from './SettingsMenu';
 
 /** Pretty names for the raw key codes an interactable can ask for. */
 const KEY_LABEL: Record<string, string> = {
@@ -67,6 +69,8 @@ export class HUD {
   private inventoryItems: { id: string, name: string, lore: string }[] = [];
   
   private yantGame: YantMinigame;
+  private minimap: Minimap;
+  private settings: SettingsMenu;
 
   private booted = false;
   private auto = false;
@@ -132,6 +136,12 @@ export class HUD {
     
     this.yantGame = new YantMinigame();
     this.root.appendChild(this.yantGame.root);
+
+    this.minimap = new Minimap(ctx);
+    this.root.appendChild(this.minimap.root);
+
+    this.settings = new SettingsMenu(ctx);
+    this.root.appendChild(this.settings.root);
 
     // Mount inside the app container so overlay clicks still bubble to the
     // engine's gesture handler (pointer lock + audio unlock).
@@ -205,6 +215,23 @@ export class HUD {
       }
     });
 
+    // We'll hook into StartCard visibility for the settings menu
+    const prevStartHide = this.start.hide.bind(this.start);
+    const prevStartShow = this.start.show.bind(this.start);
+    
+    this.start.show = (mode, dur) => {
+      prevStartShow(mode, dur);
+      // Automatically show settings if paused
+      if (mode === 'paused') {
+         if (!this.settings.isVisible) this.settings.toggle();
+      }
+    };
+    
+    this.start.hide = () => {
+      prevStartHide();
+      if (this.settings.isVisible) this.settings.toggle();
+    };
+
     // A refused lock is not a pause — the browser said no. Without this the
     // card would already be gone and `suspended` already false, dropping the
     // player into the world with a free cursor and a camera that cannot turn.
@@ -268,6 +295,7 @@ export class HUD {
 
   update(dt: number): void {
     this.dialogue.update(dt);
+    this.minimap.update();
 
     if (this.lockReturn > 0) {
       this.lockReturn -= dt;

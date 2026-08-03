@@ -757,6 +757,128 @@ canvas {
   touch-action: none;
 }
 
+/* ------------------------------------------------------------- minimap */
+.pt-minimap {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 150px;
+  height: 150px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.pt-minimap canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  background: transparent;
+  border: none;
+}
+
+/* ------------------------------------------------------------- settings */
+
+.pt-settings {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  color: #f0e6d2;
+}
+
+.pt-settings__title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pt-gold);
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.pt-settings__content {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  min-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pt-settings__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.pt-settings__label {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.pt-settings__slider {
+  flex: 1;
+  max-width: 150px;
+  accent-color: var(--pt-gold);
+  cursor: pointer;
+}
+
+.pt-settings__select {
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 12px;
+  border-radius: 4px;
+  outline: none;
+  font-family: inherit;
+}
+
+.pt-settings__actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.pt-btn {
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.pt-btn--primary {
+  background: var(--pt-gold);
+  color: #000;
+}
+.pt-btn--primary:hover {
+  background: #ffc140;
+}
+
+.pt-btn--danger {
+  background: rgba(255, 0, 0, 0.2);
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+}
+.pt-btn--danger:hover {
+  background: #ff6b6b;
+  color: #fff;
+}
+
 /* ----------------------------------------------------------- responsive */
 
 @media (max-width: 620px) {
