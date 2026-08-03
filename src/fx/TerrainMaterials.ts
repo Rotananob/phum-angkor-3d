@@ -313,7 +313,7 @@ export function packScalarQuad(
  *  - `b`  is an uncorrelated scalar used for macro albedo / hue drift.
  *  - `a`  is a broad soft-cloud term used to modulate detail-scale blending.
  */
-export function terrainWarpTexture(size = 256): THREE.DataTexture {
+export function terrainWarpTexture(size = 64): THREE.DataTexture {
   return cached('terrain.warp', () => {
     const data = new Uint8Array(size * size * 4);
     for (let j = 0; j < size; j++) {

@@ -217,7 +217,7 @@ export function contactTexture(): THREE.Texture {
 /* Walls — trowelled plaster                                           */
 /* ------------------------------------------------------------------ */
 
-export function labPlasterMaps(key: string, tint: number, size = 512): MaterialMaps {
+export function labPlasterMaps(key: string, tint: number, size = 128): MaterialMaps {
   const h = (u: number, v: number) => {
     const trowel = tileableFbm(N.plaster, u * 0.9, v * 2.4, 9, 4);
     const grit = tileableFbm(N.plaster, u + 3, v, 120, 2);
@@ -248,7 +248,7 @@ export function labPlasterMaps(key: string, tint: number, size = 512): MaterialM
 /* ------------------------------------------------------------------ */
 
 /** Vertical tongue-and-groove boards, 12 cm pitch, with a bead at each seam. */
-export function beadboardMaps(key: string, tint: number, size = 512): MaterialMaps {
+export function beadboardMaps(key: string, tint: number, size = 128): MaterialMaps {
   const pitch = 8; // boards per metre-period => 12.5 cm boards
   const profile = (u: number) => {
     const p = u * pitch;
@@ -299,7 +299,7 @@ export function beadboardMaps(key: string, tint: number, size = 512): MaterialMa
  * Distinct from the exterior's `paintedWoodMaps`, which is opaque paint over
  * plank seams — this is oiled timber where the figure is the material.
  */
-export function hardwoodMaps(key: string, dark: number, light: number, scale = 1, size = 512): MaterialMaps {
+export function hardwoodMaps(key: string, dark: number, light: number, scale = 1, size = 128): MaterialMaps {
   const grain = (u: number, v: number) => {
     // A *little* warp so the rings drift instead of running dead straight. Any
     // more than a few percent of the ring pitch and the figure stops reading as
@@ -364,7 +364,7 @@ export function hardwoodMaps(key: string, dark: number, light: number, scale = 1
 /* ------------------------------------------------------------------ */
 
 /** Thick oil paint over timber — skirting, cornice, window frames, doors. */
-export function paintedTrimMaps(key: string, tint: number, size = 384): MaterialMaps {
+export function paintedTrimMaps(key: string, tint: number, size = 128): MaterialMaps {
   const h = (u: number, v: number) => {
     const brush = tileableFbm(N.plaster, u * 0.4, v * 3.2, 26, 3);
     const orange = tileableFbm(N.plaster, u * 4 + 2, v * 4, 60, 2);
@@ -392,7 +392,7 @@ export function paintedTrimMaps(key: string, tint: number, size = 384): Material
 /* Brushed steel                                                       */
 /* ------------------------------------------------------------------ */
 
-export function brushedMetalMaps(size = 384): MaterialMaps {
+export function brushedMetalMaps(size = 128): MaterialMaps {
   const h = (u: number, v: number) => {
     const streak = tileableFbm(N.metal, u * 0.06, v * 5, 220, 2);
     return clamp(0.55 + streak * 0.4, 0, 1);
@@ -419,7 +419,7 @@ export function brushedMetalMaps(size = 384): MaterialMaps {
 /* Woven cloth — rug, stool seat, chair pad                            */
 /* ------------------------------------------------------------------ */
 
-export function wovenMaps(key: string, warp: number, weft: number, threads = 90, size = 384): MaterialMaps {
+export function wovenMaps(key: string, warp: number, weft: number, threads = 90, size = 128): MaterialMaps {
   const weave = (u: number, v: number) => {
     const a = Math.sin(u * threads * Math.PI * 2);
     const b = Math.sin(v * threads * Math.PI * 2);
@@ -461,7 +461,7 @@ export function wovenMaps(key: string, warp: number, weft: number, threads = 90,
  * label panel and a head/tail cap give every book a printed spine at almost no
  * cost, which is what stops a wall of books reading as a striped box.
  */
-export function bookSpineMaps(size = 256): MaterialMaps {
+export function bookSpineMaps(size = 64): MaterialMaps {
   const band = (v: number) => {
     // v runs up the spine in the book's own metre space, period 1.
     const f = ((v % 1) + 1) % 1;
@@ -515,7 +515,7 @@ export function bookSpineMaps(size = 256): MaterialMaps {
 /* Paper                                                               */
 /* ------------------------------------------------------------------ */
 
-export function paperMaps(size = 256): MaterialMaps {
+export function paperMaps(size = 64): MaterialMaps {
   const h = (u: number, v: number) => 0.5 + tileableFbm(N.paper, u, v, 60, 3) * 0.4;
   return {
     map: cached('lab.paper.albedo', () =>
@@ -542,7 +542,7 @@ export function paperMaps(size = 256): MaterialMaps {
 /* Terracotta and soil                                                 */
 /* ------------------------------------------------------------------ */
 
-export function terracottaMaps(size = 384): MaterialMaps {
+export function terracottaMaps(size = 128): MaterialMaps {
   const h = (u: number, v: number) => {
     const rings = Math.abs(Math.sin(v * 46 * Math.PI)) ** 0.7;
     const clay = tileableFbm(N.tile, u * 2, v * 2, 70, 3);
@@ -567,7 +567,7 @@ export function terracottaMaps(size = 384): MaterialMaps {
   };
 }
 
-export function potSoilMaps(size = 256): MaterialMaps {
+export function potSoilMaps(size = 64): MaterialMaps {
   const h = (u: number, v: number) => {
     const w = worley(u, v, 16, 7);
     return clamp(0.4 + smoothstep(0.3, 0.02, w.f1) * 0.5 + tileableFbm(N.plaster, u, v, 40, 3) * 0.2, 0, 1);
@@ -592,7 +592,7 @@ export function potSoilMaps(size = 256): MaterialMaps {
 /* Leaf                                                                */
 /* ------------------------------------------------------------------ */
 
-export function leafMaps(size = 256): MaterialMaps {
+export function leafMaps(size = 64): MaterialMaps {
   const h = (u: number, v: number) => {
     const mid = 1 - smoothstep(0.0, 0.05, Math.abs(u - 0.5));
     const ribs = Math.abs(Math.sin((v * 9 + (u - 0.5) * 5) * Math.PI)) ** 1.5;

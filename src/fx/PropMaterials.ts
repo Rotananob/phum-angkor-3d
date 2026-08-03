@@ -127,7 +127,7 @@ function timberHeight(u: number, v: number, grain: number): number {
   return clamp(0.62 - rings * 0.24 + fine * 0.10 - knotMask * 0.30 - check * 0.42, 0, 1);
 }
 
-export function timberMaps(key: string, tint: number, grain = 5, size = 512): MaterialMaps {
+export function timberMaps(key: string, tint: number, grain = 5, size = 128): MaterialMaps {
   const h = (u: number, v: number) => timberHeight(u, v, grain);
   return {
     map: cached(`prop.wood.${key}.albedo`, () =>
@@ -163,7 +163,7 @@ export function timberMaps(key: string, tint: number, grain = 5, size = 512): Ma
 }
 
 /** Painted timber — the grain reads *through* thin paint, chipped at the edges. */
-export function paintedTimberMaps(key: string, tint: number, size = 512): MaterialMaps {
+export function paintedTimberMaps(key: string, tint: number, size = 128): MaterialMaps {
   const h = (u: number, v: number) => {
     const t = timberHeight(u, v, 4);
     // Paint fills the grain, so the surface height is a flattened version of it.
@@ -206,7 +206,7 @@ export function paintedTimberMaps(key: string, tint: number, size = 512): Materi
  * down to primer, and a faint rust bloom in the low spots. White base so the
  * merged mesh can tint per-object through vertex colour.
  */
-export function paintedMetalMaps(size = 512): MaterialMaps {
+export function paintedMetalMaps(size = 128): MaterialMaps {
   const peel = (u: number, v: number) => tileableFbm(METAL, u, v, 46, 3) * 0.5 + 0.5;
   const chipField = (u: number, v: number) => {
     const w = worley(u, v, 19, 61);
@@ -255,7 +255,7 @@ export function paintedMetalMaps(size = 512): MaterialMaps {
 }
 
 /** Bare galvanised / forged steel for pail bands, blades and lamp ironwork. */
-export function bareMetalMaps(size = 512): MaterialMaps {
+export function bareMetalMaps(size = 128): MaterialMaps {
   const h = (u: number, v: number) => {
     const hammer = worley(u, v, 13, 7).f1;
     const scratch = Math.abs(tileableFbm(METAL, u * 5 + 1, v * 0.4, 40, 3));
@@ -285,7 +285,7 @@ export function bareMetalMaps(size = 512): MaterialMaps {
 /* Granite                                                             */
 /* ------------------------------------------------------------------ */
 
-export function graniteMaps(size = 512): MaterialMaps {
+export function graniteMaps(size = 128): MaterialMaps {
   const h = (u: number, v: number) => {
     const pit = worley(u, v, 26, 3).f1;
     const band = tileableFbm(ROCK, u * 1.6, v * 0.7, 9, 4);
@@ -329,7 +329,7 @@ export function graniteMaps(size = 512): MaterialMaps {
 /* Soil                                                                */
 /* ------------------------------------------------------------------ */
 
-export function soilMaps(size = 384): MaterialMaps {
+export function soilMaps(size = 128): MaterialMaps {
   const h = (u: number, v: number) => {
     const lump = worley(u, v, 16, 5).f1;
     const fine = tileableFbm(SOIL, u * 2, v * 2, 70, 3);
@@ -356,7 +356,7 @@ export function soilMaps(size = 384): MaterialMaps {
 /* Linen / rope                                                        */
 /* ------------------------------------------------------------------ */
 
-export function linenMaps(size = 384): MaterialMaps {
+export function linenMaps(size = 128): MaterialMaps {
   const h = (u: number, v: number) => {
     // Plain weave: two out-of-phase square waves crossing.
     const warp = Math.sin(u * Math.PI * 2 * 64) * 0.5 + 0.5;
@@ -381,7 +381,7 @@ export function linenMaps(size = 384): MaterialMaps {
   };
 }
 
-export function ropeMaps(size = 256): MaterialMaps {
+export function ropeMaps(size = 64): MaterialMaps {
   // Three-strand lay: a sawtooth in the diagonal, plus fibre fuzz.
   const h = (u: number, v: number) => {
     const lay = Math.abs(((u * 3 + v * 0.5) % 1) - 0.5) * 2;
@@ -415,7 +415,7 @@ export function ropeMaps(size = 256): MaterialMaps {
  * stamp. Alpha lives in `map` rather than in an alphaMap so the whole system
  * costs one texture fetch.
  */
-export function dirtDecalTexture(size = 256): THREE.DataTexture {
+export function dirtDecalTexture(size = 64): THREE.DataTexture {
   return cached('prop.decal.dirt', () => {
     const data = new Uint8Array(size * size * 4);
     for (let j = 0; j < size; j++) {

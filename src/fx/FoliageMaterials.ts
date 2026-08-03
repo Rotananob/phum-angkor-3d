@@ -569,7 +569,7 @@ export function leafMaps(key: string, dark: number, light: number, size = 1024):
  * tile is ~2.5 m, so five cells across is a ~50 cm gap, and a fleck of sun
  * smaller than ~20 cm is below the VSM blur radius and would smear back to grey.
  */
-export function canopyPerforationMap(size = 256): THREE.Texture {
+export function canopyPerforationMap(size = 64): THREE.Texture {
   return cached('canopy.perforation', () => {
     const tex = bakeScalarMap(size, (u, v) => {
       const big = worley(u, v, 5, 401);
@@ -685,7 +685,7 @@ export function barkSet(
   dark: number,
   light: number,
   roughShare = 1,
-  size = 512,
+  size = 128,
 ): BarkMaps {
   const h = (u: number, v: number) => barkHeight(u, v, roughShare);
   return {
@@ -739,7 +739,7 @@ export function barkSet(
  */
 export function litterTexture(key: string, seed: number, twigs = 2): THREE.Texture {
   return cached(`litter.${key}`, () => {
-    const size = 256;
+    const size = 64;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
@@ -830,7 +830,7 @@ export function litterTexture(key: string, seed: number, twigs = 2): THREE.Textu
  */
 export function grassCardTexture(key: string, seed: number, blades = 11): THREE.Texture {
   return cached(`grasscard.${key}`, () => {
-    const size = 512;
+    const size = 128;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
@@ -943,7 +943,7 @@ export function leafClusterTexture(
   scale = 1,
 ): THREE.Texture {
   return cached(`leafcluster.${key}`, () => {
-    const size = 512;
+    const size = 128;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
@@ -1062,7 +1062,7 @@ export function leafClusterTexture(
 /** A single broad leaf with a visible midrib, alpha-cut. */
 export function leafCardTexture(key: string, seed: number): THREE.Texture {
   return cached(`leafcard.${key}`, () => {
-    const size = 256;
+    const size = 64;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
@@ -1131,7 +1131,7 @@ export function leafCardTexture(key: string, seed: number): THREE.Texture {
 /* ------------------------------------------------------------------ */
 
 /** Soft radial petal shading — a gradient plus faint veins. */
-export function petalMaps(size = 256): { map: THREE.Texture; normalMap: THREE.Texture } {
+export function petalMaps(size = 64): { map: THREE.Texture; normalMap: THREE.Texture } {
   const h = (u: number, v: number) => {
     const r = Math.hypot(u - 0.5, v - 0.5) * 2;
     const veins = Math.abs(Math.sin(Math.atan2(v - 0.5, u - 0.5) * 9)) * 0.25;
