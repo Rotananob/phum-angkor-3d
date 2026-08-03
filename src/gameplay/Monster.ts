@@ -27,6 +27,8 @@ export function buildCreature(id: SpeciesId): Creature {
     case 'squirtle': return buildSquirtle();
     case 'pidgey': return buildPidgey();
     case 'rattata': return buildRattata();
+    case 'ap':
+    case 'shadow': return buildRattata(); // Fallback for ghosts
   }
 }
 

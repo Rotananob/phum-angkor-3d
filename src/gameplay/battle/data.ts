@@ -11,9 +11,9 @@
  * random roll.
  */
 
-export type SpeciesId = 'bulbasaur' | 'charmander' | 'squirtle' | 'pidgey' | 'rattata';
+export type SpeciesId = 'bulbasaur' | 'charmander' | 'squirtle' | 'pidgey' | 'rattata' | 'ap' | 'shadow';
 
-export type TypeId = 'normal' | 'flying' | 'grass' | 'fire' | 'water' | 'poison' | 'ground';
+export type TypeId = 'normal' | 'flying' | 'grass' | 'fire' | 'water' | 'poison' | 'ground' | 'ghost' | 'dark';
 
 export type StatId = 'atk' | 'def' | 'spe' | 'acc';
 
@@ -78,6 +78,15 @@ export const MOVES: Record<string, MoveDef> = {
     pp: 15, priority: 0, category: 'status', fx: 'sand',
     effect: { stat: 'acc', delta: -1, target: 'foe' },
   },
+  'curse': {
+    id: 'curse', name: 'Dark Curse', type: 'dark', power: 40, accuracy: 1,
+    pp: 15, priority: 0, category: 'physical', fx: 'gust',
+  },
+  'spook': {
+    id: 'spook', name: 'Spook', type: 'ghost', power: 0, accuracy: 1,
+    pp: 20, priority: 0, category: 'status', fx: 'growl',
+    effect: { stat: 'atk', delta: -1, target: 'foe' },
+  }
 };
 
 export interface SpeciesBattleData {
@@ -116,6 +125,16 @@ export const SPECIES: Record<SpeciesId, SpeciesBattleData> = {
     base: { hp: 30, atk: 56, def: 35, spe: 72 },
     moves: ['tackle', 'tail-whip', 'quick-attack'],
   },
+  ap: {
+    id: 'ap', name: 'Ap (អាប)', types: ['ghost', 'flying'],
+    base: { hp: 35, atk: 50, def: 40, spe: 60 },
+    moves: ['curse', 'spook', 'gust'],
+  },
+  shadow: {
+    id: 'shadow', name: 'Shadow Spirit', types: ['dark', 'ghost'],
+    base: { hp: 50, atk: 60, def: 45, spe: 40 },
+    moves: ['tackle', 'curse', 'spook'],
+  }
 };
 
 /**
@@ -130,6 +149,8 @@ const CHART: Partial<Record<TypeId, Partial<Record<TypeId, number>>>> = {
   water: { fire: 2, ground: 2, water: 0.5, grass: 0.5 },
   poison: { grass: 2, poison: 0.5, ground: 0.5 },
   ground: { fire: 2, poison: 2, grass: 0.5, flying: 0 },
+  ghost: { ghost: 2, normal: 0 },
+  normal: { ghost: 0 },
 };
 
 /** Combined effectiveness of a move type against a defender's type list. */

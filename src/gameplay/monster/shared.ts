@@ -14,14 +14,16 @@ import { makeRng, clamp } from '../../core/Noise';
 export type StarterId = 'bulbasaur' | 'charmander' | 'squirtle';
 
 /** Every buildable species — the three starters plus the Route 1 wild fauna. */
-export type SpeciesId = StarterId | 'pidgey' | 'rattata';
+export type SpeciesId = StarterId | 'pidgey' | 'rattata' | 'ap' | 'shadow';
 
 export const SPECIES: Record<SpeciesId, { name: string; types: string[] }> = {
   bulbasaur: { name: 'Kulen', types: ['Grass', 'Poison'] },
-  charmander: { name: 'Reachsey', types: ['Fire'] },
-  squirtle: { name: 'Mekong', types: ['Water'] },
-  pidgey: { name: 'Hanuman', types: ['Fighting', 'Flying'] },
-  rattata: { name: 'Suvannamaccha', types: ['Water', 'Fairy'] },
+  charmander: { name: 'Hanuman', types: ['Fire'] },
+  squirtle: { name: 'Suvannamaccha', types: ['Water'] },
+  pidgey: { name: 'Krut', types: ['Normal', 'Flying'] },
+  rattata: { name: 'Reachsey', types: ['Normal'] },
+  ap: { name: 'Ap (អាប)', types: ['Ghost', 'Flying'] },
+  shadow: { name: 'Shadow Spirit', types: ['Dark', 'Ghost'] },
 };
 
 export interface Creature {

@@ -15,6 +15,7 @@ import { buildWildGrass } from './WildGrass';
 import { buildBattleArena } from '../gameplay/battle/BattleScene';
 import { buildRain } from '../fx/Rain';
 import { buildNPCs } from '../gameplay/NPCs';
+import { buildNightSpawns } from '../gameplay/NightSpawns';
 
 /**
  * World — orchestrates the build order for Phum Angkor.
@@ -83,6 +84,7 @@ export class World {
       ['Battle arena', buildBattleArena],
       ['Weather system', buildRain],
       ['NPCs and Dialogues', buildNPCs],
+      ['Night Spawns', buildNightSpawns],
     ];
 
     // Per-step timings. Load time is on the player's critical path and every
