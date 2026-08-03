@@ -1468,6 +1468,64 @@ function buildKhmerProps(ctx: GameContext, kit: PropKit): void {
   }
 }
 
+function buildTemples(ctx: GameContext, kit: PropKit): void {
+  const gh = ctx.collision.groundHeight;
+
+  // Let's place a couple of ruined Prasat (towers)
+  const temples = [
+    { x: -18, z: -8, yaw: Math.PI / 4 }, // West side
+    { x: 18, z: -15, yaw: -Math.PI / 6 }, // East side
+    { x: 15, z: 12, yaw: Math.PI / 8 }, // South-East
+  ];
+
+  for (const t of temples) {
+    const { x, z, yaw } = t;
+    const y = gh(x, z) - 0.2; // Sink slightly into ground
+
+    // Base tier 1
+    kit.add(rbox(4.5, 0.6, 4.5, 0.05, 3, 2.5), 'granite', C.stone, { x, y, z, ry: yaw });
+    // Base tier 2
+    kit.add(rbox(3.5, 0.8, 3.5, 0.05, 3, 2.0), 'granite', 0x9a9185, { x, y: y + 0.6, z, ry: yaw });
+    
+    // Four corner pillars
+    const poff = 1.2;
+    for (const dx of [-1, 1]) {
+      for (const dz of [-1, 1]) {
+        const px = x + Math.cos(yaw) * (dx * poff) - Math.sin(yaw) * (dz * poff);
+        const pz = z + Math.sin(yaw) * (dx * poff) + Math.cos(yaw) * (dz * poff);
+        kit.add(rbox(0.5, 2.2, 0.5, 0.04, 2, 1.5), 'granite', C.stone, { x: px, y: y + 1.4, z: pz, ry: yaw });
+      }
+    }
+
+    // Central sanctuary (garbhagriha) block
+    kit.add(rbox(1.8, 2.0, 1.8, 0.05, 2, 1.5), 'granite', 0x827c73, { x, y: y + 1.4, z, ry: yaw });
+
+    // Roof tiers (Prasat spire)
+    let ty = y + 3.4;
+    let size = 3.0;
+    for (let i = 0; i < 4; i++) {
+      kit.add(rbox(size, 0.5, size, 0.05, 2, 1.5), 'granite', C.stone, { x, y: ty, z, ry: yaw });
+      size *= 0.75;
+      ty += 0.5;
+    }
+    
+    // Top lotus bud
+    kit.add(roundedCyl(size * 0.8, size * 0.2, size * 1.5, 0.05, 8), 'granite', 0x9a9185, { x, y: ty, z, ry: yaw });
+
+    // Add a couple of ruined fallen stones around it
+    for(let i = 0; i < 5; i++) {
+       const rx = x + (Math.random() - 0.5) * 8;
+       const rz = z + (Math.random() - 0.5) * 8;
+       kit.add(rbox(0.6, 0.4, 0.5, 0.04, 2, 1.0), 'granite', C.stone, { 
+         x: rx, y: gh(rx, rz), z: rz, ry: Math.random() * Math.PI, rz: (Math.random() - 0.5) * 0.5 
+       });
+    }
+
+    // Collision for the temple base
+    ctx.collision.addBox(x, z, 2.2, 2.2, y, y + 6.0, yaw, 'prasat-temple');
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Entry point                                                         */
 /* ------------------------------------------------------------------ */
@@ -1479,6 +1537,7 @@ export function buildProps(ctx: GameContext): void {
   buildMailboxes(ctx, kit);
   buildDressing(ctx, kit);
   buildKhmerProps(ctx, kit);
+  buildTemples(ctx, kit);
   buildRocks(ctx, kit, posts);
   kit.flush();
 }
