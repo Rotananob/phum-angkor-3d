@@ -97,4 +97,6 @@ export const EVENTS = {
   FOOTSTEP: 'player:footstep',
   /** World finished building; safe to start gameplay. */
   WORLD_READY: 'world:ready',
+  /** Updates the active quest in the UI. Payload: { text: string } */
+  QUEST_UPDATE: 'quest:update',
 } as const;

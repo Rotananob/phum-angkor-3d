@@ -12,7 +12,7 @@
  */
 
 import './ui.css';
-import type { GameContext } from '../core/Context';
+import { EVENTS, type GameContext } from '../core/Context';
 import type { Interactable } from '../world/Interaction';
 import { LoadingScreen, StartCard, el } from './Menu';
 import { DialogueBox } from './Dialogue';
@@ -59,6 +59,7 @@ export class HUD {
   private hintTimer = 0;
 
   private clock: HTMLElement;
+  private questLog: HTMLElement;
 
   private booted = false;
   private auto = false;
@@ -94,6 +95,11 @@ export class HUD {
     this.clock = el('div', 'pt-clock');
     this.root.appendChild(this.clock);
 
+    // --- quest log -------------------------------------------------------
+    this.questLog = el('div', 'pt-quest-log');
+    this.questLog.style.display = 'none'; // Hidden until first quest
+    this.root.appendChild(this.questLog);
+
     // --- dialogue --------------------------------------------------------
     this.dialogue = new DialogueBox(ctx);
     this.root.appendChild(this.dialogue.el);
@@ -126,6 +132,21 @@ export class HUD {
       } else {
         this.setFocus(ctx.interaction.focused);
         if (this.booted && !this.start.visible) this.crosshair.classList.add('is-on');
+      }
+    });
+
+    ctx.events.on(EVENTS.QUEST_UPDATE, (payload) => {
+      const p = payload as { text: string };
+      if (p.text) {
+        this.questLog.style.display = 'block';
+        this.questLog.textContent = `📜 Mission: ${p.text}`;
+        
+        // Add a highlight animation class
+        this.questLog.classList.remove('quest-update-anim');
+        void this.questLog.offsetWidth; // force reflow
+        this.questLog.classList.add('quest-update-anim');
+      } else {
+        this.questLog.style.display = 'none';
       }
     });
 

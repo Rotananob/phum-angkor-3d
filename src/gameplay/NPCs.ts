@@ -53,7 +53,17 @@ export function buildNPCs(ctx: GameContext): void {
         // Face the player roughly
         const camPos = ctx.camera.position;
         mesh.lookAt(camPos.x, mesh.position.y, camPos.z);
-        say(name, dialogues);
+        say(name, dialogues, () => {
+          if (id === 'yiey-mao') {
+            ctx.events.emit(EVENTS.QUEST_UPDATE, { text: "Find Ta Meas to get a protective amulet." });
+          } else if (id === 'ta-meas') {
+            ctx.events.emit(EVENTS.QUEST_UPDATE, { text: "Locate Nita near the shoreline for clues." });
+          } else if (id === 'nita') {
+            ctx.events.emit(EVENTS.QUEST_UPDATE, { text: "Investigate the western Prasat ruins and find Preah Sang." });
+          } else if (id === 'preah-sang') {
+            ctx.events.emit(EVENTS.QUEST_UPDATE, { text: "Wait for nightfall to confront the dark spirit." });
+          }
+        });
       }
     });
   }

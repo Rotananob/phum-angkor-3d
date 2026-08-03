@@ -197,7 +197,10 @@ export function buildStarterSequence(ctx: GameContext): void {
         `${slot.name} seems delighted to meet its new master.`,
         'This Spirit is yours now. May the ancient mantras protect you both!',
       ],
-      () => ctx.events.emit(EVENTS.STARTER_CHOSEN, { id: slot.id, name: slot.name }),
+      () => {
+        ctx.events.emit(EVENTS.STARTER_CHOSEN, { id: slot.id, name: slot.name });
+        ctx.events.emit(EVENTS.QUEST_UPDATE, { text: "Speak with Yiey Mao near your house for guidance." });
+      },
     );
   }
 
