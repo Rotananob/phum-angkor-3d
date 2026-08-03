@@ -58,6 +58,8 @@ export class HUD {
   private hint: HTMLElement;
   private hintTimer = 0;
 
+  private clock: HTMLElement;
+
   private booted = false;
   private auto = false;
   /** Seconds left before an unlock is treated as a real pause. */
@@ -87,6 +89,10 @@ export class HUD {
     // --- transient hint (pointer-lock fallback notice) -------------------
     this.hint = el('div', 'pt-hint');
     this.root.appendChild(this.hint);
+
+    // --- clock -----------------------------------------------------------
+    this.clock = el('div', 'pt-clock');
+    this.root.appendChild(this.clock);
 
     // --- dialogue --------------------------------------------------------
     this.dialogue = new DialogueBox(ctx);
@@ -156,6 +162,15 @@ export class HUD {
     if (this.lockReturn > 0) {
       this.lockReturn -= dt;
       if (this.lockReturn <= 0) this.pauseIfUnlocked();
+    }
+
+    if (this.ctx.env) {
+      const time = this.ctx.env.timeOfDay;
+      const hours = Math.floor(time);
+      const minutes = Math.floor((time - hours) * 60);
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      const h12 = hours % 12 || 12;
+      this.clock.textContent = `${h12.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')} ${ampm}`;
     }
   }
 

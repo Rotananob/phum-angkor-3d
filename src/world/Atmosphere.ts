@@ -73,20 +73,15 @@ export function buildAtmosphere(ctx: GameContext): void {
   const hazeColor = new THREE.Color(SKY_PALETTE.haze);
   const groundColor = new THREE.Color(0x8a7f5a);
 
-  // Publish before anything else builds so vegetation, water and props can all
-  // match the same sun.
-  env.timeOfDay = 17.5;
-  env.sunDirection.copy(toSun).multiplyScalar(-1); // from sun toward origin
+  // Initialize time of day. We'll update this in the tick loop.
+  env.timeOfDay = 6.0; // Start at 6:00 AM
+  env.sunDirection.copy(toSun).multiplyScalar(-1);
   env.sunColor.copy(sunColor);
   env.skyColor.copy(skyColor);
   env.groundColor.copy(groundColor);
 
-  /* ---------------------------------------------------------------- */
-  /* Sky dome                                                          */
-  /* ---------------------------------------------------------------- */
-
+  // We need to keep references to uniforms and materials to update them
   const skyUniforms = createSkyUniforms(SKY_PALETTE);
-  skyUniforms.uSunDir.value.copy(toSun);
   skyUniforms.uIntensity.value = SKY_INTENSITY;
 
   const skyMat = createSkyMaterial(skyUniforms);
@@ -187,9 +182,57 @@ export function buildAtmosphere(ctx: GameContext): void {
   /* ---------------------------------------------------------------- */
 
   const camPos = new THREE.Vector3();
-  ctx.tick(() => {
-    // The dome rides with the camera so the horizon never parallaxes and the
-    // player can never walk far enough to see its far side.
+  ctx.tick((dt, elapsed) => {
+    // Dynamic Time of Day: 1 real second = 5 game minutes
+    // 12 real seconds = 1 game hour. 288 real seconds (4.8 minutes) = 24 game hours.
+    env.timeOfDay = (6.0 + elapsed * (5 / 60)) % 24.0;
+
+    // Calculate sun position based on time of day
+    // Sunrise at 6:00, Sunset at 18:00
+    // Azimuth rotates continuously. Elevation goes up and down.
+    const timeRatio = env.timeOfDay / 24.0;
+    const hourAngle = (timeRatio * Math.PI * 2) - Math.PI; // -PI at midnight, 0 at noon
+    const currentElevation = Math.cos(hourAngle) * Math.PI / 2.5; // Max elevation ~72 deg
+    const currentAzimuth = -hourAngle;
+
+    const cEl = Math.cos(currentElevation);
+    toSun.set(
+      Math.sin(currentAzimuth) * cEl,
+      Math.sin(currentElevation),
+      Math.cos(currentAzimuth) * cEl
+    ).normalize();
+    
+    env.sunDirection.copy(toSun).multiplyScalar(-1);
+    skyUniforms.uSunDir.value.copy(toSun);
+
+    // Update light position
+    key.position.copy(centre).addScaledVector(toSun, SUN_DISTANCE);
+    
+    // Moon logic (when sun is below horizon)
+    if (currentElevation < 0) {
+      key.intensity = 0.3;
+      key.color.setHex(0x5a7ca8); // Moonlight
+      skyUniforms.uSunColor.value.setHex(0x5a7ca8);
+      fill.color.setHex(0x1a2536);
+      fill.groundColor.setHex(0x0a1018);
+      bounce.intensity = 0.05;
+      skyUniforms.uIntensity.value = SKY_INTENSITY * 0.15;
+    } else {
+      // Daytime / Golden Hour blending
+      const sunsetFactor = Math.max(0, 1.0 - (currentElevation / (Math.PI / 8)));
+      key.intensity = 3.2 * Math.max(0.1, currentElevation);
+      
+      const currentSunColor = new THREE.Color(SKY_PALETTE.sun).lerp(new THREE.Color(0xffa057), sunsetFactor);
+      key.color.copy(currentSunColor);
+      skyUniforms.uSunColor.value.copy(currentSunColor);
+      
+      fill.color.setHex(0xffbfa0).lerp(new THREE.Color(0x8ec5f0), 1.0 - sunsetFactor);
+      fill.groundColor.setHex(0x5a4a3a).lerp(new THREE.Color(0x6b8f4e), 1.0 - sunsetFactor);
+      bounce.intensity = 0.35 * Math.max(0.1, currentElevation);
+      skyUniforms.uIntensity.value = SKY_INTENSITY;
+    }
+
+    // The dome rides with the camera
     ctx.camera.getWorldPosition(camPos);
     skyDome.position.copy(camPos);
 

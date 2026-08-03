@@ -59,6 +59,26 @@
   box-sizing: border-box;
 }
 
+/* ---------------------------------------------------------------- clock */
+
+.pt-clock {
+  position: absolute;
+  top: clamp(20px, 3vh, 30px);
+  right: clamp(20px, 3vw, 30px);
+  padding: 10px 18px;
+  border-radius: var(--pt-r-md);
+  background: linear-gradient(180deg, rgba(250, 243, 228, 0.96), rgba(240, 227, 200, 0.96));
+  box-shadow: var(--pt-shadow-soft);
+  font-size: clamp(16px, 1.2vw, 20px);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--pt-ink);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* ------------------------------------------------------------- crosshair */
 
 .pt-crosshair {
