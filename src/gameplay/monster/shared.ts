@@ -20,8 +20,8 @@ export const SPECIES: Record<SpeciesId, { name: string; types: string[] }> = {
   bulbasaur: { name: 'Kulen', types: ['Grass', 'Poison'] },
   charmander: { name: 'Reachsey', types: ['Fire'] },
   squirtle: { name: 'Mekong', types: ['Water'] },
-  pidgey: { name: 'Hamsa', types: ['Normal', 'Flying'] },
-  rattata: { name: 'Kandol', types: ['Normal'] },
+  pidgey: { name: 'Hanuman', types: ['Fighting', 'Flying'] },
+  rattata: { name: 'Suvannamaccha', types: ['Water', 'Fairy'] },
 };
 
 export interface Creature {

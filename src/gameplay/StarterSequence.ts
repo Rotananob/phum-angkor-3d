@@ -173,9 +173,9 @@ export function buildStarterSequence(ctx: GameContext): void {
     updateLabels();
 
     say('LOK KRU SOK', [
-      `So! You're interested in ${slots[i].name}?`,
+      `Ah! You're interested in ${slots[i].name}? (សំពះ/Sampeah)`,
       slots[i].blurb,
-      `Take your time. Press E again to choose ${slots[i].name}, or go and meet the others first.`,
+      `Take your time, my student. Press E again to form a bond with ${slots[i].name}, or view the others.`,
     ]);
   }
 
@@ -193,9 +193,9 @@ export function buildStarterSequence(ctx: GameContext): void {
     say(
       'LOK KRU SOK',
       [
-        `${slot.name}, is it? A fine choice!`,
-        `${slot.name} seems delighted to meet you.`,
-        'This Monster is yours now. Take good care of it!',
+        `${slot.name}, is it? A truly auspicious choice!`,
+        `${slot.name} seems delighted to meet its new master.`,
+        'This Spirit is yours now. May the ancient mantras protect you both!',
       ],
       () => ctx.events.emit(EVENTS.STARTER_CHOSEN, { id: slot.id, name: slot.name }),
     );
@@ -224,9 +224,9 @@ export function buildStarterSequence(ctx: GameContext): void {
     if (ctx.camera.position.distanceTo(tableCenter) < 2.8) {
       introPlayed = true;
       say('LOK KRU SOK', [
-        'Ah, there you are! I was hoping you would come.',
-        'Inside these three Spirit Balls are three Monster. You may have one.',
-        'Go on — take a look at each of them, and choose the one you like.',
+        'Soursdey! (សួស្តី) Ah, there you are! I was hoping you would come.',
+        'Inside these three Spirit Balls (Yant/យ័ន្ត) are three ancient Spirits. You may choose one.',
+        'Go on — let the spirits show themselves, and choose your companion.',
       ]);
     }
   });

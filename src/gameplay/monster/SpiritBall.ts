@@ -105,7 +105,7 @@ export function buildSpiritBall(seed = 1): SpiritBall {
 
   // Release flash — a soft additive sprite that only appears while opening.
   const flashMat = new THREE.SpriteMaterial({
-    color: 0xffffff,
+    color: 0xffcc00, // Golden magical Yant glow
     transparent: true,
     opacity: 0,
     blending: THREE.AdditiveBlending,
