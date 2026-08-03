@@ -6,6 +6,8 @@ import { PlayerController } from './player/PlayerController';
 import { buildStarterSequence } from './gameplay/StarterSequence';
 import { BattleSystem } from './gameplay/battle/BattleSystem';
 import { HUD } from './ui/HUD';
+import './ui/ui.css';
+import { registerSW } from 'virtual:pwa-register';
 import { AudioDirector } from './audio/Audio';
 
 /** Player spawn: the doorstep of the player's house, facing Oak's lab. */
@@ -81,7 +83,7 @@ async function boot(): Promise<void> {
 }
 
 boot().catch((err) => {
-  console.error('[boot] failed', err);
+  console.error('[Engine] Bootstrap failed:', err);
   const el = document.getElementById('app');
   if (el) {
     el.innerHTML = `<pre style="color:#f88;padding:24px;font:13px ui-monospace,monospace;white-space:pre-wrap">${
@@ -90,3 +92,8 @@ boot().catch((err) => {
   }
   window.dispatchEvent(new CustomEvent('game:error', { detail: String(err) }));
 });
+
+// Register PWA Service Worker
+if ('serviceWorker' in navigator) {
+  registerSW({ immediate: true });
+}

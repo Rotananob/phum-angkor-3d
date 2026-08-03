@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 /**
  * The screenshot harness writes PNGs into `shots/` while the page it is
@@ -12,6 +13,42 @@ import { defineConfig } from 'vite';
  * usual suspects have to be repeated here or the watcher walks node_modules.
  */
 export default defineConfig({
+  plugins: [
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['logo.png', 'audio/**/*.mp3'], // Include static assets
+      manifest: {
+        name: 'Phum Angkor 3D',
+        short_name: 'Phum Angkor',
+        description: 'An Immersive Khmer Cultural Adventure Game',
+        theme_color: '#0a0d10',
+        background_color: '#0a0d10',
+        display: 'fullscreen',
+        orientation: 'landscape',
+        icons: [
+          {
+            src: 'logo.png',
+            sizes: '192x192',
+            type: 'image/png'
+          },
+          {
+            src: 'logo.png',
+            sizes: '512x512',
+            type: 'image/png'
+          },
+          {
+            src: 'logo.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable'
+          }
+        ]
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,mp3}']
+      }
+    })
+  ],
   /**
    * The creature turntable at `/viewer.html` is a second entry point. Vite only
    * builds `index.html` unless the others are named, so without this the

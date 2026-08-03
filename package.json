@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Phum Angkor 3D \u2014 A first-person 3D adventure game built with Three.js and Vite.",
+  "description": "Phum Angkor 3D — A first-person 3D adventure game built with Three.js and Vite.",
   "author": "Rotananob",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
@@ -19,6 +19,7 @@
     "@types/three": "^0.185.1",
     "playwright": "^1.62.0",
     "typescript": "^5.9.3",
-    "vite": "^5.0.0"
+    "vite": "^5.0.0",
+    "vite-plugin-pwa": "^1.3.0"
   }
 }
