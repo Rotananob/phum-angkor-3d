@@ -1412,6 +1412,62 @@ function buildDressing(ctx: GameContext, kit: PropKit): void {
   }
 }
 
+function buildKhmerProps(ctx: GameContext, kit: PropKit): void {
+  const gh = ctx.collision.groundHeight;
+
+  // 1. Water Jar (ពាងទឹក) next to player house and rival house
+  for (const pos of [
+    { x: P_HOUSE.cx + 4, z: P_HOUSE.cz + 2 },
+    { x: R_HOUSE.cx - 4, z: R_HOUSE.cz + 2 }
+  ]) {
+    const y = gh(pos.x, pos.z);
+    // Big round body (lathe or cylinder)
+    kit.add(roundedCyl(0.35, 0.25, 0.8, 0.15, 16), 'granite', 0x904a25, { x: pos.x, y, z: pos.z });
+    // Lid
+    kit.add(roundedCyl(0.28, 0.05, 0.1, 0.02, 12), 'timber', C.wood, { x: pos.x, y: y + 0.8, z: pos.z });
+    kit.decal(pos.x, pos.z, 0.8, 0, 0.8, 0x8a5c3b);
+    ctx.collision.addCircle(pos.x, pos.z, 0.35, y, y + 0.9, 'water-jar');
+  }
+
+  // 2. Spirit House (រានទេវតា) near the lab
+  {
+    const x = LAB.cx + 7;
+    const z = LAB.cz + 4;
+    const y = gh(x, z);
+    const yaw = -0.5;
+    // Pillar
+    kit.add(rbox(0.12, 1.2, 0.12, 0.02, 2, 1.5), 'timber', C.wood, { x, y, z, ry: yaw });
+    // Base platform
+    kit.add(rbox(0.6, 0.05, 0.6, 0.01, 2, 1.2), 'paint', C.roofRed, { x, y: y + 1.2, z, ry: yaw });
+    // Small house box
+    kit.add(rbox(0.35, 0.4, 0.35, 0.02, 2, 1.2), 'paint', C.white, { x, y: y + 1.25, z, ry: yaw });
+    // Roof (triangle/hipped)
+    kit.add(roundedCyl(0.3, 0.02, 0.3, 0.01, 4), 'paint', 0xd0aa3f, { x, y: y + 1.65, z, ry: yaw + Math.PI/4 });
+    // Decal and collision
+    kit.decal(x, z, 1.0, 0, 0.7, 0xc9a173);
+    ctx.collision.addCircle(x, z, 0.3, y, y + 2, 'spirit-house');
+  }
+
+  // 3. Angkor-style Gate at the entrance (South path)
+  {
+    const x = 0;
+    const z = 20; // Near the bottom edge
+    const y = gh(x, z);
+    // Two large stone pillars
+    kit.add(rbox(0.8, 3.5, 0.8, 0.05, 2, 2.0), 'granite', C.stone, { x: x - 3, y, z });
+    kit.add(rbox(0.8, 3.5, 0.8, 0.05, 2, 2.0), 'granite', C.stone, { x: x + 3, y, z });
+    // Top lintel
+    kit.add(rbox(7.2, 0.6, 0.9, 0.05, 2, 3.0), 'granite', 0x9a9185, { x, y: y + 3.5, z });
+    // Small decorative crowns
+    kit.add(roundedCyl(0.4, 0.1, 0.5, 0.05, 4), 'granite', C.stone, { x: x - 3, y: y + 4.1, z, ry: Math.PI/4 });
+    kit.add(roundedCyl(0.4, 0.1, 0.5, 0.05, 4), 'granite', C.stone, { x: x + 3, y: y + 4.1, z, ry: Math.PI/4 });
+    kit.add(roundedCyl(0.6, 0.1, 0.8, 0.05, 4), 'granite', 0x9a9185, { x, y: y + 4.1, z, ry: Math.PI/4 });
+    
+    ctx.collision.addBox(x - 3, z, 0.4, 0.4, y, y + 3.5, 0, 'gate-pillar-l');
+    ctx.collision.addBox(x + 3, z, 0.4, 0.4, y, y + 3.5, 0, 'gate-pillar-r');
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Entry point                                                         */
 /* ------------------------------------------------------------------ */
@@ -1422,6 +1478,7 @@ export function buildProps(ctx: GameContext): void {
   buildTownSign(ctx, kit);
   buildMailboxes(ctx, kit);
   buildDressing(ctx, kit);
+  buildKhmerProps(ctx, kit);
   buildRocks(ctx, kit, posts);
   kit.flush();
 }

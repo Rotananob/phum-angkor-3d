@@ -657,7 +657,7 @@ const TERRAIN_BLEND = /* glsl */ `
   // ---- height-aware blend ----------------------------------------------
   // Linear lerping four surfaces gives a soapy dissolve. Biasing each weight
   // by the layer's own luminance (a good proxy for surface height in all four
-  // of these maps) makes pebbles poke through grass and grass fill the mortar
+  // of these maps) makes pebbles spirit through grass and grass fill the mortar
   // joints, which is what sells the transition.
   vec4 wgt = vec4( clamp( 1.0 - sp.r - sp.g - sp.b, 0.0, 1.0 ), sp.r, sp.g, sp.b );
   vec4 hgt = vec4( dot( aT, LUM ), dot( aD, LUM ), dot( aC, LUM ), dot( aS, LUM ) );
@@ -666,7 +666,7 @@ const TERRAIN_BLEND = /* glsl */ `
   // The gate was 0.035 wide. On a splat that is metres-per-texel-ish that is a
   // hard contour, and a hard contour on a bilinear ramp is a staircase: the
   // grass/dirt boundary showed as a row of dark texel-sized blocks close up.
-  // 0.10 keeps the height blend crisp enough for pebbles to poke through turf
+  // 0.10 keeps the height blend crisp enough for pebbles to spirit through turf
   // while giving the ramp somewhere to live.
   vec4 bl = max( bias - peak, 0.0 ) * smoothstep( 0.0, 0.10, wgt );
   bl /= max( bl.x + bl.y + bl.z + bl.w, 1e-4 );

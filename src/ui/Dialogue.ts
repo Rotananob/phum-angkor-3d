@@ -8,7 +8,7 @@
  *
  * Reveal model: characters stream in at a readable cadence with a short extra
  * beat after sentence punctuation. Pressing advance mid-reveal completes the
- * line instantly (never skips it), which is the behaviour every Pokemon player
+ * line instantly (never skips it), which is the behaviour every Monster player
  * already has in their fingers.
  */
 

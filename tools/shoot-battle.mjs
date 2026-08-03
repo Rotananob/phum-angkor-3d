@@ -80,7 +80,7 @@ const SHOTS = [
   },
   {
     id: 'battle_sendout',
-    desc: 'Poke Ball send-out burst on the player pad.',
+    desc: 'Spirit Ball send-out burst on the player pad.',
     steps: [
       { ts: 1 },
       { freezeAt: { state: ':send-out-burst', ms: 140 } },

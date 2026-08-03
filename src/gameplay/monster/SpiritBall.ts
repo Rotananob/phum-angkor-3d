@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { pokeBallShell, pokeBallMetal } from '../../fx/CreatureMaterials';
+import { spiritBallShell, spiritBallMetal } from '../../fx/CreatureMaterials';
 import { makeRng, clamp } from '../../core/Noise';
 
 /**
- * The Poke Ball.
+ * The Spirit Ball.
  *
  * Built as an assembly of spherical caps rather than a split sphere, so the
  * red and white shells, the black band and the button all share one silhouette
@@ -11,7 +11,7 @@ import { makeRng, clamp } from '../../core/Noise';
  * of a millimetre in the order they physically stack.
  */
 
-export interface PokeBall {
+export interface SpiritBall {
   group: THREE.Group;
   /** Opens the lid and emits the release flash. 0 = shut, 1 = fully open. */
   setOpen(t: number): void;
@@ -19,14 +19,14 @@ export interface PokeBall {
 }
 
 /**
- * A Poke Ball, 7.4cm across.
+ * A Spirit Ball, 7.4cm across.
  *
  * Built as a lathe-free assembly of spherical caps so the red and white
  * shells, the black band and the button all share one silhouette with no
  * z-fighting at the seams — each part is offset radially by a fraction of a
  * millimetre in the order they physically stack.
  */
-export function buildPokeBall(seed = 1): PokeBall {
+export function buildSpiritBall(seed = 1): SpiritBall {
   const R = 0.037;
 
   // `group` is the caller's to position; `bob` carries the idle motion.
@@ -34,9 +34,9 @@ export function buildPokeBall(seed = 1): PokeBall {
   // caller set — which sank the ball through the floor in the viewer and threw
   // the three balls 60m off the lab table, since the interior sits at y=-60.
   const group = new THREE.Group();
-  group.name = 'PokeBall';
+  group.name = 'SpiritBall';
   const bob = new THREE.Group();
-  bob.name = 'PokeBallBob';
+  bob.name = 'SpiritBallBob';
   group.add(bob);
 
   const SEAM = 0.088; // half-height of the black band, as a fraction of R
@@ -48,14 +48,14 @@ export function buildPokeBall(seed = 1): PokeBall {
   const topAngle = Math.acos(SEAM);
   const top = new THREE.Mesh(
     new THREE.SphereGeometry(R, 48, 32, 0, Math.PI * 2, 0, topAngle),
-    pokeBallShell(0xc4161c),
+    spiritBallShell(0xc4161c),
   );
   topPivot.add(top);
 
   // Rolled lip so the shell reads as having wall thickness, not zero.
   const lipTop = new THREE.Mesh(
     new THREE.TorusGeometry(R * Math.sin(topAngle), R * 0.026, 10, 64),
-    pokeBallShell(0x8e0f14),
+    spiritBallShell(0x8e0f14),
   );
   lipTop.rotation.x = Math.PI / 2;
   lipTop.position.y = R * SEAM;
@@ -63,13 +63,13 @@ export function buildPokeBall(seed = 1): PokeBall {
 
   const bottom = new THREE.Mesh(
     new THREE.SphereGeometry(R, 48, 32, 0, Math.PI * 2, Math.PI - topAngle, topAngle),
-    pokeBallShell(0xf2efe9),
+    spiritBallShell(0xf2efe9),
   );
   bob.add(bottom);
 
   const lipBottom = new THREE.Mesh(
     new THREE.TorusGeometry(R * Math.sin(topAngle), R * 0.026, 10, 64),
-    pokeBallShell(0xd8d4cc),
+    spiritBallShell(0xd8d4cc),
   );
   lipBottom.rotation.x = Math.PI / 2;
   lipBottom.position.y = -R * SEAM;
@@ -78,14 +78,14 @@ export function buildPokeBall(seed = 1): PokeBall {
   // Equatorial band, very slightly inset so it never fights the shells.
   const band = new THREE.Mesh(
     new THREE.CylinderGeometry(R * 0.9985, R * 0.9985, R * SEAM * 2, 48, 1, true),
-    pokeBallMetal(0x24211f),
+    spiritBallMetal(0x24211f),
   );
   bob.add(band);
 
   // Button assembly: bezel ring, then the button proud of it.
   const bezel = new THREE.Mesh(
     new THREE.TorusGeometry(R * 0.235, R * 0.05, 12, 40),
-    pokeBallMetal(0x1e1c1a),
+    spiritBallMetal(0x1e1c1a),
   );
   bezel.position.z = R * 0.965;
   bob.add(bezel);

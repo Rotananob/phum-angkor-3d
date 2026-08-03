@@ -2394,7 +2394,7 @@ export function buildLabInterior(ctx: GameContext): void {
     id: 'lab.door.enter',
     position: doorAnchor,
     radius: 3.1,
-    label: "Enter Oak's Laboratory",
+    label: "Enter Sok's Research House",
     enabled: () => !inside && !busy,
     onInteract: () => void travel(true),
   });

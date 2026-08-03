@@ -4,18 +4,18 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { buildCreature, buildPokeBall, STARTERS, type Creature, type SpeciesId } from './gameplay/Pokemon';
+import { buildCreature, buildSpiritBall, STARTERS, type Creature, type SpeciesId } from './gameplay/Monster';
 
 /**
  * Creature turntable.
  *
- * An isolated rig for reviewing the starters and the Poke Ball on a neutral
+ * An isolated rig for reviewing the starters and the Spirit Ball on a neutral
  * studio set. Judging a character inside the town is hopeless — the town's
  * own lighting, colour grade and background clutter hide exactly the modelling
  * and shading faults this page exists to expose.
  *
  * Query params:
- *   ?subject=bulbasaur|charmander|squirtle|pokeball|all   (default: all)
+ *   ?subject=bulbasaur|charmander|squirtle|spiritball|all   (default: all)
  *   ?angle=front|three_quarter|side|back|top              (default: three_quarter)
  *   ?bg=studio|dark|white                                 (default: studio)
  */
@@ -88,7 +88,7 @@ scene.add(ground);
 
 /* ---- Subjects -------------------------------------------------------- */
 const creatures: Creature[] = [];
-const balls: ReturnType<typeof buildPokeBall>[] = [];
+const balls: ReturnType<typeof buildSpiritBall>[] = [];
 const root = new THREE.Group();
 scene.add(root);
 
@@ -107,14 +107,14 @@ if (subject === 'all') {
   addCreature('charmander', 0);
   addCreature('squirtle', 0.62);
   frameRadius = 1.25;
-} else if (subject === 'pokeball') {
-  const b = buildPokeBall(1);
+} else if (subject === 'spiritball') {
+  const b = buildSpiritBall(1);
   b.group.position.y = 0.037;
   root.add(b.group);
   balls.push(b);
   frameRadius = 0.075;
-} else if (subject === 'pokeball_open') {
-  const b = buildPokeBall(1);
+} else if (subject === 'spiritball_open') {
+  const b = buildSpiritBall(1);
   b.group.position.y = 0.037;
   b.setOpen(1);
   root.add(b.group);

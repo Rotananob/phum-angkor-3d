@@ -181,32 +181,28 @@ const SPECIES: TreeDef[] = [
     barkTint: 0xc79a68, tint: 0xeaf6d4, lumpy: 0.34,
   },
   {
-    key: 'oak-old',
-    h: 4.4, r: 0.46, flare: 0.44, lean: 0.05, curve: 0.12,
-    limbs: 7, limbStart: 0.30, limbEnd: 0.88, roots: 6,
-    crown: 'open', crownR: 2.35, crownSquash: 0.70,
-    res: 22, leafSet: 'warm', bark: 'oak',
-    barkTint: 0xb0854f, tint: 0xe2eec2, lumpy: 0.38,
+    key: 'sugar-palm',
+    h: 7.4, r: 0.16, flare: 0.2, lean: 0.05, curve: 0.05,
+    limbs: 1, limbStart: 0.95, limbEnd: 1.0, roots: 5,
+    crown: 'dome', crownR: 1.8, crownSquash: 1.0,
+    res: 22, leafSet: 'needle', bark: 'ash',
+    barkTint: 0x8a7f6f, tint: 0xc8d89e, lumpy: 0.2,
   },
   {
-    key: 'ash-tall',
-    h: 5.8, r: 0.26, flare: 0.19, lean: 0.06, curve: 0.30,
-    limbs: 4, limbStart: 0.62, limbEnd: 0.99, roots: 4,
-    crown: 'dome', crownR: 1.70, crownSquash: 1.10,
-    res: 21, leafSet: 'warm', bark: 'ash',
-    // Warmed from 0xbaa483. That was a neutral grey-tan, and an ash is the
-    // slenderest, tallest thing in the wood so it is nearly always the trunk
-    // filling the foreground of the treeline shot — the one place a grey-blue
-    // trunk is unmissable. ART_DIRECTION §3 has no neutral greys in it.
-    barkTint: 0xb59066, tint: 0xdff0c6, lumpy: 0.30,
+    key: 'coconut',
+    h: 6.8, r: 0.18, flare: 0.2, lean: 0.25, curve: 0.35,
+    limbs: 1, limbStart: 0.95, limbEnd: 1.0, roots: 4,
+    crown: 'open', crownR: 1.9, crownSquash: 0.6,
+    res: 21, leafSet: 'warm', bark: 'pale',
+    barkTint: 0xa8977a, tint: 0xb5d482, lumpy: 0.1,
   },
   {
-    key: 'pine',
-    h: 6.8, r: 0.25, flare: 0.16, lean: 0.02, curve: 0.06,
-    limbs: 5, limbStart: 0.44, limbEnd: 0.99, roots: 3,
-    crown: 'conic', crownR: 1.42, crownSquash: 1.85,
-    res: 20, leafSet: 'needle', bark: 'ash',
-    barkTint: 0xa97c55, tint: 0xcfe6c8, lumpy: 0.30,
+    key: 'banana',
+    h: 3.5, r: 0.12, flare: 0.1, lean: 0.1, curve: 0.1,
+    limbs: 1, limbStart: 0.8, limbEnd: 1.0, roots: 2,
+    crown: 'broad', crownR: 1.4, crownSquash: 0.5,
+    res: 20, leafSet: 'warm', bark: 'pale',
+    barkTint: 0x5b9e3c, tint: 0x92d072, lumpy: 0.1,
   },
   {
     key: 'spruce-young',
@@ -1379,7 +1375,7 @@ function litterPatchGeometry(seed: number, size: number): THREE.BufferGeometry {
   const positions: number[] = [];
   const uvs: number[] = [];
   const indices: number[] = [];
-  // Per-spoke radius and height wobble, generated once so the ring seam closes.
+  // Per-sspirit radius and height wobble, generated once so the ring seam closes.
   const wob: number[] = [];
   const hWob: number[] = [];
   for (let a = 0; a < RAD; a++) {

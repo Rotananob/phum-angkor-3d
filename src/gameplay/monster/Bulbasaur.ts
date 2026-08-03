@@ -7,7 +7,7 @@ import { createRig, IdleAnimator, finishBody, disposeCreature, type Creature } f
 /**
  * Bulbasaur — a squat quadruped with a tall onion bulb rooted into its back.
  *
- * Proportions are matched against the Pokemon HOME 3D render: the animal is
+ * Proportions are matched against the Monster HOME 3D render: the animal is
  * LOW — belly slung close to the ground on stubby legs — with a head nearly as
  * wide as the ribcage, and the bulb is the tallest thing in the silhouette,
  * a pointed garlic-dome rising well above the head line.

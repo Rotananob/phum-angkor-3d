@@ -74,7 +74,7 @@ export class World {
       ['Building the town', buildBuildings],
       ['Planting', buildVegetation],
       ["Setting out props", buildProps],
-      ["Furnishing Oak's lab", buildLabInterior],
+      ["Furnishing Sok's lab", buildLabInterior],
       ['Wild grass', buildWildGrass],
       ['Battle arena', buildBattleArena],
     ];

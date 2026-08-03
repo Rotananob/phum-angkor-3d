@@ -60,7 +60,7 @@ const SHOTS = [
   // a reverse establishing shot.
   { id: 'town_from_sea', pos: [-14.0, 0, -30.0], yaw: 2.75, pitch: 0.04, desc: 'Looking back south-east at the town from the beach — reverse establishing shot.' },
   { id: 'lab_interior',  pos: [0, -60, -8.0],   yaw: 0.0,   pitch: 0.0,   desc: 'Inside the lab, facing the starter table.', interior: true },
-  { id: 'starter_table', pos: [0, -60, -11.4],  yaw: 0.0,   pitch: -0.14, desc: 'The three Poke Balls, close. The hero beauty shot.', interior: true },
+  { id: 'starter_table', pos: [0, -60, -11.4],  yaw: 0.0,   pitch: -0.14, desc: 'The three Spirit Balls, close. The hero beauty shot.', interior: true },
   { id: 'backlit',       pos: [0, 0, 4.0],      yaw: -2.57, pitch: 0.20,  desc: 'Facing toward the sun — bloom, rim light, atmospheric scattering.' },
 
   // Staged shots: `stage` runs in the page before the grab, so the reveal can

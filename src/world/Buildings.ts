@@ -1426,7 +1426,7 @@ function buildCottage(kit: Kit, ctx: GameContext, c: CottageCfg): { top: number 
   const W = c.w;
   const D = c.d;
   const T = 0.3;
-  const PLINTH = 0.28;
+  const PLINTH = 1.4;
   const wallTop = PLINTH + c.wallH;
   const ridgeY = wallTop + c.rise;
   const slope = c.rise / (D / 2);
@@ -1440,9 +1440,16 @@ function buildCottage(kit: Kit, ctx: GameContext, c: CottageCfg): { top: number 
   const E: Face = { o: 'E', outer: W / 2 };
   const Wf: Face = { o: 'W', outer: -W / 2 };
 
-  // --- plinth -----------------------------------------------------------
-  kit.box('stone', [W + 0.26, PLINTH + 0.55, D + 0.26], [0, PLINTH / 2 - 0.275, 0], { c: 0.055, segs: 2 });
-  kit.box('stone', [W + 0.34, 0.1, D + 0.34], [0, PLINTH - 0.03, 0], { c: 0.035 });
+  // --- stilts (Khmer house) ---------------------------------------------
+  kit.box('stone', [W + 0.34, 0.2, D + 0.34], [0, PLINTH - 0.1, 0], { c: 0.035 });
+  for (let r = -1; r <= 1; r++) {
+    for (let col = -1; col <= 1; col++) {
+      kit.box('trimA', [0.25, PLINTH + 0.4, 0.25], [col * (W / 2 - 0.4), PLINTH / 2 - 0.2, r * (D / 2 - 0.4)], { c: 0.03 });
+    }
+  }
+  for (let s = 0; s < 6; s++) {
+    kit.box('trimA', [1.4, 0.08, 0.3], [0, s * (PLINTH / 5), D / 2 + 0.15 + (5 - s) * 0.22], { c: 0.02 });
+  }
 
   // --- openings ---------------------------------------------------------
   const doorW = 1.12;
@@ -1474,7 +1481,7 @@ function buildCottage(kit: Kit, ctx: GameContext, c: CottageCfg): { top: number 
     { u: 1.2, y: uSill, w: 0.92, h: 1.02 },
   ];
 
-  const yBase = -0.35;
+  const yBase = PLINTH - 0.1;
   buildWall(kit, { f: S, uMin: -W / 2, uMax: W / 2, yMin: yBase, yMax: wallTop, t: T, ops: frontOps, mat: c.matWall });
   buildWall(kit, { f: N, uMin: -W / 2, uMax: W / 2, yMin: yBase, yMax: wallTop, t: T, ops: backOps, mat: c.matWall });
   buildWall(kit, { f: E, uMin: -D / 2 + T, uMax: D / 2 - T, yMin: yBase, yMax: wallTop, t: T, ops: eastOps, mat: c.matWall });
@@ -1816,7 +1823,7 @@ function buildGableCottage(kit: Kit, ctx: GameContext, c: GableCottageCfg): { to
   const W = c.w;
   const D = c.d;
   const T = 0.3;
-  const PLINTH = 0.34;
+  const PLINTH = 1.6;
   const wallTop = PLINTH + c.wallH;
   const ridgeY = wallTop + c.rise;
   const slope = c.rise / (W / 2);
@@ -1830,9 +1837,16 @@ function buildGableCottage(kit: Kit, ctx: GameContext, c: GableCottageCfg): { to
   const E: Face = { o: 'E', outer: W / 2 };
   const Wf: Face = { o: 'W', outer: -W / 2 };
 
-  // --- brick base course --------------------------------------------------
-  kit.box('brick', [W + 0.3, PLINTH + 0.55, D + 0.3], [0, PLINTH / 2 - 0.275, 0], { c: 0.05, segs: 2 });
-  kit.box('stone', [W + 0.4, 0.11, D + 0.4], [0, PLINTH - 0.02, 0], { c: 0.04 });
+  // --- stilts (Khmer house) ---------------------------------------------
+  kit.box('stone', [W + 0.4, 0.2, D + 0.4], [0, PLINTH - 0.1, 0], { c: 0.035 });
+  for (let r = -1; r <= 1; r++) {
+    for (let col = -1; col <= 1; col++) {
+      kit.box('trimB', [0.3, PLINTH + 0.4, 0.3], [col * (W / 2 - 0.4), PLINTH / 2 - 0.2, r * (D / 2 - 0.4)], { c: 0.03 });
+    }
+  }
+  for (let s = 0; s < 6; s++) {
+    kit.box('trimB', [1.4, 0.08, 0.3], [-1.98, s * (PLINTH / 5), D / 2 + 0.15 + (5 - s) * 0.22], { c: 0.02 });
+  }
 
   // --- openings -----------------------------------------------------------
   const doorW = 1.16;
@@ -1869,7 +1883,7 @@ function buildGableCottage(kit: Kit, ctx: GameContext, c: GableCottageCfg): { to
     { u: -1.25, y: uSill, w: 0.94, h: uhEave },
   ];
 
-  const yBase = -0.35;
+  const yBase = PLINTH - 0.1;
   buildWall(kit, { f: S, uMin: -W / 2, uMax: W / 2, yMin: yBase, yMax: wallTop, t: T, ops: frontOps, mat: c.matWall });
   buildWall(kit, { f: N, uMin: -W / 2, uMax: W / 2, yMin: yBase, yMax: wallTop, t: T, ops: backOps, mat: c.matWall });
   buildWall(kit, { f: E, uMin: -D / 2 + T, uMax: D / 2 - T, yMin: yBase, yMax: wallTop, t: T, ops: eastOps, mat: c.matWall });

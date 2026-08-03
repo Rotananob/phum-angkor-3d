@@ -896,7 +896,7 @@ export function buildCharmander(): Creature {
     { x: 0, y: -0.054, z: 0.024, r: 0.045, sx: 0.98, sy: 0.56, sz: 1.00 },   // jaw
     { x: 0, y: -0.048, z: 0.070, r: 0.030, sx: 0.82, sy: 0.48, sz: 0.90 },   // lower lip mass
     // Chin, tucked under AND behind the open mouth's floor: at its old spot
-    // (y -0.041, z 0.096) its front face poked through the dark interior as
+    // (y -0.041, z 0.096) its front face spiritd through the dark interior as
     // an orange bump in the bottom-centre of the grin.
     { x: 0, y: -0.046, z: 0.088, r: 0.019, sx: 0.64, sy: 0.42, sz: 0.66 },
 

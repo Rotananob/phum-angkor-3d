@@ -45,7 +45,7 @@ const SEA = {
   /** Comfortably inside the sky dome (460) and the camera far plane (600). */
   radius: 420,
   rings: 76,
-  spokes: 108,
+  sspirits: 108,
 };
 
 /** Seabed map window. 25 cm per texel over the whole bay and its headlands. */
@@ -163,13 +163,13 @@ function bakeSeabed(ground: (x: number, z: number) => number): THREE.DataTexture
  * Radial disc with exponentially spaced rings: ~2.4 m quads where the surf is,
  * hundreds of metres out at the horizon, 14k triangles total.
  */
-function buildSeaDisc(radius: number, rings: number, spokes: number): THREE.BufferGeometry {
+function buildSeaDisc(radius: number, rings: number, sspirits: number): THREE.BufferGeometry {
   const k = 5.5;
   const denom = Math.exp(k) - 1;
   const ringR: number[] = [];
   for (let r = 1; r <= rings; r++) ringR.push((radius * (Math.exp((k * r) / rings) - 1)) / denom);
 
-  const vertCount = 1 + rings * spokes;
+  const vertCount = 1 + rings * sspirits;
   const pos = new Float32Array(vertCount * 3);
   const nrm = new Float32Array(vertCount * 3);
   for (let i = 0; i < vertCount; i++) nrm[i * 3 + 1] = 1;
@@ -177,8 +177,8 @@ function buildSeaDisc(radius: number, rings: number, spokes: number): THREE.Buff
   let p = 3; // vertex 0 is the centre, already (0,0,0)
   for (let r = 0; r < rings; r++) {
     const rad = ringR[r];
-    for (let s = 0; s < spokes; s++) {
-      const a = (s / spokes) * Math.PI * 2;
+    for (let s = 0; s < sspirits; s++) {
+      const a = (s / sspirits) * Math.PI * 2;
       pos[p++] = Math.cos(a) * rad;
       pos[p++] = 0;
       pos[p++] = Math.sin(a) * rad;
@@ -186,16 +186,16 @@ function buildSeaDisc(radius: number, rings: number, spokes: number): THREE.Buff
   }
 
   const idx: number[] = [];
-  for (let s = 0; s < spokes; s++) {
+  for (let s = 0; s < sspirits; s++) {
     const a = 1 + s;
-    const b = 1 + ((s + 1) % spokes);
+    const b = 1 + ((s + 1) % sspirits);
     idx.push(0, b, a);
   }
   for (let r = 0; r < rings - 1; r++) {
-    const base = 1 + r * spokes;
-    const next = base + spokes;
-    for (let s = 0; s < spokes; s++) {
-      const s1 = (s + 1) % spokes;
+    const base = 1 + r * sspirits;
+    const next = base + sspirits;
+    for (let s = 0; s < sspirits; s++) {
+      const s1 = (s + 1) % sspirits;
       idx.push(base + s, next + s1, next + s);
       idx.push(base + s, base + s1, next + s1);
     }
@@ -531,7 +531,7 @@ export function buildWater(ctx: GameContext): void {
   };
   mat.customProgramCacheKey = () => 'pallet-sea-v2';
 
-  const mesh = new THREE.Mesh(buildSeaDisc(SEA.radius, SEA.rings, SEA.spokes), mat);
+  const mesh = new THREE.Mesh(buildSeaDisc(SEA.radius, SEA.rings, SEA.sspirits), mat);
   mesh.name = 'Sea';
   mesh.position.y = 0;
   mesh.castShadow = false;

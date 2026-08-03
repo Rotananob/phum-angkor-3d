@@ -17,11 +17,11 @@ export type StarterId = 'bulbasaur' | 'charmander' | 'squirtle';
 export type SpeciesId = StarterId | 'pidgey' | 'rattata';
 
 export const SPECIES: Record<SpeciesId, { name: string; types: string[] }> = {
-  bulbasaur: { name: 'Bulbasaur', types: ['Grass', 'Poison'] },
-  charmander: { name: 'Charmander', types: ['Fire'] },
-  squirtle: { name: 'Squirtle', types: ['Water'] },
-  pidgey: { name: 'Pidgey', types: ['Normal', 'Flying'] },
-  rattata: { name: 'Rattata', types: ['Normal'] },
+  bulbasaur: { name: 'Kulen', types: ['Grass', 'Poison'] },
+  charmander: { name: 'Reachsey', types: ['Fire'] },
+  squirtle: { name: 'Mekong', types: ['Water'] },
+  pidgey: { name: 'Hamsa', types: ['Normal', 'Flying'] },
+  rattata: { name: 'Kandol', types: ['Normal'] },
 };
 
 export interface Creature {
@@ -36,9 +36,9 @@ export interface Creature {
 }
 
 export const STARTERS: { id: StarterId; name: string; type: string; blurb: string }[] = [
-  { id: 'bulbasaur', name: 'Bulbasaur', type: 'Grass', blurb: 'A seed Pokemon. Calm and patient, it carries a bulb that grows along with it.' },
-  { id: 'charmander', name: 'Charmander', type: 'Fire', blurb: 'A lizard Pokemon. The flame on its tail shows exactly how it is feeling.' },
-  { id: 'squirtle', name: 'Squirtle', type: 'Water', blurb: 'A tiny turtle Pokemon. Its shell hardens as it grows.' },
+  { id: 'bulbasaur', name: 'Kulen', type: 'Grass', blurb: 'A forest guardian Monster from Phnom Kulen. Calm and patient, it carries a sacred bulb.' },
+  { id: 'charmander', name: 'Reachsey', type: 'Fire', blurb: 'A mythical lion-like Monster. The sacred flame on its tail shows exactly how it is feeling.' },
+  { id: 'squirtle', name: 'Mekong', type: 'Water', blurb: 'A river turtle Monster from the Mekong. Its ancient shell hardens as it grows.' },
 ];
 
 /**

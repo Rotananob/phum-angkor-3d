@@ -1,14 +1,14 @@
 import * as THREE from 'three';
 import type { GameContext } from '../core/Context';
 import { EVENTS } from '../core/Context';
-import { buildPokeBall, buildStarter, STARTERS, type Creature, type StarterId, type PokeBall } from './Pokemon';
+import { buildSpiritBall, buildStarter, STARTERS, type Creature, type StarterId, type SpiritBall } from './Monster';
 import { clamp } from '../core/Noise';
 
 /**
  * The starter choice.
  *
  * The moment the whole game exists for, so the interaction is deliberately
- * two-stage: the first press opens a ball and lets the Pokemon out to be
+ * two-stage: the first press opens a ball and lets the Monster out to be
  * looked at; only a second press on the same one commits. That gives the
  * player room to browse all three without a modal yes/no dialog, and it means
  * the creatures actually get to perform — which is the entire point of having
@@ -27,7 +27,7 @@ interface Slot {
   name: string;
   blurb: string;
   anchor: THREE.Vector3;
-  ball: PokeBall;
+  ball: SpiritBall;
   creature: Creature;
   /** 0 = in ball, 1 = fully out. */
   release: number;
@@ -64,7 +64,7 @@ export function buildStarterSequence(ctx: GameContext): void {
     const meta = STARTERS[i];
     const anchor = anchors[i].clone();
 
-    const ball = buildPokeBall(i + 1);
+    const ball = buildSpiritBall(i + 1);
     ball.group.position.copy(anchor).add(new THREE.Vector3(0, 0.037, 0));
     group.add(ball.group);
 
@@ -172,7 +172,7 @@ export function buildStarterSequence(ctx: GameContext): void {
     slots[i].target = 1;
     updateLabels();
 
-    say('PROF. OAK', [
+    say('LOK KRU SOK', [
       `So! You're interested in ${slots[i].name}?`,
       slots[i].blurb,
       `Take your time. Press E again to choose ${slots[i].name}, or go and meet the others first.`,
@@ -191,11 +191,11 @@ export function buildStarterSequence(ctx: GameContext): void {
     updateLabels();
 
     say(
-      'PROF. OAK',
+      'LOK KRU SOK',
       [
         `${slot.name}, is it? A fine choice!`,
         `${slot.name} seems delighted to meet you.`,
-        'This Pokemon is yours now. Take good care of it!',
+        'This Monster is yours now. Take good care of it!',
       ],
       () => ctx.events.emit(EVENTS.STARTER_CHOSEN, { id: slot.id, name: slot.name }),
     );
@@ -223,9 +223,9 @@ export function buildStarterSequence(ctx: GameContext): void {
     if (introPlayed) return;
     if (ctx.camera.position.distanceTo(tableCenter) < 2.8) {
       introPlayed = true;
-      say('PROF. OAK', [
+      say('LOK KRU SOK', [
         'Ah, there you are! I was hoping you would come.',
-        'Inside these three Poke Balls are three Pokemon. You may have one.',
+        'Inside these three Spirit Balls are three Monster. You may have one.',
         'Go on — take a look at each of them, and choose the one you like.',
       ]);
     }
@@ -246,7 +246,7 @@ export function buildStarterSequence(ctx: GameContext): void {
 
       slot.ball.update(dt, elapsed);
       slot.ball.setOpen(slot.release);
-      // The ball and its Pokemon share one anchor, so once the creature is
+      // The ball and its Monster share one anchor, so once the creature is
       // most of the way out the ball is inside its legs. Retire it as the
       // creature lands — the ball has already done its job by then, and this
       // is what the games do too.

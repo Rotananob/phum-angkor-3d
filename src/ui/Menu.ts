@@ -166,7 +166,7 @@ export type StartMode = 'title' | 'paused' | 'retry';
 
 const COPY: Record<StartMode, { eyebrow: string; title: string; cta: string; foot: string }> = {
   title: {
-    eyebrow: 'Kanto · Route 1 South',
+    eyebrow: 'Siem Reap · National Road 6',
     title: 'PHUM ANGKOR',
     cta: 'Click to play',
     foot: 'Your mouse will be captured. Press Esc to let it go.',
@@ -205,7 +205,7 @@ export class StartCard {
     this.el = el('div', 'pt-overlay pt-start is-hidden is-gone');
 
     const card = el('div', 'pt-card');
-    this.eyebrow = el('div', 'pt-card__eyebrow', 'Kanto · Route 1 South');
+    this.eyebrow = el('div', 'pt-card__eyebrow', 'Siem Reap · National Road 6');
     this.title = el('h2', 'pt-card__title', 'PHUM ANGKOR');
     card.appendChild(this.eyebrow);
     card.appendChild(this.title);

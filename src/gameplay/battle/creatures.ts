@@ -1,4 +1,4 @@
-import type { Creature } from '../pokemon/shared';
+import type { Creature } from '../monster/shared';
 
 /**
  * A battle-capable creature. The shared Creature contract already spans every
@@ -8,4 +8,4 @@ import type { Creature } from '../pokemon/shared';
  */
 export type BattleCreature = Creature;
 
-export { buildCreature } from '../Pokemon';
+export { buildCreature } from '../Monster';

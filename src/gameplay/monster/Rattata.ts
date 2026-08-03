@@ -483,7 +483,7 @@ export function buildRattata(): Creature {
   // Big, round-based, softly pointed, standing up and slightly back. Inner
   // ear is a cream dish set just proud of the front face.
   // Inner ear is PAINTED onto the shell's front face rather than built as a
-  // separate dish — a dish always finds an angle to poke through the shell.
+  // separate dish — a dish always finds an angle to spirit through the shell.
   const earGeo = paintFlat(earGeometry(0.047, 0.115, 0.015), 1.0);
   paintMask(earGeo, CREAM, (p, n) => {
     if (n.z < 0.25) return 0;

@@ -3,7 +3,7 @@ import type { GameContext } from '../../core/Context';
 import { EVENTS } from '../../core/Context';
 import type { System } from '../../core/Engine';
 import { clamp, lerp } from '../../core/Noise';
-import { buildPokeBall, type PokeBall } from '../pokemon/PokeBall';
+import { buildSpiritBall, type SpiritBall } from '../monster/SpiritBall';
 import { Battle, type BattleAction, type BattleEvent, type Side } from './BattleEngine';
 import { MOVES, SPECIES, type SpeciesId } from './data';
 import { buildCreature, type BattleCreature } from './creatures';
@@ -73,7 +73,7 @@ export class BattleSystem implements System {
   private battle: Battle | null = null;
   private allyMon: BattleCreature | null = null;
   private wildMon: BattleCreature | null = null;
-  private ball: PokeBall | null = null;
+  private ball: SpiritBall | null = null;
   private battleGroup = new THREE.Group();
 
   // ---- battle clock ------------------------------------------------------
@@ -260,7 +260,7 @@ export class BattleSystem implements System {
     this.allyMon.attention = 1;
     this.battleGroup.add(this.allyMon.group);
 
-    this.ball = buildPokeBall(seed % 97);
+    this.ball = buildSpiritBall(seed % 97);
     this.ball.group.visible = false;
     // Remove the ball's release-flash sprite outright. On the ANGLE/Metal
     // path a visible SpriteMaterial in this scene intermittently wedged the
@@ -956,7 +956,7 @@ export class BattleSystem implements System {
     if (this.phase === 'menu' || this.phase === 'moves') {
       this.handleMenuInput();
     } else if (this.phase === 'turn' || this.phase === 'intro') {
-      // Confirm rushes the current message, like every Pokemon game.
+      // Confirm rushes the current message, like every Monster game.
       const input = this.ctx.engine.input;
       if (input.wasPressed('KeyE') || input.wasPressed('Enter') || input.wasPressed('Space')) {
         this.ui.rushMessage();

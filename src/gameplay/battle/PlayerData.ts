@@ -5,7 +5,7 @@ import { SPECIES, statsAtLevel, type SpeciesId } from './data';
 /**
  * PlayerData — the little that persists between battles.
  *
- * One partner Pokemon: species, level, and current HP carried from battle to
+ * One partner Monster: species, level, and current HP carried from battle to
  * battle. Wild battles are not saved anywhere; a white-out heals. The module
  * is a singleton because exactly one save slot exists.
  */

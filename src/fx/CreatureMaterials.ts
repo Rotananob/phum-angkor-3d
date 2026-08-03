@@ -3,7 +3,7 @@ import { bakeColorMap, bakeNormalMap, bakeScalarMap, cached, mixHex, NOISE } fro
 import { tileableFbm, worley, clamp, smoothstep } from '../core/Noise';
 
 /**
- * Materials for the starter Pokemon and the Poke Balls.
+ * Materials for the starter Monster and the Spirit Balls.
  *
  * Creature skin is the hardest material in the project to get right. Real
  * skin is dominated by subsurface scattering, and a plain MeshStandardMaterial
@@ -271,11 +271,11 @@ export function makeEye(opts: EyeOptions): THREE.Group {
 }
 
 /* ------------------------------------------------------------------ */
-/* Poke Ball materials                                                 */
+/* Spirit Ball materials                                                 */
 /* ------------------------------------------------------------------ */
 
 /** Glossy injection-moulded shell, with a faint orange-peel normal. */
-export function pokeBallShell(color: number): THREE.MeshPhysicalMaterial {
+export function spiritBallShell(color: number): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
     color,
     roughness: 0.18,
@@ -296,7 +296,7 @@ export function pokeBallShell(color: number): THREE.MeshPhysicalMaterial {
 }
 
 /** Brushed metal for the equatorial band and the button bezel. */
-export function pokeBallMetal(color = 0x2a2724): THREE.MeshStandardMaterial {
+export function spiritBallMetal(color = 0x2a2724): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color,
     roughness: 0.32,

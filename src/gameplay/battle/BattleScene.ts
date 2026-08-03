@@ -77,7 +77,7 @@ function fieldTexture(): THREE.Texture {
         // Centre circle.
         const rc = Math.hypot(x, z);
         if (inField < 1.02) chalk = Math.max(chalk, line(rc - 1.05, 0.055) * 0.85);
-        // Poke-ball dot at dead centre.
+        // Spirit-ball dot at dead centre.
         chalk = Math.max(chalk, rc < 0.16 ? 0.85 : 0);
         // Two pad circles where the combatants stand.
         for (const pz of [1.75, -1.75]) {

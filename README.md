@@ -43,4 +43,4 @@ To run the game locally, follow these simple steps:
 This project is actively being developed. Future updates will introduce new areas, mechanics, and interactive features.
 
 ## 📝 License
-Copyright (c) 2026 Rotananob. All Rights Reserved.
+Copyright (c) 2026 Claude opus5 . All Rights Reserved.

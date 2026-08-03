@@ -758,7 +758,7 @@ export function whiteboardTexture(): THREE.Texture {
     c.stroke();
     for (let i = 0; i < 3; i++) scribbleLine(s * 0.06, s * 0.075 + i * s * 0.028, s * (0.2 + rng() * 0.16), 5, '#2b3a4a', 7);
 
-    // A big Poke Ball diagram with callouts
+    // A big Spirit Ball diagram with callouts
     const bx = s * 0.72;
     const by = s * 0.27;
     const br = s * 0.15;
@@ -972,7 +972,7 @@ export function nameplateTexture(): THREE.Texture {
       // a small engraved catalogue number under the word
       c.font = '400 22px "Trebuchet MS", sans-serif';
       c.fillStyle = 'rgba(92,78,60,0.6)';
-      c.fillText(`SPECIMEN 00${i + 1} · PROF. OAK`, 134 + x0, cy + 34);
+      c.fillText(`SPECIMEN 00${i + 1} · LOK KRU SOK`, 134 + x0, cy + 34);
     }
 
     const tex = new THREE.CanvasTexture(canvas);
