@@ -32,7 +32,7 @@ export interface GameContext {
 }
 
 export interface EnvironmentState {
-  /** 0..24 hours. Pallet Town opens at a warm mid-morning. */
+  /** 0..24 hours. Phum Angkor opens at a warm mid-morning. */
   timeOfDay: number;
   /** Sun direction, normalised, pointing *from* the sun toward the origin. */
   sunDirection: THREE.Vector3;

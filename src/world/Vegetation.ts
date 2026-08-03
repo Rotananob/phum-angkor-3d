@@ -22,7 +22,7 @@ import { TERRAIN } from './Terrain';
 import { wildGrassClearance } from './WildGrass';
 
 /**
- * Vegetation — every plant in Pallet Town.
+ * Vegetation — every plant in Phum Angkor.
  *
  * Three ideas carry the whole system:
  *

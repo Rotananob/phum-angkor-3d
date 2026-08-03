@@ -4,7 +4,7 @@ import { Simplex, clamp } from '../core/Noise';
 import { waterSwellNormal, waterChopNormal, waterDetailTexture } from '../fx/WaterMaterials';
 
 /**
- * Water — the bay closing Pallet Town to the north.
+ * Water — the bay closing Phum Angkor to the north.
  *
  * Three ideas carry the whole system:
  *
@@ -529,7 +529,7 @@ export function buildWater(ctx: GameContext): void {
       .replace('#include <normal_fragment_maps>', FRAG_NORMAL)
       .replace('#include <emissivemap_fragment>', FRAG_GLITTER);
   };
-  mat.customProgramCacheKey = () => 'pallet-sea-v2';
+  mat.customProgramCacheKey = () => 'phum_angkor-sea-v2';
 
   const mesh = new THREE.Mesh(buildSeaDisc(SEA.radius, SEA.rings, SEA.sspirits), mat);
   mesh.name = 'Sea';

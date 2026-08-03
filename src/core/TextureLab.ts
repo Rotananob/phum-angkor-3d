@@ -371,7 +371,7 @@ export function dirtPathMaps(size = 1024): MaterialMaps {
   };
 }
 
-/** Painted timber cladding — the walls of the Pallet Town houses. */
+/** Painted timber cladding — the walls of the Phum Angkor houses. */
 export function paintedWoodMaps(
   key: string,
   tint: number,

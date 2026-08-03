@@ -18,7 +18,7 @@ import {
 } from '../fx/PropMaterials';
 
 /**
- * Props — everything in Pallet Town that is not ground, water, building or plant.
+ * Props — everything in Phum Angkor that is not ground, water, building or plant.
  *
  * Three ideas run through the whole file:
  *
@@ -643,7 +643,7 @@ function buildTownSign(ctx: GameContext, kit: PropKit): void {
   // --- the carved face ---------------------------------------------------
   const PW = BW - 0.12;
   const PH = BH - 0.1;
-  const maps = carvedSignMaps('pallet', {
+  const maps = carvedSignMaps('phum_angkor', {
     title: 'PHUM ANGKOR',
     subtitle: 'Shades of your journey await!',
     aspect: PW / PH,
@@ -673,7 +673,7 @@ function buildTownSign(ctx: GameContext, kit: PropKit): void {
 
   const anchor = new THREE.Vector3(sx, g0 + boardY, sz);
   ctx.interaction.register({
-    id: 'sign.pallet',
+    id: 'sign.phum_angkor',
     position: anchor,
     radius: 3.4,
     label: 'Read the sign',

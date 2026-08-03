@@ -15,7 +15,7 @@ import { buildWildGrass } from './WildGrass';
 import { buildBattleArena } from '../gameplay/battle/BattleScene';
 
 /**
- * World — orchestrates the build order for Pallet Town.
+ * World — orchestrates the build order for Phum Angkor.
  *
  * Order matters: terrain publishes the heightfield that everything else
  * samples to sit on the ground, and buildings claim their footprints before

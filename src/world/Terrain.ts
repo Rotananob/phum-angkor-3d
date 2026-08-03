@@ -11,7 +11,7 @@ import {
 } from '../fx/TerrainMaterials';
 
 /**
- * Terrain — the heightfield everything else in Pallet Town stands on.
+ * Terrain — the heightfield everything else in Phum Angkor stands on.
  *
  * Two rules drive the whole design here:
  *

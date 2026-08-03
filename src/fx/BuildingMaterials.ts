@@ -15,7 +15,7 @@ import {
 import { clamp, lerp, smoothstep, tileableFbm } from '../core/Noise';
 
 /**
- * Building materials — the substance layer for the three Pallet Town exteriors.
+ * Building materials — the substance layer for the three Phum Angkor exteriors.
  *
  * Two ideas drive this file.
  *
@@ -902,7 +902,7 @@ export function glassMaterial(): THREE.MeshPhysicalMaterial {
 }`,
       );
   };
-  m.customProgramCacheKey = () => 'pallet-glass-v2';
+  m.customProgramCacheKey = () => 'phum_angkor-glass-v2';
   return m;
 }
 
@@ -949,7 +949,7 @@ export function roomBackMaterial(): THREE.MeshStandardMaterial {
     metalness: 0,
     envMapIntensity: 0.4,
   });
-  tintEmissiveByVertexColor(m, 'pallet-roomback-v1');
+  tintEmissiveByVertexColor(m, 'phum_angkor-roomback-v1');
   return m;
 }
 
@@ -967,7 +967,7 @@ export function roomShellMaterial(): THREE.MeshStandardMaterial {
     envMapIntensity: 0.35,
     side: THREE.BackSide,
   });
-  tintEmissiveByVertexColor(m, 'pallet-roomshell-v1');
+  tintEmissiveByVertexColor(m, 'phum_angkor-roomshell-v1');
   return m;
 }
 

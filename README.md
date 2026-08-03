@@ -1,10 +1,12 @@
 # Phum Angkor 3D
 
-Welcome to **Phum Angkor 3D**, an immersive first-person 3D adventure game built with modern web technologies. This project explores the beauty of a quaint village setting, combining artistic visual direction with robust 3D rendering.
+Welcome to **Phum Angkor 3D**, an immersive first-person 3D adventure game built with modern web technologies. This project explores the beauty of a traditional Khmer village, combining authentic cultural elements with robust 3D rendering.
 
-## 🌟 Overview
+## 🌟 Overview & Lore
 
-Phum Angkor 3D aims to provide a lightweight yet visually appealing 3D environment right in your browser. With a focus on performance and clean architecture, the game offers a smooth exploration experience with interactive elements.
+Set in the mystical village of **Phum Angkor**, players embark on a journey guided by **Lok Kru Sok**, a wise master of ancient arts. The village features traditional stilt houses (ផ្ទះខ្មែរផុតពីដី), spiritual shrines (រានទេវតា), and an Angkorian stone gate, surrounded by a lush environment of sugar palms (ដើមត្នោត), coconut trees (ដើមដូង), and banana plants (ដើមចេក).
+
+As you explore, you will discover and bond with ancient Khmer mythological spirits (Yant) such as **Hanuman**, **Suvannamaccha**, **Reachsey**, and **Kulen**. The game features traditional Roneat (Xylophone) background music and the ambient sounds of tropical cicadas, beautifully set during a golden sunset.
 
 ## 🛠️ Technology Stack
 
