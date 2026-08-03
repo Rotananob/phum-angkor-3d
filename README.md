@@ -13,6 +13,14 @@ You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. A
 
 *This game is a tribute to the unyielding spirit of the Cambodian ancestors, the beauty of its culture, and the deeply rooted history of the Khmer Empire.*
 
+## ✨ Key Features
+
+- 🏛️ **Authentic Cultural Environment**: Explore a vibrant Khmer village adorned with Stone Lions, Naga Balustrades, and Apsara Reliefs.
+- 🌤️ **Dynamic Weather & Day/Night Cycle**: Experience shifting atmospheres with rain, wind, and a day/night cycle that completely alters gameplay.
+- 🗣️ **Rich NPC Interactions & Quests**: Engage with fully realized characters (Yiey Mao, Ta Meas, Nita, Preah Sang) and track your progress through an animated on-screen Quest Log.
+- 🌙 **Night Survival & Horror**: Restless shadow spirits and mythical entities (Ap) emerge from the darkness at night. Use stealth, or prepare for encounters.
+- 🕊️ **Liberation Combat System**: A twist on classic turn-based RPGs. Instead of fighting to kill, you use **Metta (Loving-kindness)** and sacred Yants to liberate the tormented souls of your ancestors. Beware the jumpscares if the darkness consumes you!
+
 ## 🛠️ Technology Stack
 
 - **Three.js**: For rendering the 3D graphics, lighting, and materials.
@@ -44,6 +52,8 @@ To run the game locally, follow these simple steps:
 ## 🎮 Controls
 - **Mouse**: Click to interact or capture the camera. Move to look around.
 - **Keyboard**: Use `W`, `A`, `S`, `D` to move. Press `Esc` to release the mouse cursor.
+- **Action (E / Enter)**: Interact with NPCs, read signs, or confirm battle selections.
+- **Back (Q)**: Go back in menus.
 
 ## 🤝 Development
 
