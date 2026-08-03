@@ -180,8 +180,8 @@ export class BattleUI {
     this.grid.classList.remove('is-moves');
     this.buildButtons(
       [
-        { label: 'Fight', sub: 'Choose a move', cls: 'pt-bbtn--fight', choice: { kind: 'fight' } as MenuChoice },
-        { label: 'Run', sub: 'Flee the battle', cls: 'pt-bbtn--run', choice: { kind: 'run' } as MenuChoice },
+        { label: 'Liberate', sub: 'Chant Metta or use Yant', cls: 'pt-bbtn--fight', choice: { kind: 'fight' } as MenuChoice },
+        { label: 'Retreat', sub: 'Leave the spirit in peace', cls: 'pt-bbtn--run', choice: { kind: 'run' } as MenuChoice },
       ],
     );
     this.hint.textContent = 'E confirm';

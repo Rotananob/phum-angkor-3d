@@ -319,7 +319,7 @@ export class BattleSystem implements System {
     });
     this.ctx.events.emit('battle:appear');
 
-    const sayP = this.ui.say(`Wild ${wildName} appeared!`, 0.7);
+    const sayP = this.ui.say(`Tormented ${wildName} materialized!`, 0.7);
 
     // Slow arc from the low reveal up into the wide two-shot.
     const wildHead = PAD_WILD.clone().add(new THREE.Vector3(0, 0.32, 0));
@@ -337,7 +337,7 @@ export class BattleSystem implements System {
 
     // ---- Send-out: ball toss, burst, creature out.
     this.marker = 'send-out';
-    const sendSay = this.ui.say(`Go! ${b.player.name}!`, 0.5);
+    const sendSay = this.ui.say(`Protect me, ${b.player.name}!`, 0.5);
     await this.throwBall();
     await sendSay;
 
@@ -494,7 +494,7 @@ export class BattleSystem implements System {
     const dPad = this.padOf(defenderSide);
     const move = MOVES[ev.moveId];
     const b = this.battle!;
-    const attackerName = ev.side === 'player' ? b.player.name : `Wild ${b.wild.name}`;
+    const attackerName = ev.side === 'player' ? b.player.name : `Tormented ${b.wild.name}`;
 
     // Camera: punch in over the attacker's shoulder.
     this.marker = 'windup';
@@ -600,7 +600,7 @@ export class BattleSystem implements System {
         this.marker = 'message-eff';
         await this.ui.say("It's super effective!", 0.65);
       } else if (eff === 0) {
-        await this.ui.say(`It doesn't affect ${defenderSide === 'wild' ? `Wild ${b.wild.name}` : b.player.name}...`, 0.65);
+        await this.ui.say(`It doesn't affect ${defenderSide === 'wild' ? `Tormented ${b.wild.name}` : b.player.name}...`, 0.65);
       } else if (eff < 1) {
         await this.ui.say("It's not very effective...", 0.65);
       }
@@ -620,8 +620,8 @@ export class BattleSystem implements System {
 
   private async playStat(ev: Extract<BattleEvent, { kind: 'stat' }>): Promise<void> {
     const b = this.battle!;
-    const userName = ev.side === 'player' ? b.player.name : `Wild ${b.wild.name}`;
-    const targetName = ev.target === 'player' ? b.player.name : `Wild ${b.wild.name}`;
+    const userName = ev.side === 'player' ? b.player.name : `Tormented ${b.wild.name}`;
+    const targetName = ev.target === 'player' ? b.player.name : `Tormented ${b.wild.name}`;
     const user = this.creatureOf(ev.side);
     const target = this.creatureOf(ev.target);
     const uPad = this.padOf(ev.side);
@@ -669,7 +669,7 @@ export class BattleSystem implements System {
     const mon = this.creatureOf(side);
     const pad = this.padOf(side);
     const b = this.battle!;
-    const name = side === 'player' ? b.player.name : `Wild ${b.wild.name}`;
+    const name = side === 'player' ? b.player.name : `Tormented ${b.wild.name}`;
 
     this.marker = 'faint';
     this.ctx.events.emit('battle:faint');
@@ -695,7 +695,11 @@ export class BattleSystem implements System {
     });
     mon.group.visible = false;
 
-    await this.ui.say(`${name} fainted!`, 0.85);
+    if (side === 'wild') {
+      await this.ui.say(`${name}'s soul was liberated!`, 0.85);
+    } else {
+      await this.ui.say(`${name}'s energy faded!`, 0.85);
+    }
   }
 
   /* ================================================================== */
@@ -716,11 +720,16 @@ export class BattleSystem implements System {
       );
       mon.celebrate();
       this.ctx.events.emit('battle:victory');
-      await this.ui.say(`You defeated the wild ${this.battle!.wild.name}!`, 1.1);
+      await this.ui.say(`You liberated the tormented ${this.battle!.wild.name}!`, 1.1);
       await this.wait(0.7);
     } else if (result === 'defeat') {
       this.marker = 'defeat';
-      await this.ui.say('You whited out!', 1.2);
+      // Jumpscare style red flash
+      this.flash.style.background = 'radial-gradient(circle at 50% 50%, #550000 0%, #000000 100%)';
+      this.flash.style.opacity = '1';
+      this.shakeMag = 0.5; // Big camera shake
+      await this.ui.say('The darkness consumed you...', 1.5);
+      this.flash.style.background = 'radial-gradient(circle at 50% 46%, #ffffff 0%, #ffe9c0 55%, rgba(255,233,192,0) 100%)'; // Reset
       PlayerData.healAll();
     } else {
       this.marker = 'fled';
