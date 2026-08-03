@@ -16,6 +16,7 @@ import { EVENTS, type GameContext } from '../core/Context';
 import type { Interactable } from '../world/Interaction';
 import { LoadingScreen, StartCard, el } from './Menu';
 import { DialogueBox } from './Dialogue';
+import { YantMinigame } from './YantMinigame';
 
 /** Pretty names for the raw key codes an interactable can ask for. */
 const KEY_LABEL: Record<string, string> = {
@@ -64,6 +65,8 @@ export class HUD {
   private inventoryList: HTMLElement;
   private inventoryOpen = false;
   private inventoryItems: { id: string, name: string, lore: string }[] = [];
+  
+  private yantGame: YantMinigame;
 
   private booted = false;
   private auto = false;
@@ -126,6 +129,9 @@ export class HUD {
 
     this.loading = new LoadingScreen();
     this.root.appendChild(this.loading.el);
+    
+    this.yantGame = new YantMinigame();
+    this.root.appendChild(this.yantGame.root);
 
     // Mount inside the app container so overlay clicks still bubble to the
     // engine's gesture handler (pointer lock + audio unlock).
@@ -169,6 +175,22 @@ export class HUD {
       const p = payload as { id: string, name: string, lore: string };
       this.inventoryItems.push(p);
       this.renderInventory();
+    });
+
+    ctx.events.on(EVENTS.START_YANT_GAME, (payload) => {
+      const p = payload as { onComplete: (success: boolean) => void };
+      document.exitPointerLock();
+      ctx.engine.input.suspended = true;
+      this.setPrompt(false);
+      this.crosshair.classList.remove('is-on');
+      
+      this.yantGame.start((success) => {
+        // Return to game
+        ctx.engine.renderer.domElement.requestPointerLock();
+        ctx.engine.input.suspended = false;
+        this.crosshair.classList.add('is-on');
+        p.onComplete(success);
+      });
     });
 
     ctx.events.on(EVENTS.TOGGLE_INVENTORY, () => {

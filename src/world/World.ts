@@ -22,6 +22,7 @@ import { buildAngkorSkyline } from './AngkorSkyline';
 import { buildFireflies } from './Fireflies';
 import { buildLotusPonds } from './LotusPonds';
 import { buildRelics } from '../gameplay/Relics';
+import { buildSealedChests } from '../gameplay/SealedChests';
 
 /**
  * World — orchestrates the build order for Phum Angkor.
@@ -95,6 +96,7 @@ export class World {
       ['Fireflies', buildFireflies],
       ['Lotus Ponds', buildLotusPonds],
       ['Ancient Relics', buildRelics],
+      ['Sealed Chests', buildSealedChests],
     ];
 
     // Per-step timings. Load time is on the player's critical path and every

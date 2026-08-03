@@ -103,4 +103,6 @@ export const EVENTS = {
   RELIC_COLLECTED: 'relic:collected',
   /** Toggle inventory screen. */
   TOGGLE_INVENTORY: 'inventory:toggle',
+  /** Start the Yant Tracing minigame. Payload: { onComplete: (success: boolean) => void } */
+  START_YANT_GAME: 'minigame:yant:start',
 } as const;
