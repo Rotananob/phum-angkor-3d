@@ -1526,6 +1526,58 @@ function buildTemples(ctx: GameContext, kit: PropKit): void {
   }
 }
 
+function buildStatues(ctx: GameContext, kit: PropKit): void {
+  const gh = ctx.collision.groundHeight;
+
+  // 1. Stone Lions (តោថ្ម) guarding the main gate
+  const gateX = 0;
+  const gateZ = 18; // Just inside the gate
+  for (const sgn of [-1, 1]) {
+    const x = gateX + sgn * 2.5;
+    const z = gateZ;
+    const y = gh(x, z);
+    const yaw = sgn > 0 ? -0.2 : 0.2; // slight inward tilt
+    
+    // Pedestal
+    kit.add(rbox(1.0, 0.4, 1.2, 0.05, 2, 1.0), 'granite', C.stone, { x, y, z, ry: yaw });
+    kit.add(rbox(0.8, 0.3, 1.0, 0.05, 2, 1.0), 'granite', 0x9a9185, { x, y: y + 0.35, z, ry: yaw });
+    // Lion Body (abstracted)
+    kit.add(rbox(0.6, 0.8, 0.8, 0.1, 2, 1.5), 'granite', C.stone, { x, y: y + 0.9, z, ry: yaw, rx: -0.2 });
+    // Lion Head/Mane
+    kit.add(rbox(0.7, 0.7, 0.7, 0.1, 2, 1.0), 'granite', 0x9a9185, { x, y: y + 1.5, z: z + 0.2, ry: yaw, rx: 0.1 });
+    
+    ctx.collision.addBox(x, z, 0.5, 0.6, y, y + 2, yaw, 'stone-lion');
+  }
+
+  // 2. Naga Balustrade (នាគរាជ) near the shore
+  const nagaStartX = -4;
+  const nagaZ = -20; // Shoreline area
+  const nagaY = gh(nagaStartX, nagaZ) - 0.2;
+  // Body (long blocks)
+  for (let i = 0; i < 6; i++) {
+    const x = nagaStartX + i * 1.5;
+    kit.add(rbox(1.6, 0.5, 0.5, 0.1, 2, 1.0), 'granite', C.stone, { x, y: nagaY + 0.4, z: nagaZ });
+    // Short pillars supporting the body
+    kit.add(rbox(0.4, 0.6, 0.4, 0.05, 2, 1.0), 'granite', 0x9a9185, { x, y: nagaY + 0.1, z: nagaZ });
+  }
+  // Naga Head (Multi-headed abstract)
+  kit.add(rbox(1.2, 1.5, 0.8, 0.2, 2, 1.5), 'granite', 0x9a9185, { x: nagaStartX - 1.0, y: nagaY + 0.8, z: nagaZ, rz: 0.2 });
+  // Tail curl
+  kit.add(roundedCyl(0.4, 0.8, 0.4, 0.05, 4), 'granite', C.stone, { x: nagaStartX + 8.5, y: nagaY + 0.6, z: nagaZ, rz: Math.PI / 4 });
+
+  ctx.collision.addBox(nagaStartX + 3.5, nagaZ, 4.5, 0.3, nagaY, nagaY + 1.5, 0, 'naga-balustrade');
+
+  // 3. Apsara Carvings (ចម្លាក់អប្សរា) near the Lab
+  const apsaraX = LAB.cx - 6;
+  const apsaraZ = LAB.cz;
+  const apsaraY = gh(apsaraX, apsaraZ);
+  // Large flat stone slab
+  kit.add(rbox(2.0, 3.0, 0.4, 0.05, 2, 2.0), 'granite', C.stone, { x: apsaraX, y: apsaraY + 1.0, z: apsaraZ, ry: Math.PI / 6 });
+  // Intricate relief (just an extruded block with a different shade for now)
+  kit.add(rbox(1.4, 2.2, 0.5, 0.05, 2, 2.0), 'granite', 0xa49b8e, { x: apsaraX, y: apsaraY + 1.1, z: apsaraZ, ry: Math.PI / 6 });
+  ctx.collision.addBox(apsaraX, apsaraZ, 1.0, 0.2, apsaraY, apsaraY + 2.5, Math.PI / 6, 'apsara-carving');
+}
+
 /* ------------------------------------------------------------------ */
 /* Entry point                                                         */
 /* ------------------------------------------------------------------ */
@@ -1538,6 +1590,7 @@ export function buildProps(ctx: GameContext): void {
   buildDressing(ctx, kit);
   buildKhmerProps(ctx, kit);
   buildTemples(ctx, kit);
+  buildStatues(ctx, kit);
   buildRocks(ctx, kit, posts);
   kit.flush();
 }
