@@ -65,7 +65,7 @@ export class LoadingScreen {
 
     const h1 = el('h1', 'pt-title', 'PHUM ANGKOR');
     inner.appendChild(h1);
-    inner.appendChild(el('p', 'pt-subtitle', 'The Legacy of the Khmer Empire'));
+    inner.appendChild(el('p', 'pt-subtitle', 'The Legacy of the Khmer Empire 🇰🇭'));
 
     const disclaimer = el('p', 'pt-loading-disclaimer', 'កំពុងរៀបចំក្រាហ្វិក 3D គុណភាពខ្ពស់... ដំណើរការនេះអាចចំណាយពេល ១ ទៅ ៥ នាទីអាស្រ័យលើអ៊ីនធឺណិត និងឧបករណ៍របស់អ្នក។ (Preparing 3D assets... Please wait 1-5 mins)');
     inner.appendChild(disclaimer);
