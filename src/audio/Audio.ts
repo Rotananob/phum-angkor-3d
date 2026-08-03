@@ -77,10 +77,10 @@ const FOOT: Record<string, FootRecipe> = {
  * the arpeggio is generated from the chord tones each bar.
  */
 const CHORDS: readonly (readonly number[])[] = [
-  [41, 53, 57, 60, 64, 69], // Fmaj9   — home
-  [38, 50, 57, 60, 65, 69], // Dm7     — the wistful turn
-  [46, 53, 58, 62, 65, 70], // Bb6/9   — opens outward
-  [36, 48, 55, 60, 62, 67], // Csus2   — leans back home
+  [48, 55, 60, 64, 67, 72], // C major (Pentatonic feel)
+  [45, 52, 57, 60, 64, 69], // A minor
+  [41, 48, 53, 57, 60, 65], // F major
+  [43, 50, 55, 59, 62, 67], // G major
 ];
 
 /**
@@ -446,12 +446,15 @@ export class AudioDirector {
       this.updateMix(ac, now);
     }
 
-    // --- birdsong: sparse, randomised motifs, daylight and outdoors only.
+    // --- birdsong and cicadas: sparse, randomised motifs, daylight and outdoors only.
     this.birdTimer -= dt;
     if (this.birdTimer <= 0) {
       const hour = this.ctx.env.timeOfDay;
       const awake = hour > 5 && hour < 20 && this.indoorMix < 0.5;
-      if (awake) this.birdMotif(ac, now + 0.05);
+      if (awake) {
+        if (this.rng.chance(0.6)) this.birdMotif(ac, now + 0.05);
+        else this.cicadaMotif(ac, now + 0.05);
+      }
       this.birdTimer = this.rng.range(awake ? 3.5 : 8, awake ? 11 : 16);
     }
 
@@ -526,6 +529,30 @@ export class AudioDirector {
     }
   }
 
+  /** A trilling cicada (សត្វរៃ) motif that swells and fades. */
+  private cicadaMotif(ac: AudioContext, t0: number): void {
+    const rng = this.rng;
+    const pan = rng.range(-0.85, 0.85);
+    const far = rng.range(0.35, 1);
+    const dur = rng.range(1.5, 3.5);
+    
+    // Rapid high-frequency noise for the trill
+    noiseBurst(ac, this.ambBus, this.noiseBright, {
+      t0, dur,
+      gain: 0.02 * far * (1 - this.indoorMix) * rng.range(0.8, 1.2),
+      freq: rng.range(5000, 6500),
+      type: 'bandpass', q: 2.0, attack: 0.5, rate: 1.5, pan
+    });
+    // High pitched sine tone that swells alongside
+    tone(ac, this.ambBus, {
+      t0, freq: rng.range(5000, 6000),
+      gain: 0.015 * far * (1 - this.indoorMix),
+      attack: 0.8, decay: dur - 0.8,
+      type: 'sine', cutoff: 8000, pan,
+      send: this.verb, sendGain: 0.2
+    });
+  }
+
   /**
    * One bar of music: a swelling pad on the low chord tones plus a sparse,
    * wandering eighth-note arpeggio on the upper ones. Every fourth bar gets a
@@ -582,17 +609,13 @@ export class AudioDirector {
       }
       const oct = rng.chance(0.18) ? 12 : 0;
       const t = t0 + s * (BEAT / 2) + rng.range(-0.012, 0.012);
-      tone(ac, this.musicBus, {
+      bell(ac, this.musicBus, {
         t0: t,
         freq: mtof(upper[idx] + oct),
-        gain: 0.05 * rng.range(0.7, 1.1) * (s % 2 === 0 ? 1 : 0.78),
-        attack: 0.012,
-        decay: rng.range(0.9, 1.7),
-        type: 'triangle',
-        cutoff: 2600,
-        pan: rng.range(-0.35, 0.35),
+        gain: 0.07 * rng.range(0.7, 1.1) * (s % 2 === 0 ? 1 : 0.78),
+        decay: rng.range(0.4, 0.8), // Short decay like a Roneat (Khmer xylophone)
         send,
-        sendGain: 0.5,
+        sendGain: 0.4,
       });
     }
 

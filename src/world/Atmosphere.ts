@@ -19,10 +19,10 @@ import { buildCloudLayer } from '../fx/Clouds';
  * crawling shadow edges.
  */
 
-/** Late-morning sun, ~9:30. Elevation and azimuth per the art bible. */
-const SUN_ELEVATION = THREE.MathUtils.degToRad(38);
-/** Measured from due south (+Z) rotating toward east (+X). */
-const SUN_AZIMUTH = THREE.MathUtils.degToRad(42);
+/** Golden hour sun, ~17:30. Low elevation for long shadows. */
+const SUN_ELEVATION = THREE.MathUtils.degToRad(8);
+/** Measured from due south (+Z) rotating toward west (-X). */
+const SUN_AZIMUTH = THREE.MathUtils.degToRad(-65);
 
 /** The area the key light must resolve shadows for. */
 const PLAY_AREA = {
@@ -71,11 +71,11 @@ export function buildAtmosphere(ctx: GameContext): void {
   const skyColor = new THREE.Color(SKY_PALETTE.zenith);
   const horizonColor = new THREE.Color(SKY_PALETTE.horizon);
   const hazeColor = new THREE.Color(SKY_PALETTE.haze);
-  const groundColor = new THREE.Color(0x6b8f4e);
+  const groundColor = new THREE.Color(0x8a7f5a);
 
   // Publish before anything else builds so vegetation, water and props can all
   // match the same sun.
-  env.timeOfDay = 9.4;
+  env.timeOfDay = 17.5;
   env.sunDirection.copy(toSun).multiplyScalar(-1); // from sun toward origin
   env.sunColor.copy(sunColor);
   env.skyColor.copy(skyColor);
@@ -146,7 +146,7 @@ export function buildAtmosphere(ctx: GameContext): void {
 
   // Sky fill. This is the core of the Animal Crossing read: shadows go blue
   // above and green below rather than grey.
-  const fill = new THREE.HemisphereLight(0x8ec5f0, 0x6b8f4e, 0.9);
+  const fill = new THREE.HemisphereLight(0xffbfa0, 0x5a4a3a, 0.9);
   fill.name = 'SkyFill';
   fill.position.set(0, 30, 0);
   scene.add(fill);
@@ -154,7 +154,7 @@ export function buildAtmosphere(ctx: GameContext): void {
   // Ground bounce. Opposite the sun in azimuth and below the horizon so it
   // only reaches undersides — eaves, canopy interiors, the lip of the porch.
   const bounceDir = new THREE.Vector3(-toSun.x, -0.52, -toSun.z).normalize();
-  const bounce = new THREE.DirectionalLight(0xffd9a8, 0.25);
+  const bounce = new THREE.DirectionalLight(0xffa060, 0.35);
   bounce.name = 'GroundBounce';
   bounce.position.copy(centre).addScaledVector(bounceDir, 60);
   bounce.target.position.copy(centre);

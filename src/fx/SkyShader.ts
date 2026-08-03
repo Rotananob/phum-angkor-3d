@@ -38,15 +38,15 @@ export interface SkyPalette {
 }
 
 export const SKY_PALETTE: SkyPalette = {
-  zenith: 0x3f7fd6,
-  horizon: 0xbfe0f2,
+  zenith: 0x4f6b9c, // Deep sky blue fading to twilight
+  horizon: 0xffa057, // Golden/orange sunset horizon
   // A hair warmer and brighter than the horizon swatch — this is the thin
   // band of near-white air that sits right on the sea line.
-  haze: 0xd7ebfb,
+  haze: 0xffe1a0, // Bright warm haze
   // Below the horizon line: the water/land haze the dome falls away to, so a
   // gap between terrain and dome never shows as a hard seam.
-  nadir: 0x9fc3dc,
-  sun: 0xfff3d6,
+  nadir: 0x8a6f65, // Warm muted ground/sea haze
+  sun: 0xffd3a0, // Warm golden sun
 };
 
 export function createSkyUniforms(palette: SkyPalette = SKY_PALETTE): SkyUniforms {
