@@ -27,7 +27,7 @@ export function buildNightSpawns(ctx: GameContext): void {
   // Create pool of 12 shadows
   for (let i = 0; i < NUM_SHADOWS; i++) {
     const shadowGroup = new THREE.Group();
-    
+
     // Future-proof GLTF Loading (Uncomment / provide URL when ready)
     /*
     let mixer: THREE.AnimationMixer | null = null;
@@ -58,7 +58,7 @@ export function buildNightSpawns(ctx: GameContext): void {
       opacity: 0.8,
     });
     const mesh = new THREE.Mesh(geo, mat);
-    
+
     const eyeGeo = new THREE.SphereGeometry(0.1, 8, 8);
     const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
     const eye = new THREE.Mesh(eyeGeo, eyeMat);
@@ -137,7 +137,7 @@ export function buildNightSpawns(ctx: GameContext): void {
     // But game logic normally prevents battles without a starter.
     if (!PlayerData.hasStarter) {
       // Just make shadows fade or run away so player doesn't get softlocked
-      return; 
+      return;
     }
 
     if (cooldown <= 0) {
@@ -146,7 +146,7 @@ export function buildNightSpawns(ctx: GameContext): void {
 
         // Bob up and down
         s.group.position.y = ctx.collision.groundHeight(s.group.position.x, s.group.position.z) + Math.sin(elapsed * 2 + s.rx) * 0.2;
-        
+
         // Slowly move towards player if close
         const dist = Math.hypot(px - s.group.position.x, pz - s.group.position.z);
         if (dist < 8) {
@@ -161,11 +161,11 @@ export function buildNightSpawns(ctx: GameContext): void {
         if (dist < 1.0) {
           s.active = false; // Despawn this shadow
           s.group.visible = false;
-          
+
           const species: SpeciesId = Math.random() > 0.5 ? 'shadow' : 'ap';
           const level = 4 + Math.floor(Math.random() * 3);
           const seed = Math.floor(Math.random() * 0xffffffff) >>> 0;
-          
+
           ctx.events.emit('ui:tick');
           ctx.events.emit('battle:encounter', { species, level, seed });
           cooldown = 3.0;
