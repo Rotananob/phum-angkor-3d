@@ -296,6 +296,16 @@ export class StartCard {
     this.cta.textContent = 'Click to play';
     card.appendChild(this.cta);
 
+    const specsBtn = el('button', 'pt-specs-btn', '🖥️ តម្រូវការប្រព័ន្ធ (System Specs)') as HTMLButtonElement;
+    specsBtn.type = 'button';
+    specsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      const modal = (globalThis as any).__SPECS_MODAL__;
+      if (modal) modal.show();
+    });
+    card.appendChild(specsBtn);
+
     this.foot = el('p', 'pt-card__foot', 'Your mouse will be captured. Press Esc to let it go.');
     card.appendChild(this.foot);
 

@@ -82,6 +82,12 @@ export class SettingsMenu {
       this.toggle();
     });
     
+    const specsBtn = el('button', 'pt-btn pt-btn--gold', '🖥️ System Specs');
+    specsBtn.addEventListener('click', () => {
+      const modal = (globalThis as any).__SPECS_MODAL__;
+      if (modal) modal.show();
+    });
+    actions.appendChild(specsBtn);
     actions.appendChild(exitBtn);
     actions.appendChild(closeBtn);
     

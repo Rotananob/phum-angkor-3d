@@ -21,6 +21,7 @@ import { Minimap } from './Minimap';
 import { SettingsMenu } from './SettingsMenu';
 import { RelicModal } from './RelicModal';
 import { MobileControls } from './MobileControls';
+import { SpecsModal } from './SpecsModal';
 
 /** Pretty names for the raw key codes an interactable can ask for. */
 const KEY_LABEL: Record<string, string> = {
@@ -75,6 +76,7 @@ export class HUD {
   private settings: SettingsMenu;
   private relicModal: RelicModal;
   private mobileControls: MobileControls;
+  private specsModal: SpecsModal;
 
   private booted = false;
   private auto = false;
@@ -152,6 +154,10 @@ export class HUD {
 
     this.mobileControls = new MobileControls(ctx);
     this.root.appendChild(this.mobileControls.root);
+
+    this.specsModal = new SpecsModal();
+    (globalThis as any).__SPECS_MODAL__ = this.specsModal;
+    this.root.appendChild(this.specsModal.root);
 
     // Mount inside the app container so overlay clicks still bubble to the
     // engine's gesture handler (pointer lock + audio unlock).
