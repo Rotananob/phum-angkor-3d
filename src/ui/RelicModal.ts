@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { el } from './Menu';
+import { i18n } from '../core/Localization';
 
 export interface RelicItem {
   id: string;
@@ -111,8 +112,9 @@ export class RelicModal {
       'កណ្តឹងសំរឹទ្ធបុរាណ៖ សំឡេងកណ្តឹងនេះអាចដេញវិញ្ញាណអាក្រក់ និងដាស់ព្រលឹងបុព្វបុរស។' :
       'សិលាចារឹកអង្គរ៖ កត់ត្រាពីប្រវត្តិសាស្ត្រ និងមន្តអាគមការពារភូមិស័ក្តិសិទ្ធិ។';
 
-    this.loreKhmerEl.textContent = `📜 ប្រវត្តិសាស្ត្រខ្មែរ៖ ${khmerText}`;
+    this.loreKhmerEl.textContent = `${i18n.t('relics.lore.kh', '📜 ប្រវត្តិសាស្ត្រខ្មែរ៖')} ${khmerText}`;
     this.loreEnglishEl.textContent = `[Lore] ${item.lore}`;
+    this.closeBtn.textContent = i18n.t('settings.close', 'បិទការពិនិត្យ (Close) [ESC]');
 
     this.buildRelicMesh(item.id);
 

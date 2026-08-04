@@ -14,8 +14,8 @@ export interface Interactable {
   position: THREE.Vector3;
   /** Metres. */
   radius: number;
-  /** Prompt text, e.g. "Read sign". */
-  label: string;
+  /** Prompt text, e.g. "Read sign", or a dynamic string function for i18n. */
+  label: string | (() => string);
   /** Verb shown in the key hint; defaults to "E". */
   key?: string;
   /** Called when the player confirms. */

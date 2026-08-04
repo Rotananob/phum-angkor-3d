@@ -425,7 +425,7 @@ export class HUD {
     const label = KEY_LABEL[key] ?? key;
     this.promptKey.textContent = label;
     this.promptKey.className = label.length > 1 ? 'pt-key pt-key--wide' : 'pt-key';
-    this.promptLabel.textContent = item.label;
+    this.promptLabel.textContent = typeof item.label === 'function' ? item.label() : item.label;
     this.setPrompt(true);
   }
 

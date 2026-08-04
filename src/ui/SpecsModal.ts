@@ -1,4 +1,5 @@
 import { el } from './Menu';
+import { i18n } from '../core/Localization';
 
 /**
  * Hardware & Software System Specs Display Modal (តម្រូវការប្រព័ន្ធលេងហ្គេម)
@@ -9,6 +10,9 @@ import { el } from './Menu';
 export class SpecsModal {
   readonly root: HTMLElement;
   private card: HTMLElement;
+  private titleEl?: HTMLElement;
+  private subtitleEl?: HTMLElement;
+  private closeBtn?: HTMLElement;
   private isOpen = false;
 
   constructor() {
@@ -19,10 +23,10 @@ export class SpecsModal {
 
     // Header
     const header = el('div', 'pt-specs-modal__header');
-    const title = el('div', 'pt-specs-modal__title pt-kbach-header', 'តម្រូវការប្រព័ន្ធលេងហ្គេម (System Requirements)');
-    const subtitle = el('div', 'pt-specs-modal__subtitle', 'លក្ខណៈបច្ចេកទេស Hardware & Software សម្រាប់ដំណើរការហ្គេម Phum Angkor 3D');
-    header.appendChild(title);
-    header.appendChild(subtitle);
+    this.titleEl = el('div', 'pt-specs-modal__title pt-kbach-header', 'តម្រូវការប្រព័ន្ធលេងហ្គេម (System Requirements)');
+    this.subtitleEl = el('div', 'pt-specs-modal__subtitle', 'លក្ខណៈបច្ចេកទេស Hardware & Software សម្រាប់ដំណើរការហ្គេម Phum Angkor 3D');
+    header.appendChild(this.titleEl);
+    header.appendChild(this.subtitleEl);
     this.card.appendChild(header);
 
     // Grid Container for Mobile & PC Specs
@@ -81,9 +85,9 @@ export class SpecsModal {
     this.card.appendChild(grid);
 
     // Close Button
-    const closeBtn = el('button', 'pt-specs-modal__close-btn', 'បិទតារាងតម្រូវការ (Close) [ESC]');
-    closeBtn.addEventListener('click', () => this.hide());
-    this.card.appendChild(closeBtn);
+    this.closeBtn = el('button', 'pt-specs-modal__close-btn', 'បិទតារាងតម្រូវការ (Close) [ESC]');
+    this.closeBtn.addEventListener('click', () => this.hide());
+    this.card.appendChild(this.closeBtn);
 
     this.root.appendChild(this.card);
 
@@ -103,6 +107,9 @@ export class SpecsModal {
   show(): void {
     this.isOpen = true;
     this.root.style.display = 'flex';
+    if (this.titleEl) this.titleEl.textContent = i18n.t('specs.title', 'តម្រូវការប្រព័ន្ធលេងហ្គេម (System Requirements)');
+    if (this.subtitleEl) this.subtitleEl.textContent = i18n.t('specs.subtitle', 'លក្ខណៈបច្ចេកទេស Hardware & Software សម្រាប់ដំណើរការហ្គេម Phum Angkor 3D');
+    if (this.closeBtn) this.closeBtn.textContent = i18n.t('settings.close', 'បិទ (Close) [ESC]');
   }
 
   hide(): void {
