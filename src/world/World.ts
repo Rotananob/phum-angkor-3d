@@ -25,6 +25,7 @@ import { buildRelics } from '../gameplay/Relics';
 import { buildSealedChests } from '../gameplay/SealedChests';
 import { buildSeimaEvent } from '../gameplay/SeimaEvent';
 import { buildDeveloperHouse } from './DeveloperHouse';
+import { buildApsaraShrine } from './ApsaraShrine';
 
 /**
  * World — orchestrates the build order for Phum Angkor.
@@ -101,6 +102,7 @@ export class World {
       ['Sealed Chests', buildSealedChests],
       ['Boss Event: Seima', buildSeimaEvent],
       ['Developer Residence', buildDeveloperHouse],
+      ['Apsara Shrine', buildApsaraShrine],
     ];
 
     // Per-step timings. Load time is on the player's critical path and every

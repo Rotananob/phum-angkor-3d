@@ -63,6 +63,7 @@ export class PlayerController {
   private camera: THREE.PerspectiveCamera;
   private yantLight!: THREE.PointLight;
   private yantLightActive = false;
+  blessedTimer = 0;
 
   private eyeY = EYE_HEIGHT;
   private eyeVel = 0;
@@ -97,6 +98,10 @@ export class PlayerController {
     });
     ctx.events.on(EVENTS.DIALOGUE_ACTIVE, (active) => {
       this.movementLocked = Boolean(active);
+    });
+    ctx.events.on('apsara:bless', (payload) => {
+      const p = payload as { duration?: number };
+      this.blessedTimer = p?.duration ?? 180;
     });
 
     this.yantLight = new THREE.PointLight(0xffc233, 0, 24, 1.8);
@@ -151,7 +156,12 @@ export class PlayerController {
     const crouching = canMove && input.anyDown('ShiftLeft', 'ShiftRight') === false && input.anyDown('KeyC');
     const running = canMove && input.anyDown('ShiftLeft', 'ShiftRight') && !crouching;
 
-    const maxSpeed = crouching ? CROUCH_SPEED : running ? RUN_SPEED : WALK_SPEED;
+    if (this.blessedTimer > 0) {
+      this.blessedTimer = Math.max(0, this.blessedTimer - dt);
+    }
+
+    const baseSpeed = crouching ? CROUCH_SPEED : running ? RUN_SPEED : WALK_SPEED;
+    const maxSpeed = baseSpeed * (this.blessedTimer > 0 ? 1.25 : 1.0);
 
     this.forward.set(-Math.sin(s.yaw), 0, -Math.cos(s.yaw));
     this.right.set(Math.cos(s.yaw), 0, -Math.sin(s.yaw));

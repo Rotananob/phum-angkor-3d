@@ -135,8 +135,8 @@ export function buildNightSpawns(ctx: GameContext): void {
 
     // If player has no starter, they shouldn't trigger battles yet. (Except maybe we want a scare?)
     // But game logic normally prevents battles without a starter.
-    if (!PlayerData.hasStarter) {
-      // Just make shadows fade or run away so player doesn't get softlocked
+    if (!PlayerData.hasStarter || (player.blessedTimer && player.blessedTimer > 0)) {
+      // Just make shadows fade or run away so player doesn't get softlocked or blessed player is safe
       return;
     }
 
