@@ -452,6 +452,10 @@ function makeField(seed: number) {
   }
 
   function surface(x: number, z: number): string {
+    // Check if near water (beach tideline or moat edges)
+    if (z < -31.5 || (Math.abs(x) > 18 && Math.abs(z) > 15 && z < -10)) return 'water';
+    // Check if on wooden developer house porch near (-15, -10)
+    if (x > -18 && x < -12 && z > -13 && z < -7) return 'wood';
     const m = masks(x, z);
     if (m.cobble > 0.45) return 'stone';
     if (m.sand > 0.4) return 'sand';

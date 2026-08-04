@@ -69,6 +69,16 @@ const FOOT: Record<string, FootRecipe> = {
     freq: 1250, type: 'lowpass', q: 0.5, dur: 0.17, gain: 0.24, attack: 0.012,
     thumpFreq: 110, thumpGain: 0.10,
   },
+  // Wooden floors and boardwalks — hollow, warm resonance.
+  wood: {
+    freq: 1400, type: 'bandpass', q: 1.5, dur: 0.09, gain: 0.32, attack: 0.003,
+    thumpFreq: 180, thumpGain: 0.28,
+  },
+  // Shallow water and puddle splashes — bright wet slosh with low thump.
+  water: {
+    freq: 1600, type: 'bandpass', q: 0.5, dur: 0.16, gain: 0.35, attack: 0.015,
+    thumpFreq: 220, thumpGain: 0.20,
+  },
 };
 
 /**

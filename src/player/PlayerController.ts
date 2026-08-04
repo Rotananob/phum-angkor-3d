@@ -63,6 +63,7 @@ export class PlayerController {
   private camera: THREE.PerspectiveCamera;
   private yantLight!: THREE.PointLight;
   yantLightActive = false;
+  cameraMode: 'first-person' | 'third-person' = 'first-person';
   blessedTimer = 0;
   touchMoveX = 0;
   touchMoveZ = 0;
@@ -104,6 +105,9 @@ export class PlayerController {
     ctx.events.on('apsara:bless', (payload) => {
       const p = payload as { duration?: number };
       this.blessedTimer = p?.duration ?? 180;
+    });
+    ctx.events.on('camera:toggle', () => {
+      this.toggleCameraMode();
     });
 
     this.yantLight = new THREE.PointLight(0xffc233, 0, 24, 1.8);
@@ -148,6 +152,11 @@ export class PlayerController {
     if (!this.frozen && input.wasPressed('KeyF')) {
       this.yantLightActive = !this.yantLightActive;
       this.ctx.events.emit(this.yantLightActive ? 'ui:chime' : 'ui:tick');
+    }
+
+    // ---- Camera Mode 1st/3rd Person (Toggle with V) -----------------
+    if (!this.frozen && input.wasPressed('KeyV')) {
+      this.toggleCameraMode();
     }
     const targetLightIntensity = this.yantLightActive ? 3.5 : 0;
     if (Math.abs(this.yantLight.intensity - targetLightIntensity) > 0.01) {
@@ -325,13 +334,29 @@ export class PlayerController {
     });
   }
 
+  toggleCameraMode(): void {
+    this.cameraMode = this.cameraMode === 'first-person' ? 'third-person' : 'first-person';
+    this.ctx.events.emit('camera:mode-changed', { mode: this.cameraMode });
+    this.ctx.events.emit('ui:chime');
+  }
+
   private applyCamera(): void {
     const s = this.state;
-    this.camera.position.set(
-      s.position.x + this.bobOffset.x,
-      s.position.y + this.eyeY + this.bobOffset.y,
-      s.position.z,
-    );
+    if (this.cameraMode === 'third-person') {
+      // 3rd person: look over shoulder (3.2m back, 0.65m up)
+      const backDist = 3.2;
+      const camX = s.position.x + Math.sin(s.yaw) * backDist + this.bobOffset.x;
+      const camZ = s.position.z + Math.cos(s.yaw) * backDist;
+      const camY = s.position.y + this.eyeY + 0.65 + Math.sin(s.pitch) * 1.5 + this.bobOffset.y;
+      const groundAtCam = this.ctx.collision.groundHeight(camX, camZ);
+      this.camera.position.set(camX, Math.max(camY, groundAtCam + 0.5), camZ);
+    } else {
+      this.camera.position.set(
+        s.position.x + this.bobOffset.x,
+        s.position.y + this.eyeY + this.bobOffset.y,
+        s.position.z,
+      );
+    }
     this.camera.rotation.set(0, 0, 0);
     this.camera.rotation.order = 'YXZ';
     this.camera.rotation.y = s.yaw;
