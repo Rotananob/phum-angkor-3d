@@ -15,11 +15,11 @@ export class SpecsModal {
     this.root = el('div', 'pt-specs-modal');
     this.root.style.display = 'none';
 
-    this.card = el('div', 'pt-specs-modal__card');
+    this.card = el('div', 'pt-specs-modal__card pt-kbach-border');
 
     // Header
     const header = el('div', 'pt-specs-modal__header');
-    const title = el('div', 'pt-specs-modal__title', 'តម្រូវការប្រព័ន្ធលេងហ្គេម (System Requirements)');
+    const title = el('div', 'pt-specs-modal__title pt-kbach-header', 'តម្រូវការប្រព័ន្ធលេងហ្គេម (System Requirements)');
     const subtitle = el('div', 'pt-specs-modal__subtitle', 'លក្ខណៈបច្ចេកទេស Hardware & Software សម្រាប់ដំណើរការហ្គេម Phum Angkor 3D');
     header.appendChild(title);
     header.appendChild(subtitle);

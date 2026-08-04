@@ -37,11 +37,11 @@ export class RelicModal {
     this.root = el('div', 'pt-relic-modal');
     this.root.style.display = 'none';
 
-    this.card = el('div', 'pt-relic-modal__card');
+    this.card = el('div', 'pt-relic-modal__card pt-kbach-border');
 
     // Header
     const header = el('div', 'pt-relic-modal__header');
-    this.titleEl = el('div', 'pt-relic-modal__title', 'វត្ថុបុរាណស័ក្តិសិទ្ធិ (Sacred Relic)');
+    this.titleEl = el('div', 'pt-relic-modal__title pt-kbach-header', 'វត្ថុបុរាណស័ក្តិសិទ្ធិ (Sacred Relic)');
     header.appendChild(this.titleEl);
     this.card.appendChild(header);
 

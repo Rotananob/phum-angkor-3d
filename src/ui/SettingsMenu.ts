@@ -12,9 +12,9 @@ export class SettingsMenu {
     this.root = el('div', 'pt-settings');
     this.root.style.display = 'none';
     
-    const title = el('h2', 'pt-settings__title', 'Game Settings');
+    const title = el('h2', 'pt-settings__title pt-kbach-header', 'ការកំណត់ហ្គេម (Game Settings)');
     
-    const content = el('div', 'pt-settings__content');
+    const content = el('div', 'pt-settings__content pt-kbach-border');
     
     // Volume Control
     const volumeRow = el('div', 'pt-settings__row');

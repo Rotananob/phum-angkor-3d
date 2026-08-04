@@ -1512,3 +1512,112 @@ canvas {
   border-color: #6cf;
 }
 
+/* =========================================================================
+ * Khmer Kbach UI Ornamentation (រចនាប័ទ្មក្បាច់លម្អខ្មែរ) - Phase 4 Step 1
+ * ========================================================================= */
+
+.pt-kbach-border {
+  position: relative;
+  border: 2px solid #ffd447 !important;
+  box-shadow: 0 0 28px rgba(255, 212, 71, 0.28), inset 0 0 18px rgba(255, 212, 71, 0.12) !important;
+}
+
+.pt-kbach-border::before,
+.pt-kbach-border::after {
+  content: '✦';
+  position: absolute;
+  top: 10px;
+  font-size: 16px;
+  color: #ffd447;
+  opacity: 0.9;
+  text-shadow: 0 0 8px rgba(255, 212, 71, 0.8);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.pt-kbach-border::before {
+  left: 14px;
+}
+
+.pt-kbach-border::after {
+  right: 14px;
+}
+
+.pt-kbach-header {
+  font-family: 'Dangrek', system-ui, sans-serif !important;
+  color: #ffd447 !important;
+  text-shadow: 0 0 12px rgba(255, 212, 71, 0.5), 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+  letter-spacing: 0.05em;
+  position: relative;
+}
+
+.pt-kbach-header::before,
+.pt-kbach-header::after {
+  content: '✦';
+  display: inline-block;
+  margin: 0 10px;
+  color: #ffd447;
+  font-size: 0.85em;
+  vertical-align: middle;
+  opacity: 0.85;
+}
+
+.pt-kbach-rule {
+  position: relative;
+  width: 140px !important;
+  height: 3px !important;
+  margin: 16px auto 20px !important;
+  background: linear-gradient(90deg, transparent, #ffd447, transparent) !important;
+  opacity: 0.9 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pt-kbach-rule::after {
+  content: '✦';
+  color: #ffd447;
+  font-size: 12px;
+  background: var(--pt-cream);
+  padding: 0 8px;
+  text-shadow: 0 0 6px #ffd447;
+}
+
+/* Kbach upgrade for Dialogue speaker name plaque */
+.pt-name {
+  background: linear-gradient(180deg, #ffd447 0%, #e0a422 100%) !important;
+  color: #1a1a2e !important;
+  border: 1px solid #ffd447 !important;
+  border-bottom: none !important;
+  font-family: 'Dangrek', system-ui, sans-serif !important;
+  font-size: clamp(14px, 1.15vw, 18px) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 -3px 14px rgba(255, 212, 71, 0.45) !important;
+}
+
+/* Kbach upgrade for Dialogue panel border */
+.pt-dialogue__panel {
+  border: 2px solid rgba(255, 212, 71, 0.75) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 212, 71, 0.22), inset 0 0 15px rgba(255, 212, 71, 0.1) !important;
+}
+
+.pt-dialogue__panel::before,
+.pt-dialogue__panel::after {
+  content: '✦';
+  position: absolute;
+  top: 12px;
+  font-size: 14px;
+  color: #ffd447;
+  opacity: 0.8;
+  text-shadow: 0 0 6px rgba(255, 212, 71, 0.8);
+  pointer-events: none;
+}
+
+.pt-dialogue__panel::before {
+  left: 18px;
+}
+
+.pt-dialogue__panel::after {
+  right: 18px;
+}
+
