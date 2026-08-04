@@ -20,6 +20,7 @@ import { YantMinigame } from './YantMinigame';
 import { Minimap } from './Minimap';
 import { SettingsMenu } from './SettingsMenu';
 import { RelicModal } from './RelicModal';
+import { MobileControls } from './MobileControls';
 
 /** Pretty names for the raw key codes an interactable can ask for. */
 const KEY_LABEL: Record<string, string> = {
@@ -73,6 +74,7 @@ export class HUD {
   private minimap: Minimap;
   private settings: SettingsMenu;
   private relicModal: RelicModal;
+  private mobileControls: MobileControls;
 
   private booted = false;
   private auto = false;
@@ -147,6 +149,9 @@ export class HUD {
 
     this.relicModal = new RelicModal();
     this.root.appendChild(this.relicModal.root);
+
+    this.mobileControls = new MobileControls(ctx);
+    this.root.appendChild(this.mobileControls.root);
 
     // Mount inside the app container so overlay clicks still bubble to the
     // engine's gesture handler (pointer lock + audio unlock).

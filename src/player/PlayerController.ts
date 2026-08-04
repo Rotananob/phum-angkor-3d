@@ -64,6 +64,8 @@ export class PlayerController {
   private yantLight!: THREE.PointLight;
   yantLightActive = false;
   blessedTimer = 0;
+  touchMoveX = 0;
+  touchMoveZ = 0;
 
   private eyeY = EYE_HEIGHT;
   private eyeVel = 0;
@@ -120,6 +122,18 @@ export class PlayerController {
     this.applyCamera();
   }
 
+  addTouchLook(deltaYaw: number, deltaPitch: number): void {
+    this.state.yaw += deltaYaw;
+    this.state.pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, this.state.pitch + deltaPitch));
+  }
+
+  jump(): void {
+    if (!this.frozen && !this.movementLocked && this.state.grounded) {
+      this.state.velocity.y = JUMP_VELOCITY;
+      this.state.grounded = false;
+    }
+  }
+
   update(dt: number): void {
     const input = this.ctx.engine.input;
     const s = this.state;
@@ -151,6 +165,8 @@ export class PlayerController {
       if (input.anyDown('KeyS', 'ArrowDown')) iz -= 1;
       if (input.anyDown('KeyD', 'ArrowRight')) ix += 1;
       if (input.anyDown('KeyA', 'ArrowLeft')) ix -= 1;
+      ix += this.touchMoveX;
+      iz += this.touchMoveZ;
     }
 
     const crouching = canMove && input.anyDown('ShiftLeft', 'ShiftRight') === false && input.anyDown('KeyC');
