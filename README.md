@@ -34,7 +34,11 @@ You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. A
 | :--- | :--- |
 | **Authentic 3D World** | Explore a vibrant Khmer village adorned with Stone Lions, Naga Balustrades, Lotus Ponds, and the distant silhouette of **Angkor Wat**. |
 | **Dynamic Environment** | Experience shifting atmospheres with rain, wind, magical fireflies, and a **Day/Night cycle** that completely alters gameplay. |
-| **Immersive Audio** | A fully dynamic HTML5 Audio engine featuring smooth crossfading between daytime flutes and eerie nighttime sounds. |
+| **Cross-Platform Mobile & PC** | Smooth virtual joystick, touch camera look, and auto-landscape guidance for smartphones and tablets, alongside full desktop WASD/mouse controls. |
+| **1st & 3rd Person Views** | Seamlessly switch between 1st-Person eye-level immersion and 3rd-Person over-the-shoulder view by pressing `V` or clicking the UI toggle button. |
+| **Satellite Minimap & Calendar** | Navigate with a Google Maps-style top-left satellite minimap (120m/60m zoom) and track time with the authentic **Khmer Lunar Calendar HUD** (`1 Min = 1 Hour`). |
+| **FPS & Hardware Analyzer** | Built-in Anti-Lag real-time FPS monitor with dynamic resolution scaling and a Hardware Specs modal to inspect GPU/CPU capabilities. |
+| **Immersive Audio & Footsteps** | A fully dynamic HTML5 Audio engine featuring multi-surface footsteps (grass, dirt, stone, sand, wood, water) and smooth day/night soundscape crossfading. |
 | **Relic & Inventory** | Hunt for ancient Khmer relics hidden around the village. Press `I` or `Tab` to view your collection and read their rich historical lore. |
 | **Yant Minigame** | Break ancient magical seals on hidden chests by carefully tracing **Yantra runes** within a time limit. |
 | **Epic Boss Event** | Survive the night by planting the 4 **Boundary Stones (Seima)** while evading shadow spirits to cast a glowing protective barrier! |
@@ -47,11 +51,11 @@ You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. A
 <div align="center">
   <table style="width:100%; text-align:center;">
     <tr>
-      <td><strong>Mouse</strong></td>
-      <td>Click to interact / Look around</td>
+      <td><strong>Mouse / Touch Look</strong></td>
+      <td>Click/Touch to interact / Look around</td>
     </tr>
     <tr>
-      <td><strong>W, A, S, D</strong></td>
+      <td><strong>W, A, S, D / Left Joystick</strong></td>
       <td>Move Character</td>
     </tr>
     <tr>
@@ -59,11 +63,19 @@ You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. A
       <td>Sprint / Run</td>
     </tr>
     <tr>
-      <td><strong>E / Enter</strong></td>
+      <td><strong>E / Enter / [E] Button</strong></td>
       <td>Interact (Talk, Pick up, Trace Yant)</td>
     </tr>
     <tr>
-      <td><strong>I / Tab</strong></td>
+      <td><strong>V / [V] Button</strong></td>
+      <td>Toggle 1st / 3rd Person Camera View</td>
+    </tr>
+    <tr>
+      <td><strong>F / [F] Button</strong></td>
+      <td>Toggle Magical Yant Aura Light</td>
+    </tr>
+    <tr>
+      <td><strong>I / Tab / [I] Button</strong></td>
       <td>Open Inventory / Relics Menu</td>
     </tr>
     <tr>
@@ -77,10 +89,11 @@ You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. A
 <details>
 <summary><b>Pro Tips for Beginners (Click to expand)</b></summary>
 
-- **Watch the Clock:** The environment gets highly dangerous after sunset. Plan your travels during the day.
-- **Listen to the Music:** The background music will shift dynamically when spirits are nearby.
-- **Minimap is your friend:** Look at the top right corner. The glowing dot shows where you are facing!
-- **Check Settings:** You can adjust the Master Volume, Mouse Sensitivity, and Graphics Quality from the pause menu.
+- **Watch the Clock:** One real minute equals one game hour. The environment gets highly dangerous after sunset (`18:00`).
+- **Switch Camera Modes:** Press `V` or click `👁️ / 👤` on the top right to switch between 1st-Person and 3rd-Person view anytime.
+- **Listen to Footsteps & Music:** Footstep sounds change dynamically on grass, stone, sand, wood, and water.
+- **Minimap & Calendar:** Use the top-left Google Maps-style minimap to orient yourself with cardinal N/S/E/W badges, and check the Khmer Lunar Calendar for dates.
+- **Check Hardware Specs:** Click the `[SPECS]` button in the HUD to analyze your device CPU/GPU capabilities and Anti-Lag status.
 
 </details>
 
