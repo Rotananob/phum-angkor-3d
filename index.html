@@ -1,41 +1,124 @@
 <!doctype html>
-<html lang="en">
+<html lang="km">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    
-    <!-- Primary Meta Tags -->
-    <title>Phum Angkor 3D | An Immersive Khmer Cultural Adventure Game</title>
-    <meta name="title" content="Phum Angkor 3D | An Immersive Khmer Cultural Adventure Game" />
-    <meta name="description" content="Explore a vibrant 3D Khmer village, liberate cursed souls of your ancestors, and survive the darkness in this immersive browser-based adventure game built with Three.js." />
-    <meta name="keywords" content="Phum Angkor, 3D Game, Khmer Culture, Angkor Wat, Three.js, WebGL, Browser Game, Adventure Game, Cambodia" />
-    <meta name="author" content="Rotananob" />
-    <meta name="theme-color" content="#0a0d10" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- ===================================================================
+         PRIMARY SEO META TAGS
+         =================================================================== -->
+    <title>Phum Angkor 3D | ភូមិអង្គរ ៣ឌី — Khmer Heritage Adventure Game</title>
+    <meta name="title" content="Phum Angkor 3D | ភូមិអង្គរ ៣ឌី — An Immersive Khmer Cultural Adventure Game" />
+    <meta name="description" content="ស្វែងរករភូមិ 3D ខ្មែរ, រំដោះព្រលឹងដូនតា, និងប្រយុទ្ធតទល់នឹងភាពងងឹតក្នុងហ្គេម Browser 3D ផ្អែកលើ Three.js — Explore a vibrant 3D Khmer village, liberate cursed ancestral souls, and survive the darkness. Built with Three.js &amp; WebGL." />
+    <meta name="keywords" content="Phum Angkor, ភូមិអង្គរ, 3D Game, Khmer Culture, Angkor Wat, Three.js, WebGL, Browser Game, Adventure Game, Cambodia, ហ្គេម, ខ្មែរ, Rotana NOB" />
+    <meta name="author" content="Rotana NOB (Rotananob)" />
+    <meta name="creator" content="Rotana NOB" />
+    <meta name="publisher" content="Rotana NOB" />
+    <meta name="copyright" content="© 2026 Rotana NOB. All Rights Reserved." />
+    <meta name="theme-color" content="#0b101a" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="Khmer, English" />
+
+    <!-- ===================================================================
+         OPEN GRAPH (Facebook / Telegram / LinkedIn / Discord)
+         =================================================================== -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Phum Angkor 3D" />
     <meta property="og:url" content="https://phum-angkor-3d.vercel.app/" />
-    <meta property="og:title" content="Phum Angkor 3D | An Immersive Khmer Cultural Adventure Game" />
-    <meta property="og:description" content="Explore a vibrant 3D Khmer village, liberate cursed souls of your ancestors, and survive the darkness in this immersive browser-based adventure game." />
-    <meta property="og:image" content="https://phum-angkor-3d.vercel.app/logo.png" />
+    <meta property="og:locale" content="km_KH" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Phum Angkor 3D — ភូមិអង្គរ ៣ឌី" />
+    <meta property="og:description" content="ហ្គេម 3D ខ្មែរកម្រិតខ្ពស់ — ស្វែងរក, រំដោះ, និងការពារភូមិអង្គរ! An immersive 3D Cambodian heritage adventure game by Rotana NOB. Explore ancient Angkorian villages, liberate your ancestors, and defend your village!" />
+    <meta property="og:image" content="https://phum-angkor-3d.vercel.app/og-preview.png" />
+    <meta property="og:image:alt" content="Phum Angkor 3D — A Cambodian Heritage 3D Adventure Game" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://phum-angkor-3d.vercel.app/" />
-    <meta property="twitter:title" content="Phum Angkor 3D | An Immersive Khmer Cultural Adventure Game" />
-    <meta property="twitter:description" content="Explore a vibrant 3D Khmer village, liberate cursed souls of your ancestors, and survive the darkness in this immersive browser-based adventure game." />
-    <meta property="twitter:image" content="https://phum-angkor-3d.vercel.app/logo.png" />
-    
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- ===================================================================
+         TWITTER / X CARD
+         =================================================================== -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@RotanaNOB" />
+    <meta name="twitter:creator" content="@RotanaNOB" />
+    <meta name="twitter:url" content="https://phum-angkor-3d.vercel.app/" />
+    <meta name="twitter:title" content="Phum Angkor 3D — ភូមិអង្គរ ៣ឌី" />
+    <meta name="twitter:description" content="ហ្គេម 3D ខ្មែរ — Explore ancient Angkor in a 3D browser game by Rotana NOB. Liberate your ancestors &amp; defend Phum Angkor!" />
+    <meta name="twitter:image" content="https://phum-angkor-3d.vercel.app/og-preview.png" />
+    <meta name="twitter:image:alt" content="Phum Angkor 3D — Khmer Heritage Game" />
+
+    <!-- ===================================================================
+         ICONS & FAVICONS
+         =================================================================== -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo.png" />
+    <link rel="shortcut icon" href="/logo.png" />
+
+    <!-- ===================================================================
+         PWA / WEB APP MANIFEST (for Step 4)
+         =================================================================== -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Phum Angkor" />
+    <meta name="application-name" content="Phum Angkor 3D" />
+    <meta name="msapplication-TileColor" content="#0b101a" />
+    <meta name="msapplication-TileImage" content="/logo.png" />
+
+    <!-- ===================================================================
+         GOOGLE FONTS — Dangrek (Khmer) + Outfit (Latin)
+         =================================================================== -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Dangrek&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Dangrek&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- ===================================================================
+         JSON-LD STRUCTURED DATA (Game Schema)
+         =================================================================== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Phum Angkor 3D",
+      "alternateName": "ភូមិអង្គរ ៣ឌី",
+      "description": "An immersive 3D Cambodian heritage adventure game. Explore ancient Angkorian villages, liberate cursed ancestral souls, and defend your village from dark spirits.",
+      "url": "https://phum-angkor-3d.vercel.app/",
+      "image": "https://phum-angkor-3d.vercel.app/og-preview.png",
+      "author": {
+        "@type": "Person",
+        "name": "Rotana NOB",
+        "alternateName": "Rotananob"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Rotana NOB"
+      },
+      "genre": ["Adventure", "Cultural Heritage", "Action-RPG"],
+      "gamePlatform": ["Web Browser", "WebGL", "Three.js"],
+      "inLanguage": ["km", "en"],
+      "dateCreated": "2025",
+      "datePublished": "2026",
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Cambodia"
+      },
+      "operatingSystem": "Any (Browser-based, no install required)"
+    }
+    </script>
+
+    <!-- ===================================================================
+         BASE STYLES
+         =================================================================== -->
     <style>
       :root { color-scheme: dark; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0d10; }
-      body { font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0b101a; }
+      body {
+        font-family: 'Outfit', ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+      }
       #app { position: fixed; inset: 0; }
       canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     </style>

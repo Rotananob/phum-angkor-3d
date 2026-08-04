@@ -36,7 +36,7 @@
   --pt-spring: cubic-bezier(0.22, 1.16, 0.34, 1);
   --pt-ease: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --pt-font: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", system-ui, -apple-system,
+  --pt-font: 'Outfit', ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", system-ui, -apple-system,
     "Segoe UI", sans-serif;
 }
 
@@ -1619,5 +1619,91 @@ canvas {
 
 .pt-dialogue__panel::after {
   right: 18px;
+}
+
+/* =========================================================================
+ * Developer Credits & Branding — Phase 4 Step 3
+ * ========================================================================= */
+
+/* Loading screen credits badge — bottom right corner */
+.pt-loading__credits {
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  pointer-events: none;
+  z-index: 10;
+  animation: pt-credits-fade 1.8s ease 2.5s both;
+}
+
+@keyframes pt-credits-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+.pt-credits__label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 212, 71, 0.6);
+  font-family: 'Dangrek', system-ui, sans-serif;
+}
+
+.pt-credits__name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffd447;
+  text-shadow: 0 0 14px rgba(255, 212, 71, 0.7);
+  font-family: 'Outfit', 'Dangrek', system-ui, sans-serif;
+}
+
+.pt-credits__divider {
+  color: rgba(255, 212, 71, 0.45);
+  margin: 0 4px;
+  font-size: 11px;
+}
+
+.pt-credits__sub {
+  font-size: 10px;
+  color: rgba(255, 212, 71, 0.45);
+  letter-spacing: 0.06em;
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+/* StartCard credits bar — below the foot text */
+.pt-card__credits {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 212, 71, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: rgba(90, 70, 35, 0.7);
+  letter-spacing: 0.06em;
+}
+
+.pt-card__credits .pt-credits__label {
+  color: rgba(180, 140, 50, 0.85);
+  font-size: 10px;
+}
+
+.pt-card__credits .pt-credits__name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #b8922a;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.pt-card__credits .pt-credits__sub {
+  font-size: 11px;
+  color: rgba(90, 70, 35, 0.6);
 }
 
