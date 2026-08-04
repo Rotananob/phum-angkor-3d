@@ -62,7 +62,7 @@ export class PlayerController {
   private ctx: GameContext;
   private camera: THREE.PerspectiveCamera;
   private yantLight!: THREE.PointLight;
-  private yantLightActive = false;
+  yantLightActive = false;
   blessedTimer = 0;
 
   private eyeY = EYE_HEIGHT;
