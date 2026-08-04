@@ -15,6 +15,9 @@ export interface System {
   dispose?(): void;
 }
 
+export const isMobileDevice = (): boolean =>
+  ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || window.innerWidth <= 1024;
+
 export interface QualityTier {
   name: 'low' | 'medium' | 'high' | 'ultra';
   pixelRatioCap: number;
@@ -23,14 +26,16 @@ export interface QualityTier {
   bloom: boolean;
   dof: boolean;
   msaaSamples: number;
+  cullDistanceMultiplier: number;
 }
 
 export const QUALITY: Record<QualityTier['name'], QualityTier> = {
-  low: { name: 'low', pixelRatioCap: 1, shadowMapSize: 1024, ssao: false, bloom: true, dof: false, msaaSamples: 0 },
-  medium: { name: 'medium', pixelRatioCap: 1.25, shadowMapSize: 2048, ssao: true, bloom: true, dof: false, msaaSamples: 2 },
-  high: { name: 'high', pixelRatioCap: 1.5, shadowMapSize: 4096, ssao: true, bloom: true, dof: true, msaaSamples: 4 },
-  ultra: { name: 'ultra', pixelRatioCap: 2, shadowMapSize: 4096, ssao: true, bloom: true, dof: true, msaaSamples: 4 },
+  low: { name: 'low', pixelRatioCap: 0.85, shadowMapSize: 1024, ssao: false, bloom: true, dof: false, msaaSamples: 0, cullDistanceMultiplier: 0.65 },
+  medium: { name: 'medium', pixelRatioCap: 1.0, shadowMapSize: 2048, ssao: true, bloom: true, dof: false, msaaSamples: 2, cullDistanceMultiplier: 0.85 },
+  high: { name: 'high', pixelRatioCap: 1.4, shadowMapSize: 4096, ssao: true, bloom: true, dof: true, msaaSamples: 4, cullDistanceMultiplier: 1.0 },
+  ultra: { name: 'ultra', pixelRatioCap: 2.0, shadowMapSize: 4096, ssao: true, bloom: true, dof: true, msaaSamples: 4, cullDistanceMultiplier: 1.25 },
 };
+
 
 export class Engine {
   readonly renderer: THREE.WebGLRenderer;
@@ -41,7 +46,7 @@ export class Engine {
   readonly systems: System[] = [];
 
   postfx!: PostFX;
-  quality: QualityTier = QUALITY.high;
+  quality: QualityTier = isMobileDevice() ? QUALITY.medium : QUALITY.high;
 
   /** Set true once the world is built; gates the frame loop. */
   running = false;
@@ -150,11 +155,11 @@ export class Engine {
     const cap = this.quality.pixelRatioCap;
     const current = this.renderer.getPixelRatio();
     const target = Math.min(window.devicePixelRatio, cap);
-    if (this.measuredFps < 45 && current > 0.75) {
-      this.renderer.setPixelRatio(Math.max(0.75, current - 0.15));
+    if (this.measuredFps < 52 && current > 0.65) {
+      this.renderer.setPixelRatio(Math.max(0.65, current - 0.12));
       this.postfx?.setSize(window.innerWidth, window.innerHeight);
     } else if (this.measuredFps > 58 && current < target) {
-      this.renderer.setPixelRatio(Math.min(target, current + 0.1));
+      this.renderer.setPixelRatio(Math.min(target, current + 0.05));
       this.postfx?.setSize(window.innerWidth, window.innerHeight);
     }
   }

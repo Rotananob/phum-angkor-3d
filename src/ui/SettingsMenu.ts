@@ -56,10 +56,14 @@ export class SettingsMenu {
     qualitySelect.className = 'pt-settings__select';
     ['Low', 'Medium', 'High', 'Ultra'].forEach(opt => {
       const option = document.createElement('option');
-      option.value = opt;
+      option.value = opt.toLowerCase();
       option.textContent = opt;
-      if (opt === 'High') option.selected = true;
+      if (opt.toLowerCase() === this.gameCtx.engine.quality.name) option.selected = true;
       qualitySelect.appendChild(option);
+    });
+    qualitySelect.addEventListener('change', (e) => {
+      const val = (e.target as HTMLSelectElement).value as any;
+      this.gameCtx.engine.setQuality(val);
     });
     qualityRow.appendChild(qualityLabel);
     qualityRow.appendChild(qualitySelect);

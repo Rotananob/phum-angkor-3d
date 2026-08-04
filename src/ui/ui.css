@@ -1225,6 +1225,45 @@ canvas {
   border-color: var(--pt-gold);
 }
 
+/* ------------------------------------------------------------- fps & anti-lag monitor */
+.pt-fps-counter {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(10, 14, 24, 0.75);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  border-radius: 20px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: monospace, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+  z-index: 100;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.pt-fps-counter__fps {
+  color: #7df589;
+  font-size: 13px;
+}
+
+.pt-fps-counter__tier {
+  color: #aaccff;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  padding-left: 12px;
+}
+
+.pt-fps-counter__status {
+  color: #f0e6d2;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  padding-left: 12px;
+}
+
 /* ------------------------------------------------------------- mobile touch controls */
 .pt-mobile-controls {
   position: absolute;
