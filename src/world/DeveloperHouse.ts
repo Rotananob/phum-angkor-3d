@@ -115,4 +115,66 @@ export function buildDeveloperHouse(ctx: GameContext): void {
       });
     }
   });
+
+  // 4. Traditional Khmer Daybed / Hammock (គ្រែសម្រាកភូមិគ្រឹះ Rotana NOB)
+  const bedGroup = new THREE.Group();
+  bedGroup.position.set(houseX, yBase + 0.4, houseZ + 2.5);
+
+  const bedFrameGeo = new THREE.BoxGeometry(2.6, 0.45, 1.4);
+  const bedFrame = new THREE.Mesh(bedFrameGeo, matWood);
+  bedGroup.add(bedFrame);
+
+  const cushionGeo = new THREE.BoxGeometry(2.4, 0.16, 1.2);
+  const matSilkRed = new THREE.MeshLambertMaterial({ color: 0x991122 });
+  const cushion = new THREE.Mesh(cushionGeo, matSilkRed);
+  cushion.position.y = 0.28;
+  bedGroup.add(cushion);
+
+  const pillowGeo = new THREE.BoxGeometry(0.45, 0.22, 1.0);
+  const matSilkGold = new THREE.MeshLambertMaterial({ color: 0xffd700 });
+  const pillow1 = new THREE.Mesh(pillowGeo, matSilkGold);
+  pillow1.position.set(-0.95, 0.4, 0);
+  bedGroup.add(pillow1);
+  const pillow2 = new THREE.Mesh(pillowGeo, matSilkGold);
+  pillow2.position.set(0.95, 0.4, 0);
+  bedGroup.add(pillow2);
+
+  group.add(bedGroup);
+
+  ctx.collision.addBox(houseX, houseZ + 2.5, 1.3, 0.7, yBase, yBase + 1.0, 0, 'dev-bed');
+
+  ctx.interaction.register({
+    id: 'developer-hammock-rest',
+    position: new THREE.Vector3(houseX, yBase + 1.2, houseZ + 2.5),
+    radius: 3.2,
+    label: 'គ្រែសម្រាកភូមិគ្រឹះ Rotana NOB៖ ចុច E ដើម្បីសម្រាក និងរំលងពេលវេលា (Rest & Fast-Forward Time)',
+    key: 'E',
+    highlight: cushion,
+    onInteract: () => {
+      const currentTime = ctx.env.timeOfDay;
+      const isNight = currentTime >= 18.5 || currentTime <= 5.5;
+
+      ctx.events.emit('ui:chime');
+      if (isNight) {
+        ctx.env.timeOfDay = 6.0; // Morning 06:00 AM
+        ctx.events.emit(EVENTS.SAY, {
+          speaker: 'Rotana NOB Residence',
+          lines: [
+            'អរុណសួស្តី! អ្នកបានសម្រាកយ៉ាងស្កប់ស្កល់ដល់ព្រឹកព្រលឹមក្នុងភូមិគ្រឹះ Rotana NOB។',
+            '(Time skipped to Morning 06:00 AM. Have a blessed day in Phum Angkor!)'
+          ]
+        });
+      } else {
+        ctx.env.timeOfDay = 18.8; // Night 06:48 PM
+        ctx.events.emit(EVENTS.SAY, {
+          speaker: 'Rotana NOB Residence',
+          lines: [
+            'សាយណ្ហសួស្តី! ព្រះអាទិត្យអស្តង្គតហើយ ភូមិអង្គរចូលដល់ពេលរន្ធត់កណ្តាលយប់។',
+            '(Time skipped to Night 06:48 PM. Beware of the wandering Krasue spirits!)'
+          ]
+        });
+      }
+    }
+  });
 }
+
