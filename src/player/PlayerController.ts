@@ -61,6 +61,8 @@ export class PlayerController {
 
   private ctx: GameContext;
   private camera: THREE.PerspectiveCamera;
+  private yantLight!: THREE.PointLight;
+  private yantLightActive = false;
 
   private eyeY = EYE_HEIGHT;
   private eyeVel = 0;
@@ -96,6 +98,10 @@ export class PlayerController {
     ctx.events.on(EVENTS.DIALOGUE_ACTIVE, (active) => {
       this.movementLocked = Boolean(active);
     });
+
+    this.yantLight = new THREE.PointLight(0xffc233, 0, 24, 1.8);
+    this.yantLight.name = 'YantAuraLight';
+    ctx.scene.add(this.yantLight);
   }
 
   /** Places the player and snaps the camera, skipping all smoothing. */
@@ -118,6 +124,18 @@ export class PlayerController {
       s.yaw -= input.mouseDX;
       s.pitch = clamp(s.pitch - input.mouseDY, -MAX_PITCH, MAX_PITCH);
     }
+
+    // ---- Magical Yant Light (Toggle with F) -------------------------
+    if (!this.frozen && input.wasPressed('KeyF')) {
+      this.yantLightActive = !this.yantLightActive;
+      this.ctx.events.emit(this.yantLightActive ? 'ui:chime' : 'ui:tick');
+    }
+    const targetLightIntensity = this.yantLightActive ? 3.5 : 0;
+    if (Math.abs(this.yantLight.intensity - targetLightIntensity) > 0.01) {
+      this.yantLight.intensity += (targetLightIntensity - this.yantLight.intensity) * dt * 6.0;
+    }
+    this.yantLight.position.copy(s.position);
+    this.yantLight.position.y += 1.5;
 
     // ---- Wish direction ---------------------------------------------
     const canMove = !this.frozen && !this.movementLocked;
