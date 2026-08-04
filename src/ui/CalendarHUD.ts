@@ -51,7 +51,7 @@ export class CalendarHUD {
     topBar.appendChild(this.periodBadge);
     topBar.appendChild(this.timeText);
 
-    this.dateText = el('div', 'pt-calendar-hud__date', `ថ្ងៃទី ${toKhmerNum(1)} · ខែ${KHMER_MONTHS[this.currentMonthIdx]}`);
+    this.dateText = el('div', 'pt-calendar-hud__date', `ថ្ងៃទី ${toKhmerNum(1)} · ខែ${KHMER_MONTHS[this.currentMonthIdx]} · ព.ស. ១៩៧៨ (1434 CE)`);
 
     this.banner = el('div', 'pt-calendar-hud__banner');
     this.banner.style.display = 'none';
@@ -77,7 +77,7 @@ export class CalendarHUD {
         this.currentDay = 1;
         this.currentMonthIdx = (this.currentMonthIdx + 1) % KHMER_MONTHS.length;
       }
-      this.dateText.textContent = `ថ្ងៃទី ${toKhmerNum(this.currentDay)} · ខែ${KHMER_MONTHS[this.currentMonthIdx]}`;
+      this.dateText.textContent = `ថ្ងៃទី ${toKhmerNum(this.currentDay)} · ខែ${KHMER_MONTHS[this.currentMonthIdx]} · ព.ស. ១៩៧៨ (1434 CE)`;
     }
     this.lastHour = intHour;
 
