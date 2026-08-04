@@ -27,6 +27,7 @@ import { buildSeimaEvent } from '../gameplay/SeimaEvent';
 import { buildDeveloperHouse } from './DeveloperHouse';
 import { buildApsaraShrine } from './ApsaraShrine';
 import { buildKrasueAI } from '../gameplay/KrasueAI';
+import { buildSbaekThomTheatre } from './SbaekThomTheatre';
 
 /**
  * World — orchestrates the build order for Phum Angkor.
@@ -105,6 +106,7 @@ export class World {
       ['Developer Residence', buildDeveloperHouse],
       ['Apsara Shrine', buildApsaraShrine],
       ['Wandering Krasue AI', buildKrasueAI],
+      ['Sbaek Thom Theatre', buildSbaekThomTheatre],
     ];
 
     // Per-step timings. Load time is on the player's critical path and every
