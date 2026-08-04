@@ -51,11 +51,18 @@ export class Engine {
   /** Set true once the world is built; gates the frame loop. */
   running = false;
 
+  /** True when the browser tab is hidden; pauses the render loop. */
+  private hidden = false;
+
   private container: HTMLElement;
   private accum = 0;
   private frames = 0;
   private fpsWindow = 0;
   private measuredFps = 60;
+  /** Consecutive frames below 52 FPS before we lower resolution. */
+  private lowFpsStreak = 0;
+  /** Consecutive frames above 58 FPS before we raise resolution. */
+  private highFpsStreak = 0;
 
   constructor(container: HTMLElement) {
     this.container = container;
@@ -90,6 +97,10 @@ export class Engine {
     this.input = new Input(this.renderer.domElement);
 
     window.addEventListener('resize', this.onResize);
+
+    // Page Visibility API — auto-pause render loop when tab is hidden.
+    // This saves GPU/CPU and prevents audio from playing in background.
+    document.addEventListener('visibilitychange', this.onVisibility);
   }
 
   initPost(): void {
@@ -124,7 +135,8 @@ export class Engine {
   }
 
   private frame = (): void => {
-    if (!this.running) return;
+    // Pause rendering when tab is hidden — saves battery and GPU on mobile.
+    if (!this.running || this.hidden) return;
     // Clamp dt so a background tab or a GC pause cannot teleport the player
     // through a collider on the frame it resumes.
     const raw = this.clock.getDelta();
@@ -147,22 +159,54 @@ export class Engine {
   };
 
   /**
-   * Adaptive resolution. Keeps the frame time inside budget on weaker GPUs by
-   * trimming the pixel ratio before touching any visual feature, so the art
-   * direction survives even when the hardware does not.
+   * Adaptive resolution governor (60-FPS Hardening).
+   *
+   * Uses streak counters rather than single-sample thresholds so a single
+   * GC spike does not permanently degrade quality.
+   *
+   *  - Below 52 FPS for 3+ consecutive measurements → lower pixel ratio by 0.1
+   *  - Above 58 FPS for 5+ consecutive measurements → raise pixel ratio by 0.05
+   *
+   * Floor: 0.65 (still legible on mobile, avoids WebGL texture upload cost).
+   * Ceiling: quality.pixelRatioCap (user-chosen via Settings).
    */
   private governResolution(): void {
     const cap = this.quality.pixelRatioCap;
     const current = this.renderer.getPixelRatio();
     const target = Math.min(window.devicePixelRatio, cap);
-    if (this.measuredFps < 52 && current > 0.65) {
-      this.renderer.setPixelRatio(Math.max(0.65, current - 0.12));
-      this.postfx?.setSize(window.innerWidth, window.innerHeight);
-    } else if (this.measuredFps > 58 && current < target) {
-      this.renderer.setPixelRatio(Math.min(target, current + 0.05));
-      this.postfx?.setSize(window.innerWidth, window.innerHeight);
+
+    if (this.measuredFps < 52) {
+      this.lowFpsStreak++;
+      this.highFpsStreak = 0;
+      if (this.lowFpsStreak >= 3 && current > 0.65) {
+        this.renderer.setPixelRatio(Math.max(0.65, current - 0.1));
+        this.postfx?.setSize(window.innerWidth, window.innerHeight);
+        this.lowFpsStreak = 0;
+      }
+    } else if (this.measuredFps > 58) {
+      this.highFpsStreak++;
+      this.lowFpsStreak = 0;
+      if (this.highFpsStreak >= 5 && current < target) {
+        this.renderer.setPixelRatio(Math.min(target, current + 0.05));
+        this.postfx?.setSize(window.innerWidth, window.innerHeight);
+        this.highFpsStreak = 0;
+      }
+    } else {
+      // In the sweet spot — reset both streaks.
+      this.lowFpsStreak = 0;
+      this.highFpsStreak = 0;
     }
   }
+
+  /** Pause / resume on Page Visibility change. */
+  private onVisibility = (): void => {
+    this.hidden = document.visibilityState === 'hidden';
+    if (!this.hidden && this.running) {
+      // Drain the accumulated dt so the clock doesn't produce a huge spike
+      // on the first frame back from a hidden state.
+      this.clock.getDelta();
+    }
+  };
 
   private onResize = (): void => {
     const w = window.innerWidth;
@@ -177,6 +221,7 @@ export class Engine {
     this.running = false;
     this.renderer.setAnimationLoop(null);
     window.removeEventListener('resize', this.onResize);
+    document.removeEventListener('visibilitychange', this.onVisibility);
     for (const s of this.systems) s.dispose?.();
     this.renderer.dispose();
     this.container.innerHTML = '';
