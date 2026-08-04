@@ -201,20 +201,30 @@ export class MobileControls {
 
   private setupOrientationHandling(): void {
     const checkOrientation = () => {
-      const isPortrait = window.innerHeight > window.innerWidth && window.innerWidth <= 1024;
+      // Use matchMedia along with dimensions so portrait check is accurate even during rotation animation
+      const isPortrait =
+        window.matchMedia('(orientation: portrait)').matches &&
+        window.innerHeight > window.innerWidth &&
+        window.innerWidth <= 1024;
       this.portraitWarning.style.display = isPortrait ? 'flex' : 'none';
 
       // Auto-lock landscape if browser supports
-      if (!isPortrait && screen.orientation && typeof (screen.orientation as any).lock === 'function') {
+      if (screen.orientation && typeof (screen.orientation as any).lock === 'function') {
         (screen.orientation as any).lock('landscape').catch(() => {
           // Ignored if browser requires gesture or unsupported
         });
       }
     };
 
-    window.addEventListener('resize', checkOrientation);
-    window.addEventListener('orientationchange', checkOrientation);
-    checkOrientation();
+    const checkAndLock = () => {
+      checkOrientation();
+      setTimeout(checkOrientation, 150);
+      setTimeout(checkOrientation, 400);
+    };
+
+    window.addEventListener('resize', checkAndLock);
+    window.addEventListener('orientationchange', checkAndLock);
+    checkAndLock();
   }
 
   dispose(): void {

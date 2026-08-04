@@ -179,6 +179,24 @@ async function boot(): Promise<void> {
   window.dispatchEvent(new CustomEvent('game:ready'));
   world.ctx.events.emit(EVENTS.WORLD_READY);
 
+  const lockMobileLandscape = (): void => {
+    if ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth <= 1024) {
+      try {
+        const docEl = document.documentElement as any;
+        const requestFS = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+        if (requestFS && !document.fullscreenElement) {
+          requestFS.call(docEl).catch(() => {});
+        }
+        if (screen.orientation && typeof (screen.orientation as any).lock === 'function') {
+          (screen.orientation as any).lock('landscape').catch(() => {});
+        }
+      } catch (err) {
+        // Ignore if unsupported
+      }
+    }
+  };
+  lockMobileLandscape();
+
   // Pointer lock on every click that reaches the container, not just the first:
   // a request can be refused (Chrome ignores one for about a second after Esc),
   // and the next click has to be able to try again.
@@ -189,7 +207,12 @@ async function boot(): Promise<void> {
   container.addEventListener('click', () => {
     engine.input.requestLock();
     audio.unlock();
+    lockMobileLandscape();
   });
+
+  container.addEventListener('touchstart', () => {
+    lockMobileLandscape();
+  }, { passive: true });
 }
 
 boot().catch((err) => {

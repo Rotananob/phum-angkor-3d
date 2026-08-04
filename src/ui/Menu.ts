@@ -339,6 +339,21 @@ export class StartCard {
     const fire = (e: Event): void => {
       e.preventDefault();
       if (!this.shown || !this.armed) return;
+      // Auto-lock landscape and fullscreen on mobile when user taps Play (PUBG / Free Fire style)
+      if ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth <= 1024) {
+        try {
+          const docEl = document.documentElement as any;
+          const requestFS = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+          if (requestFS && !document.fullscreenElement) {
+            requestFS.call(docEl).catch(() => {});
+          }
+          if (screen.orientation && typeof (screen.orientation as any).lock === 'function') {
+            (screen.orientation as any).lock('landscape').catch(() => {});
+          }
+        } catch (err) {
+          // Ignore if unsupported
+        }
+      }
       // The button sits inside the overlay, so one click reaches both handlers.
       this.armed = false;
       this.onStart?.();

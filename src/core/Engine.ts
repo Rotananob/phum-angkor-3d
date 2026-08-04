@@ -97,6 +97,7 @@ export class Engine {
     this.input = new Input(this.renderer.domElement);
 
     window.addEventListener('resize', this.onResize);
+    window.addEventListener('orientationchange', this.onOrientationChange);
 
     // Page Visibility API — auto-pause render loop when tab is hidden.
     // This saves GPU/CPU and prevents audio from playing in background.
@@ -208,6 +209,12 @@ export class Engine {
     }
   };
 
+  private onOrientationChange = (): void => {
+    this.onResize();
+    setTimeout(this.onResize, 150);
+    setTimeout(this.onResize, 400);
+  };
+
   private onResize = (): void => {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -221,6 +228,7 @@ export class Engine {
     this.running = false;
     this.renderer.setAnimationLoop(null);
     window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('orientationchange', this.onOrientationChange);
     document.removeEventListener('visibilitychange', this.onVisibility);
     for (const s of this.systems) s.dispose?.();
     this.renderer.dispose();
