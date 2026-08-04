@@ -1,0 +1,53 @@
+{
+  "name": "Phum Angkor 3D — ភូមិអង្គរ ៣ឌី",
+  "short_name": "Phum Angkor",
+  "description": "ហ្គេម 3D ខ្មែរ — An Immersive Cambodian Heritage Adventure Game by Rotana NOB. Explore ancient Angkor, liberate your ancestors, and defend your village.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "landscape",
+  "theme_color": "#0b101a",
+  "background_color": "#0b101a",
+  "lang": "km",
+  "dir": "ltr",
+  "categories": ["games", "entertainment"],
+  "screenshots": [
+    {
+      "src": "/og-preview.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "label": "Phum Angkor 3D — Gameplay Preview"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play Now — ចូលលេងភ្លាម",
+      "short_name": "Play",
+      "description": "Launch Phum Angkor 3D immediately",
+      "url": "/",
+      "icons": [{ "src": "/logo.png", "sizes": "96x96" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

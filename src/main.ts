@@ -14,6 +14,116 @@ import { AudioDirector } from './audio/Audio';
 const SPAWN = new THREE.Vector3(-7.6, 0, 6.2);
 const SPAWN_YAW = -0.62;
 
+// =============================================================================
+// PWA SERVICE WORKER — Register with update notification
+// =============================================================================
+registerSW({
+  immediate: true,
+
+  onRegistered(r) {
+    // Auto-check for updates every 60 seconds while the game is open.
+    if (r) {
+      setInterval(() => r.update(), 60_000);
+    }
+  },
+
+  onNeedRefresh() {
+    // New SW available — show a non-intrusive toast update banner
+    showUpdateToast();
+  },
+
+  onOfflineReady() {
+    // Game is fully cached — show a small badge
+    showOfflineReadyBadge();
+  },
+});
+
+// =============================================================================
+// PWA INSTALL PROMPT — capture the beforeinstallprompt event
+// =============================================================================
+let deferredInstallPrompt: Event | null = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  // Show the Install button after the game has loaded (not during loading)
+  window.addEventListener('game:ready', () => {
+    showInstallButton(deferredInstallPrompt);
+  }, { once: true });
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  removeInstallUI();
+});
+
+// =============================================================================
+// UI HELPERS — PWA toast / badge elements
+// =============================================================================
+function showUpdateToast(): void {
+  const existing = document.getElementById('pwa-update-toast');
+  if (existing) return;
+
+  const toast = document.createElement('div');
+  toast.id = 'pwa-update-toast';
+  toast.className = 'pt-pwa-toast';
+  toast.innerHTML = `
+    <span class="pt-pwa-toast__icon">🔄</span>
+    <span class="pt-pwa-toast__msg">ការអាប់ដេតថ្មី! (Update available)</span>
+    <button class="pt-pwa-toast__btn" id="pwa-reload-btn">ធ្វើបច្ចុប្បន្នភាព (Update)</button>
+    <button class="pt-pwa-toast__close" id="pwa-dismiss-btn">✕</button>
+  `;
+  document.body.appendChild(toast);
+
+  document.getElementById('pwa-reload-btn')?.addEventListener('click', () => {
+    window.location.reload();
+  });
+  document.getElementById('pwa-dismiss-btn')?.addEventListener('click', () => {
+    toast.remove();
+  });
+
+  // Auto-dismiss after 12 seconds
+  setTimeout(() => toast.remove(), 12_000);
+}
+
+function showOfflineReadyBadge(): void {
+  const badge = document.createElement('div');
+  badge.id = 'pwa-offline-badge';
+  badge.className = 'pt-pwa-badge';
+  badge.textContent = '✅ ហ្គេមរួចរាល់ Offline!';
+  document.body.appendChild(badge);
+  setTimeout(() => badge.remove(), 4_000);
+}
+
+function showInstallButton(promptEvent: Event | null): void {
+  if (!promptEvent) return;
+  const existing = document.getElementById('pwa-install-btn');
+  if (existing) return;
+
+  const btn = document.createElement('button');
+  btn.id = 'pwa-install-btn';
+  btn.className = 'pt-pwa-install-btn';
+  btn.innerHTML = `📲 ដំឡើងជា App (Install Game)`;
+  document.body.appendChild(btn);
+
+  btn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    (deferredInstallPrompt as any).prompt();
+    const { outcome } = await (deferredInstallPrompt as any).userChoice;
+    if (outcome === 'accepted') {
+      deferredInstallPrompt = null;
+      btn.remove();
+    }
+  });
+}
+
+function removeInstallUI(): void {
+  document.getElementById('pwa-install-btn')?.remove();
+}
+
+// =============================================================================
+// GAME BOOTSTRAP
+// =============================================================================
 async function boot(): Promise<void> {
   const container = document.getElementById('app')!;
   const engine = new Engine(container);
@@ -92,8 +202,3 @@ boot().catch((err) => {
   }
   window.dispatchEvent(new CustomEvent('game:error', { detail: String(err) }));
 });
-
-// Register PWA Service Worker
-if ('serviceWorker' in navigator) {
-  registerSW({ immediate: true });
-}
