@@ -89,6 +89,16 @@ export class LoadingScreen {
     inner.appendChild(row);
 
     this.el.appendChild(inner);
+
+    // Developer credits badge — anchored bottom-right of loading overlay
+    const loadingCredits = el('div', 'pt-loading__credits');
+    loadingCredits.innerHTML = `
+      <span class="pt-credits__label">✦ Ÿ្រំប័ត់ដោយ (Created by)</span>
+      <span class="pt-credits__name">Rotana NOB</span>
+      <span class="pt-credits__sub">🇰🇭 Cambodia &bull; Phum Angkor 3D &bull; © 2026</span>
+    `;
+    this.el.appendChild(loadingCredits);
+
     this.tick = this.tick.bind(this);
     this.raf = requestAnimationFrame(this.tick);
     
@@ -310,6 +320,16 @@ export class StartCard {
 
     this.foot = el('p', 'pt-card__foot', 'Your mouse will be captured. Press Esc to let it go.');
     card.appendChild(this.foot);
+
+    // Developer Credits section
+    const credits = el('div', 'pt-card__credits');
+    credits.innerHTML = `
+      <span class="pt-credits__label">✦ Ÿ្រំប័ត់ដោយ &bull; Created by</span>
+      <strong class="pt-credits__name">Rotana NOB</strong>
+      <span class="pt-credits__divider">&bull;</span>
+      <span class="pt-credits__sub">🇰🇭 Cambodia &bull; 2026</span>
+    `;
+    card.appendChild(credits);
 
     this.el.appendChild(card);
 
