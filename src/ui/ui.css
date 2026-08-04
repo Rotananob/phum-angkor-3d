@@ -828,6 +828,35 @@ canvas {
   border: none;
 }
 
+/* ----------------------------------------------------------- quest log */
+.pt-quest-log {
+  position: absolute;
+  top: 190px;
+  right: 20px;
+  z-index: 10;
+  background: rgba(15, 20, 30, 0.82);
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  max-width: 250px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+}
+
+.pt-quest-title {
+  font-family: 'Dangrek', system-ui, sans-serif;
+  color: var(--pt-gold);
+  font-size: 15px;
+  display: block;
+  margin-bottom: 4px;
+  letter-spacing: 0.04em;
+}
+
 /* ------------------------------------------------------------- settings */
 
 .pt-settings {

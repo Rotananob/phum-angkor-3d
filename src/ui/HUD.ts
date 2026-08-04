@@ -309,6 +309,16 @@ export class HUD {
       const ampm = hours >= 12 ? 'PM' : 'AM';
       const h12 = hours % 12 || 12;
       this.clock.textContent = `${h12.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')} ${ampm}`;
+
+      if (this.questLog) {
+        this.questLog.style.display = 'block';
+        const isNight = time >= 18.5 || time <= 5.5;
+        if (isNight) {
+          this.questLog.innerHTML = '<div class="pt-quest-title">🔥 ភារកិច្ចបន្ទាន់ (Urgent Quest):</div>ដាំថ្មសីមាទាំង ៤ ដើម្បីការពារភូមិ! [0/4]';
+        } else {
+          this.questLog.innerHTML = '<div class="pt-quest-title">📜 ភារកិច្ចបច្ចុប្បន្ន (Current Quest):</div>ស្វែងរកវត្ថុបុរាណ និងរុករកភូមិអង្គរ (ចុច I មើលវត្ថុ)';
+        }
+      }
     }
   }
 
