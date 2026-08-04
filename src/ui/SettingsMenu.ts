@@ -1,5 +1,6 @@
 import { el } from './Menu';
 import type { GameContext } from '../core/Context';
+import { i18n, type Language } from '../core/Localization';
 
 export class SettingsMenu {
   readonly root: HTMLElement;
@@ -8,17 +9,40 @@ export class SettingsMenu {
 
   constructor(gameCtx: GameContext) {
     this.gameCtx = gameCtx;
+    i18n.setEventBus(gameCtx.events);
     
     this.root = el('div', 'pt-settings');
     this.root.style.display = 'none';
     
-    const title = el('h2', 'pt-settings__title pt-kbach-header', 'ការកំណត់ហ្គេម (Game Settings)');
+    const title = el('h2', 'pt-settings__title pt-kbach-header', i18n.t('settings.title'));
     
     const content = el('div', 'pt-settings__content pt-kbach-border');
+
+    // Language Control
+    const langRow = el('div', 'pt-settings__row');
+    const langLabel = el('label', 'pt-settings__label', i18n.t('settings.lang'));
+    const langSelect = document.createElement('select');
+    langSelect.className = 'pt-settings__select';
+    [
+      { code: 'kh', name: '🇰🇭 ភាសាខ្មែរ (Khmer)' },
+      { code: 'en', name: '🇬🇧 English' }
+    ].forEach(opt => {
+      const option = document.createElement('option');
+      option.value = opt.code;
+      option.textContent = opt.name;
+      if (opt.code === i18n.lang) option.selected = true;
+      langSelect.appendChild(option);
+    });
+    langSelect.addEventListener('change', (e) => {
+      const val = (e.target as HTMLSelectElement).value as Language;
+      i18n.setLanguage(val);
+    });
+    langRow.appendChild(langLabel);
+    langRow.appendChild(langSelect);
     
     // Volume Control
     const volumeRow = el('div', 'pt-settings__row');
-    const volumeLabel = el('label', 'pt-settings__label', 'Master Volume');
+    const volumeLabel = el('label', 'pt-settings__label', i18n.t('settings.volume'));
     const volumeInput = document.createElement('input');
     volumeInput.type = 'range';
     volumeInput.min = '0';
@@ -35,7 +59,7 @@ export class SettingsMenu {
     
     // Sensitivity Control
     const sensRow = el('div', 'pt-settings__row');
-    const sensLabel = el('label', 'pt-settings__label', 'Mouse Sensitivity');
+    const sensLabel = el('label', 'pt-settings__label', i18n.t('settings.sensitivity'));
     const sensInput = document.createElement('input');
     sensInput.type = 'range';
     sensInput.min = '0.1';
@@ -43,7 +67,7 @@ export class SettingsMenu {
     sensInput.step = '0.1';
     sensInput.value = '1.0';
     sensInput.className = 'pt-settings__slider';
-    sensInput.addEventListener('input', (e) => {
+    sensInput.addEventListener('input', () => {
       // Future hook for mouse sensitivity
     });
     sensRow.appendChild(sensLabel);
@@ -51,7 +75,7 @@ export class SettingsMenu {
 
     // Quality Control
     const qualityRow = el('div', 'pt-settings__row');
-    const qualityLabel = el('label', 'pt-settings__label', 'Graphics Quality');
+    const qualityLabel = el('label', 'pt-settings__label', i18n.t('settings.quality'));
     const qualitySelect = document.createElement('select');
     qualitySelect.className = 'pt-settings__select';
     ['Low', 'Medium', 'High', 'Ultra'].forEach(opt => {
@@ -68,6 +92,7 @@ export class SettingsMenu {
     qualityRow.appendChild(qualityLabel);
     qualityRow.appendChild(qualitySelect);
     
+    content.appendChild(langRow);
     content.appendChild(volumeRow);
     content.appendChild(sensRow);
     content.appendChild(qualityRow);
@@ -81,12 +106,12 @@ export class SettingsMenu {
     });
     
     // Close Button
-    const closeBtn = el('button', 'pt-btn pt-btn--primary', 'Resume');
+    const closeBtn = el('button', 'pt-btn pt-btn--primary', i18n.t('settings.close'));
     closeBtn.addEventListener('click', () => {
       this.toggle();
     });
     
-    const specsBtn = el('button', 'pt-btn pt-btn--gold', '🖥️ System Specs');
+    const specsBtn = el('button', 'pt-btn pt-btn--gold', i18n.t('menu.specs'));
     specsBtn.addEventListener('click', () => {
       const modal = (globalThis as any).__SPECS_MODAL__;
       if (modal) modal.show();
@@ -94,13 +119,24 @@ export class SettingsMenu {
     actions.appendChild(specsBtn);
     actions.appendChild(exitBtn);
     actions.appendChild(closeBtn);
+
+    // Dynamic localization listener
+    this.gameCtx.events.on('language:changed', () => {
+      title.textContent = i18n.t('settings.title');
+      langLabel.textContent = i18n.t('settings.lang');
+      volumeLabel.textContent = i18n.t('settings.volume');
+      sensLabel.textContent = i18n.t('settings.sensitivity');
+      qualityLabel.textContent = i18n.t('settings.quality');
+      specsBtn.textContent = i18n.t('menu.specs');
+      closeBtn.textContent = i18n.t('settings.close');
+    });
     
     this.root.appendChild(title);
     this.root.appendChild(content);
     this.root.appendChild(actions);
   }
 
-  toggle() {
+  toggle(): void {
     this.isOpen = !this.isOpen;
     this.root.style.display = this.isOpen ? 'flex' : 'none';
     
@@ -113,7 +149,7 @@ export class SettingsMenu {
     }
   }
 
-  get isVisible() {
+  get isVisible(): boolean {
     return this.isOpen;
   }
 }

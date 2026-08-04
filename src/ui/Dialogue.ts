@@ -14,6 +14,7 @@
 
 import type { GameContext } from '../core/Context';
 import { el } from './Menu';
+import { i18n } from '../core/Localization';
 
 export interface DialogueRequest {
   speaker?: string;
@@ -70,7 +71,14 @@ export class DialogueBox {
     panel.appendChild(this.textEl);
 
     this.nextEl = el('div', 'pt-dialogue__next');
-    this.nextEl.appendChild(el('span', 'pt-dialogue__hint', 'Next'));
+    
+    const hintSpan = el('span', 'pt-dialogue__hint', i18n.t('dialogue.next', 'Next (បន្ទាប់)'));
+    this.nextEl.appendChild(hintSpan);
+    
+    // Listen for language changes to update the Next hint
+    ctx.events.on('language:changed', () => {
+      hintSpan.textContent = i18n.t('dialogue.next', 'Next (បន្ទាប់)');
+    });
     const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     chev.setAttribute('viewBox', '0 0 24 24');
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');

@@ -7,6 +7,8 @@
  */
 
 /** Small DOM helper — keeps the builders below readable. */
+import { i18n } from '../core/Localization';
+
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   className?: string,
@@ -341,10 +343,22 @@ export class StartCard {
     this.shown = true;
     this.armed = false;
     const copy = COPY[mode];
-    this.eyebrow.textContent = copy.eyebrow;
-    this.title.textContent = copy.title;
-    this.cta.textContent = copy.cta;
-    this.foot.textContent = copy.foot;
+    
+    if (mode === 'title') {
+      this.eyebrow.textContent = i18n.t('menu.eyebrow', copy.eyebrow);
+      this.title.textContent = copy.title; // Keep "PHUM ANGKOR" constant or change if needed
+      this.cta.textContent = i18n.t('menu.play', copy.cta);
+      this.foot.textContent = i18n.t('menu.foot', copy.foot);
+      
+      const specsBtn = this.el.querySelector('.pt-specs-btn');
+      if (specsBtn) specsBtn.textContent = i18n.t('menu.specs');
+    } else {
+      this.eyebrow.textContent = copy.eyebrow;
+      this.title.textContent = copy.title;
+      this.cta.textContent = copy.cta;
+      this.foot.textContent = copy.foot;
+    }
+    
     this.el.classList.remove('is-gone');
     // Next frame, so the transition actually runs from the hidden state.
     requestAnimationFrame(() => {
