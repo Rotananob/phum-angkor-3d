@@ -23,6 +23,7 @@ import { RelicModal } from './RelicModal';
 import { MobileControls } from './MobileControls';
 import { SpecsModal } from './SpecsModal';
 import { FpsCounter } from './FpsCounter';
+import { CalendarHUD } from './CalendarHUD';
 
 /** Pretty names for the raw key codes an interactable can ask for. */
 const KEY_LABEL: Record<string, string> = {
@@ -79,6 +80,7 @@ export class HUD {
   private mobileControls: MobileControls;
   private specsModal: SpecsModal;
   private fpsCounter: FpsCounter;
+  private calendarHud: CalendarHUD;
 
   private booted = false;
   private auto = false;
@@ -163,6 +165,9 @@ export class HUD {
 
     this.fpsCounter = new FpsCounter(ctx);
     this.root.appendChild(this.fpsCounter.root);
+
+    this.calendarHud = new CalendarHUD(ctx);
+    this.root.appendChild(this.calendarHud.root);
 
     // Mount inside the app container so overlay clicks still bubble to the
     // engine's gesture handler (pointer lock + audio unlock).

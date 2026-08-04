@@ -183,9 +183,9 @@ export function buildAtmosphere(ctx: GameContext): void {
 
   const camPos = new THREE.Vector3();
   ctx.tick((dt, elapsed) => {
-    // Dynamic Time of Day: 1 real second = 5 game minutes
-    // 12 real seconds = 1 game hour. 288 real seconds (4.8 minutes) = 24 game hours.
-    env.timeOfDay = (6.0 + elapsed * (5 / 60)) % 24.0;
+    // Dynamic Time of Day: 1 real minute (60 seconds) = 1 game hour.
+    // 24 real minutes = 1 full in-game day (24 hours).
+    env.timeOfDay = (env.timeOfDay + dt * (1 / 60)) % 24.0;
 
     // Calculate sun position based on time of day
     // Sunrise at 6:00, Sunset at 18:00
