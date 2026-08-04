@@ -19,6 +19,7 @@ import { DialogueBox } from './Dialogue';
 import { YantMinigame } from './YantMinigame';
 import { Minimap } from './Minimap';
 import { SettingsMenu } from './SettingsMenu';
+import { RelicModal } from './RelicModal';
 
 /** Pretty names for the raw key codes an interactable can ask for. */
 const KEY_LABEL: Record<string, string> = {
@@ -71,6 +72,7 @@ export class HUD {
   private yantGame: YantMinigame;
   private minimap: Minimap;
   private settings: SettingsMenu;
+  private relicModal: RelicModal;
 
   private booted = false;
   private auto = false;
@@ -142,6 +144,9 @@ export class HUD {
 
     this.settings = new SettingsMenu(ctx);
     this.root.appendChild(this.settings.root);
+
+    this.relicModal = new RelicModal();
+    this.root.appendChild(this.relicModal.root);
 
     // Mount inside the app container so overlay clicks still bubble to the
     // engine's gesture handler (pointer lock + audio unlock).
@@ -270,6 +275,12 @@ export class HUD {
       const row = el('div', 'pt-inventory__item');
       row.appendChild(el('div', 'pt-inventory__name', item.name));
       row.appendChild(el('div', 'pt-inventory__lore', item.lore));
+      row.style.cursor = 'pointer';
+      row.title = 'ចុចដើម្បីពិនិត្យវត្ថុបុរាណ 3D (Click to Inspect in 3D)';
+      row.addEventListener('click', () => {
+        this.ctx.events.emit('ui:chime');
+        this.relicModal.show(item);
+      });
       this.inventoryList.appendChild(row);
     }
   }
