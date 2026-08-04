@@ -273,12 +273,12 @@ export class StartCard {
   constructor() {
     this.el = el('div', 'pt-overlay pt-start is-hidden is-gone');
 
-    const card = el('div', 'pt-card');
+    const card = el('div', 'pt-card pt-kbach-border');
     this.eyebrow = el('div', 'pt-card__eyebrow', 'Siem Reap · National Road 6');
-    this.title = el('h2', 'pt-card__title', 'PHUM ANGKOR');
+    this.title = el('h2', 'pt-card__title pt-kbach-header', 'PHUM ANGKOR');
     card.appendChild(this.eyebrow);
     card.appendChild(this.title);
-    card.appendChild(el('div', 'pt-card__rule'));
+    card.appendChild(el('div', 'pt-card__rule pt-kbach-rule'));
 
     const legend = el('div', 'pt-legend');
     for (const entry of LEGEND) {
