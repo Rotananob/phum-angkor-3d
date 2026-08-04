@@ -42,6 +42,9 @@ You are the last apprentice of **Lok Kru Sok**, the elder sage of Phum Angkor. A
 | **Relic & Inventory** | Hunt for ancient Khmer relics hidden around the village. Press `I` or `Tab` to view your collection and read their rich historical lore. |
 | **Yant Minigame** | Break ancient magical seals on hidden chests by carefully tracing **Yantra runes** within a time limit. |
 | **Epic Boss Event** | Survive the night by planting the 4 **Boundary Stones (Seima)** while evading shadow spirits to cast a glowing protective barrier! |
+| **Bilingual System (🇰🇭/🇬🇧)** | Full English and Khmer localization for UI, Settings, Relic lore, and NPC dialogue, with dynamic on-the-fly switching. |
+| **PWA & Offline Ready** | Installable as a Progressive Web App (PWA) on Mobile and Desktop. Features Workbox caching strategies for instant loading. |
+| **Khmer Kbach UI** | Premium user interface adorned with authentic Khmer floral motifs, golden borders, and royal name plaques (using Dangrek font). |
 | **Liberation System** | **We do not kill Cambodian ghosts.** Use **Metta (Loving-kindness)** and sacred Yants to liberate your tormented ancestors. |
 
 <hr />
